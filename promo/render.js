@@ -64,12 +64,17 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
     <path d="M0,470 h1080 v26 h-1080 Z M0,1424 h1080 v26 h-1080 Z" fill="${RED}"/></g>
   <image href="${img("promo/brootal-goblin-fitted.png")}" x="10" y="520" width="600" height="669" filter="url(#glow)"/>
   <image href="${img("promo/brootal-goblin-unisex.png")}" x="440" y="700" width="630" height="725" filter="url(#glow)"/>
+  ${[["WOMEN'S TEE", 355, 1235, -6], ["MEN'S TEE", 900, 1350, 5]].map(([label, x, y, rot]) => `
+  <g transform="rotate(${rot} ${x} ${y})">
+    <rect x="${x - 150}" y="${y - 48}" width="300" height="84" rx="42" fill="${BLACK}" stroke="${LIME}" stroke-width="8"/>
+    <text x="${x}" y="${y + 14}" font-family="'Rubik Wet Paint'" font-size="46" fill="${LIME}" text-anchor="middle" textLength="250" lengthAdjust="spacingAndGlyphs">${label}</text>
+  </g>`).join("")}
   <g font-family="'Rubik Wet Paint'" text-anchor="middle" stroke="${BLACK}" stroke-width="18" stroke-linejoin="round" paint-order="stroke">
     <text x="830" y="610" font-size="122" fill="${LIME}" textLength="440" lengthAdjust="spacingAndGlyphs">BROOTAL</text>
     <text x="830" y="725" font-size="122" fill="${LIME}" textLength="420" lengthAdjust="spacingAndGlyphs">GOBLIN</text>
   </g>
-  <clipPath id="logo-c"><circle cx="150" cy="1310" r="100"/></clipPath>
-  <image href="${img("logo/brootal-kids-pfp.png")}" x="50" y="1210" width="200" height="200" clip-path="url(#logo-c)"/>
+  <clipPath id="logo-c"><circle cx="120" cy="1345" r="75"/></clipPath>
+  <image href="${img("logo/brootal-kids-pfp.png")}" x="45" y="1270" width="150" height="150" clip-path="url(#logo-c)"/>
   ${band(1450, 470, "bot")}
 </svg>`;
 
