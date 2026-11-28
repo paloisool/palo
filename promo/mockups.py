@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import os
-DESIGN = os.environ.get("DESIGN", "logo/source/brootal-kids-design.png")
+DESIGN = os.environ.get("DESIGN", "logo/source/brootal-goblin-no-text.png")
 SUFFIX = os.environ.get("SUFFIX", "")
 
 
