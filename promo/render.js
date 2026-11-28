@@ -1,4 +1,4 @@
-// builds the Brootal Goblin promo post (1080 x 1920, for stories / TikTok / reels)
+// builds the Brootal Goblin promo post (1080 x 1450)
 // run from the repo root after promo/mockups.py:  node promo/render.js   (needs playwright)
 const fs = require("fs");
 const path = require("path");
@@ -61,8 +61,8 @@ function drawnTee(kind, x, y, w, id) {
   const body = kind === "men"
     ? "M310,40 Q500,120 690,40 L880,105 L995,330 L840,395 L800,335 L800,1075 Q500,1100 200,1075 L200,335 L160,395 L5,330 L120,105 Z"
     : "M330,50 Q500,125 670,50 L835,105 L955,300 L835,355 L790,300 Q755,620 795,1060 Q500,1090 205,1060 Q245,620 210,300 L165,355 L45,300 L165,105 Z";
-  const art = kind === "men" ? { x: 225, y: 175, w: 550 } : { x: 268, y: 175, w: 464 };
-  const artH = Math.round(art.w * 1286 / 1064);
+  const art = kind === "men" ? { x: 240, y: 170, w: 520 } : { x: 280, y: 170, w: 440 };
+  const artH = Math.round(art.w * 4556 / 3364);
   const s = w / 1000;
   return `<g transform="translate(${x} ${y}) scale(${s})">
     <clipPath id="tee-${id}"><path d="${body}"/></clipPath>
@@ -108,7 +108,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <g transform="rotate(-3 540 1650)">
     <rect x="70" y="1525" width="940" height="250" rx="18" fill="${BLACK}" stroke="${RED}" stroke-width="10"/>
     <text x="540" y="1665" font-family="'Rubik Wet Paint'" font-size="128" fill="${RED}" text-anchor="middle" textLength="820" lengthAdjust="spacingAndGlyphs">COMING SOON</text>
-    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="${DRAWN ? 800 : 700}" lengthAdjust="spacingAndGlyphs">${DRAWN ? `follow ${HANDLE} for the drop xD` : "follow so u catch the drop"}</text>
+    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="800" lengthAdjust="spacingAndGlyphs">follow ${HANDLE} for the drop xD</text>
   </g>
 </svg>`;
 
@@ -118,7 +118,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="${FONTS}"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(__dirname, `brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`), clip: DRAWN ? { x: 0, y: 470, width: 1080, height: 1450 } : { x: 0, y: 0, width: 1080, height: 1920 } });
+  await page.screenshot({ path: path.join(__dirname, `brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`), clip: { x: 0, y: 470, width: 1080, height: 1450 } });
   await browser.close();
   console.log(`rendered promo/brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`);
 })();

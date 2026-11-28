@@ -49,6 +49,6 @@ def print_on(shirt, box, design_path=None):
 fitted = Image.open("promo/source/tee-fitted-purple.png").convert("RGBA")
 unisex = cut_white(Image.open("promo/source/tee-unisex-purple.png"))
 # oversized "covers the whole front" print
-print_on(fitted, (205, 150, 488)).save(f"promo/brootal-goblin-fitted{SUFFIX}.png")
-print_on(unisex, (190, 100, 520)).save(f"promo/brootal-goblin-unisex{SUFFIX}.png")
+print_on(fitted, (225, 150, 448)).save(f"promo/brootal-goblin-fitted{SUFFIX}.png")
+print_on(unisex, (210, 100, 480)).save(f"promo/brootal-goblin-unisex{SUFFIX}.png")
 print("mockups saved")
