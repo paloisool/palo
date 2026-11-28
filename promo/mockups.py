@@ -46,6 +46,6 @@ def print_on(shirt, box):
 
 fitted = Image.open("promo/source/tee-fitted-purple.png").convert("RGBA")
 unisex = cut_white(Image.open("promo/source/tee-unisex-purple.png"))
-print_on(fitted, (300, 200, 298)).save("promo/brootal-goblin-fitted.png")
-print_on(unisex, (282, 150, 336)).save("promo/brootal-goblin-unisex.png")
+print_on(fitted, (259, 185, 380)).save("promo/brootal-goblin-fitted.png")
+print_on(unisex, (237, 130, 426)).save("promo/brootal-goblin-unisex.png")
 print("mockups saved")
