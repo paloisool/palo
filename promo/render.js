@@ -108,7 +108,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <g transform="rotate(-3 540 1650)">
     <rect x="70" y="1525" width="940" height="250" rx="18" fill="${BLACK}" stroke="${RED}" stroke-width="10"/>
     <text x="540" y="1665" font-family="'Rubik Wet Paint'" font-size="128" fill="${RED}" text-anchor="middle" textLength="820" lengthAdjust="spacingAndGlyphs">COMING SOON</text>
-    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="800" lengthAdjust="spacingAndGlyphs">follow ${HANDLE} for the drop xD</text>
+    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="${process.env.TAGLINE ? 700 : 800}" lengthAdjust="spacingAndGlyphs">${process.env.TAGLINE || `follow ${HANDLE} for the drop xD`}</text>
   </g>
 </svg>`;
 
@@ -118,7 +118,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="${FONTS}"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(__dirname, `brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`), clip: { x: 0, y: 470, width: 1080, height: 1450 } });
+  await page.screenshot({ path: path.join(__dirname, `brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}${process.env.OUT || ""}.png`), clip: { x: 0, y: 470, width: 1080, height: 1450 } });
   await browser.close();
   console.log(`rendered promo/brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`);
 })();
