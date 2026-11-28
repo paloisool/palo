@@ -59,19 +59,20 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
     <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feGaussianBlur in="d" stdDeviation="6" result="b"/><feFlood flood-color="#ffffff" flood-opacity=".55"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <rect width="1080" height="1920" fill="${BLACK}"/>
-  ${band(0, 420, "top")}
-  <rect x="0" y="420" width="1080" height="1080" fill="url(#panel)"/>
-  <g mask="url(#grunge)">${splats(420, 1500, 280)}
-    <path d="M0,420 h1080 v26 h-1080 Z M0,1474 h1080 v26 h-1080 Z" fill="${RED}"/></g>
-  <image href="${img("promo/brootal-goblin-fitted.png")}" x="15" y="745" width="565" height="630" filter="url(#glow)"/>
-  <image href="${img("promo/brootal-goblin-unisex.png")}" x="455" y="790" width="600" height="690" filter="url(#glow)"/>
-  ${[["WOMEN'S TEE", 300, 1410, -6], ["MEN'S TEE", 905, 1405, 5]].map(([label, x, y, rot]) => `
+  ${band(0, 470, "top")}
+  <rect x="0" y="470" width="1080" height="980" fill="url(#panel)"/>
+  <g mask="url(#grunge)">${splats(470, 1450, 260)}
+    <path d="M0,470 h1080 v26 h-1080 Z M0,1424 h1080 v26 h-1080 Z" fill="${RED}"/></g>
+  <image href="${img("promo/brootal-goblin-fitted.png")}" x="10" y="520" width="600" height="669" filter="url(#glow)"/>
+  <image href="${img("promo/brootal-goblin-unisex.png")}" x="458" y="762" width="598" height="688" filter="url(#glow)"/>
+  ${[["WOMEN'S TEE", 270, 1260, -6], ["MEN'S TEE", 905, 1365, 5]].map(([label, x, y, rot]) => `
   <g transform="rotate(${rot} ${x} ${y})">
     <rect x="${x - 150}" y="${y - 48}" width="300" height="84" rx="42" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
     <text x="${x}" y="${y + 14}" font-family="'Rubik Wet Paint'" font-size="46" fill="${RED}" text-anchor="middle" textLength="250" lengthAdjust="spacingAndGlyphs">${label}</text>
   </g>`).join("")}
-  <image href="${img("promo/source/brootal-goblin-lettering@3x.png")}" x="40" y="455" width="1000" height="287" filter="url(#ink-outline)"/>
-  ${band(1500, 420, "bot")}
+  <image href="${img("promo/source/lettering-brootal@3x.png")}" x="640" y="492" width="390" height="216" filter="url(#ink-outline)"/>
+  <image href="${img("promo/source/lettering-goblin@3x.png")}" x="672" y="604" width="335" height="222" filter="url(#ink-outline)"/>
+  ${band(1450, 470, "bot")}
 </svg>`;
 
 (async () => {
