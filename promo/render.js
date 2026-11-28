@@ -6,6 +6,8 @@ const { chromium } = require("playwright");
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap";
 const RED = "#e00000", DEEP = "#4a0000", BLACK = "#050505";
+// BIG=1 builds the oversized-print version
+const SUFFIX = process.env.BIG ? "-big" : "";
 const img = f => "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", f)).toString("base64");
 
 let seed = 7;
@@ -63,8 +65,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <rect x="0" y="470" width="1080" height="980" fill="url(#panel)"/>
   <g mask="url(#grunge)">${splats(470, 1450, 260)}
     <path d="M0,470 h1080 v26 h-1080 Z M0,1424 h1080 v26 h-1080 Z" fill="${RED}"/></g>
-  <image href="${img("promo/brootal-goblin-fitted.png")}" x="10" y="520" width="600" height="669" filter="url(#glow)"/>
-  <image href="${img("promo/brootal-goblin-unisex.png")}" x="458" y="762" width="598" height="688" filter="url(#glow)"/>
+  <image href="${img(`promo/brootal-goblin-fitted${SUFFIX}.png`)}" x="10" y="520" width="600" height="669" filter="url(#glow)"/>
+  <image href="${img(`promo/brootal-goblin-unisex${SUFFIX}.png`)}" x="458" y="762" width="598" height="688" filter="url(#glow)"/>
   ${[["WOMEN'S TEE", 270, 1260, -6], ["MEN'S TEE", 905, 1365, 5]].map(([label, x, y, rot]) => `
   <g transform="rotate(${rot} ${x} ${y})">
     <rect x="${x - 150}" y="${y - 48}" width="300" height="84" rx="42" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
@@ -86,7 +88,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="${FONTS}"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.locator("svg").screenshot({ path: path.join(__dirname, "brootal-goblin-promo.png") });
+  await page.locator("svg").screenshot({ path: path.join(__dirname, `brootal-goblin-promo${SUFFIX}.png`) });
   await browser.close();
-  console.log("rendered promo/brootal-goblin-promo.png");
+  console.log(`rendered promo/brootal-goblin-promo${SUFFIX}.png`);
 })();
