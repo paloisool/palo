@@ -7,6 +7,9 @@ const { chromium } = require("playwright");
 const FONTS = "https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap";
 const RED = "#e00000", DEEP = "#4a0000", BLACK = "#050505";
 const SUFFIX = process.env.SUFFIX || "";
+// DRAWN=1: illustrated shirts instead of the shirt photos, cropped post (no top skull band)
+const DRAWN = !!process.env.DRAWN;
+const HANDLE = process.env.HANDLE || "@xx_brootalkidz_xx";
 const img = f => "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", f)).toString("base64");
 
 let seed = 7;
@@ -52,6 +55,32 @@ function splats(y0, y1, n) {
   return s;
 }
 
+// hand-drawn tee: kind "men" | "women", placed at x,y with width w (shape is drawn in a 1000-wide box)
+function drawnTee(kind, x, y, w, id) {
+  const PURPLE = "#5a2a9c", PURPLE_D = "#3e1a72", PURPLE_L = "#7444bd";
+  const body = kind === "men"
+    ? "M310,40 Q500,120 690,40 L880,105 L995,330 L840,395 L800,335 L800,1075 Q500,1100 200,1075 L200,335 L160,395 L5,330 L120,105 Z"
+    : "M330,50 Q500,125 670,50 L835,105 L955,300 L835,355 L790,300 Q755,620 795,1060 Q500,1090 205,1060 Q245,620 210,300 L165,355 L45,300 L165,105 Z";
+  const art = kind === "men" ? { x: 225, y: 175, w: 550 } : { x: 268, y: 175, w: 464 };
+  const artH = Math.round(art.w * 1286 / 1064);
+  const s = w / 1000;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <clipPath id="tee-${id}"><path d="${body}"/></clipPath>
+    <path d="M300,46 Q500,-20 700,46 L690,60 Q500,135 310,60 Z" fill="#24103f" stroke="#1a0a30" stroke-width="10" stroke-linejoin="round"/>
+    <path d="${body}" fill="${PURPLE}" stroke="#1a0a30" stroke-width="10" stroke-linejoin="round"/>
+    <g clip-path="url(#tee-${id})">
+      <image href="${img("logo/source/brootal-goblin-no-text.png")}" x="${art.x}" y="${art.y}" width="${art.w}" height="${artH}" opacity=".97"/>
+      <path d="M200,335 Q260,700 215,1080 L150,1080 L150,335 Z M800,335 Q740,700 785,1080 L850,1080 L850,335 Z" fill="${PURPLE_D}" opacity=".55"/>
+      <path d="M120,110 Q200,220 230,330 M880,110 Q800,220 770,330 M420,1000 Q500,1030 580,1000" fill="none" stroke="${PURPLE_D}" stroke-width="16" stroke-linecap="round" opacity=".45"/>
+      <path d="M150,150 Q260,140 300,60" fill="none" stroke="${PURPLE_L}" stroke-width="14" stroke-linecap="round" opacity=".5"/>
+    </g>
+    <path d="M305,44 Q500,128 695,44" fill="none" stroke="#1a0a30" stroke-width="40" stroke-linecap="round"/>
+    <path d="M305,44 Q500,128 695,44" fill="none" stroke="${PURPLE}" stroke-width="26" stroke-linecap="round"/>
+    <path d="M318,50 Q500,128 682,50" fill="none" stroke="${PURPLE_L}" stroke-width="6" opacity=".7"/>
+    <path d="${kind === "men" ? "M5,330 L160,395 M995,330 L840,395" : "M45,300 L165,355 M955,300 L835,355"}" stroke="${PURPLE_D}" stroke-width="26" opacity=".8"/>
+  </g>`;
+}
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <defs>
     ${grunge("grunge", 1080, 1920, 2600)}
@@ -64,8 +93,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <rect x="0" y="470" width="1080" height="980" fill="url(#panel)"/>
   <g mask="url(#grunge)">${splats(470, 1450, 260)}
     <path d="M0,470 h1080 v26 h-1080 Z M0,1424 h1080 v26 h-1080 Z" fill="${RED}"/></g>
-  <image href="${img(`promo/brootal-goblin-fitted${SUFFIX}.png`)}" x="10" y="520" width="600" height="669" filter="url(#glow)"/>
-  <image href="${img(`promo/brootal-goblin-unisex${SUFFIX}.png`)}" x="458" y="762" width="598" height="688" filter="url(#glow)"/>
+  ${DRAWN
+    ? `<g filter="url(#glow)">${drawnTee("women", 40, 535, 540, "w")}</g><g filter="url(#glow)">${drawnTee("men", 470, 770, 580, "m")}</g>`
+    : `<image href="${img(`promo/brootal-goblin-fitted${SUFFIX}.png`)}" x="10" y="520" width="600" height="669" filter="url(#glow)"/>
+  <image href="${img(`promo/brootal-goblin-unisex${SUFFIX}.png`)}" x="458" y="762" width="598" height="688" filter="url(#glow)"/>`}
   ${[["WOMEN'S TEE", 270, 1260, -6], ["MEN'S TEE", 905, 1365, 5]].map(([label, x, y, rot]) => `
   <g transform="rotate(${rot} ${x} ${y})">
     <rect x="${x - 150}" y="${y - 48}" width="300" height="84" rx="42" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
@@ -77,7 +108,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <g transform="rotate(-3 540 1650)">
     <rect x="70" y="1525" width="940" height="250" rx="18" fill="${BLACK}" stroke="${RED}" stroke-width="10"/>
     <text x="540" y="1665" font-family="'Rubik Wet Paint'" font-size="128" fill="${RED}" text-anchor="middle" textLength="820" lengthAdjust="spacingAndGlyphs">COMING SOON</text>
-    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs">follow so u catch the drop</text>
+    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="${DRAWN ? 800 : 700}" lengthAdjust="spacingAndGlyphs">${DRAWN ? `follow ${HANDLE} for the drop xD` : "follow so u catch the drop"}</text>
   </g>
 </svg>`;
 
@@ -87,7 +118,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="${FONTS}"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.locator("svg").screenshot({ path: path.join(__dirname, `brootal-goblin-promo${SUFFIX}.png`) });
+  await page.screenshot({ path: path.join(__dirname, `brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`), clip: DRAWN ? { x: 0, y: 470, width: 1080, height: 1450 } : { x: 0, y: 0, width: 1080, height: 1920 } });
   await browser.close();
-  console.log(`rendered promo/brootal-goblin-promo${SUFFIX}.png`);
+  console.log(`rendered promo/brootal-goblin-promo${DRAWN ? "-drawn" : SUFFIX}.png`);
 })();
