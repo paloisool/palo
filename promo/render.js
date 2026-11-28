@@ -73,6 +73,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <image href="${img("promo/source/lettering-brootal@3x.png")}" x="640" y="492" width="390" height="216" filter="url(#ink-outline)"/>
   <image href="${img("promo/source/lettering-goblin@3x.png")}" x="672" y="604" width="335" height="222" filter="url(#ink-outline)"/>
   ${band(1450, 470, "bot")}
+  <g transform="rotate(-3 540 1650)">
+    <rect x="70" y="1525" width="940" height="250" rx="18" fill="${BLACK}" stroke="${RED}" stroke-width="10"/>
+    <text x="540" y="1665" font-family="'Rubik Wet Paint'" font-size="128" fill="${RED}" text-anchor="middle" textLength="820" lengthAdjust="spacingAndGlyphs">COMING SOON</text>
+    <text x="540" y="1738" font-family="'Rubik Wet Paint'" font-size="50" fill="#ffffff" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs">follow so u catch the drop</text>
+  </g>
 </svg>`;
 
 (async () => {
