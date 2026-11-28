@@ -73,8 +73,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
     <text x="830" y="610" font-size="122" fill="${LIME}" textLength="440" lengthAdjust="spacingAndGlyphs">BROOTAL</text>
     <text x="830" y="725" font-size="122" fill="${LIME}" textLength="420" lengthAdjust="spacingAndGlyphs">GOBLIN</text>
   </g>
-  <clipPath id="logo-c"><circle cx="120" cy="1345" r="75"/></clipPath>
-  <image href="${img("logo/brootal-kids-pfp.png")}" x="45" y="1270" width="150" height="150" clip-path="url(#logo-c)"/>
   ${band(1450, 470, "bot")}
 </svg>`;
 
