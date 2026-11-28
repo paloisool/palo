@@ -4,7 +4,9 @@ Run from the repo root: python3 promo/mockups.py
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-DESIGN = "logo/source/brootal-kids-design.png"
+import os
+DESIGN = os.environ.get("DESIGN", "logo/source/brootal-kids-design.png")
+SUFFIX = os.environ.get("SUFFIX", "")
 
 
 def cut_white(im):
@@ -22,7 +24,7 @@ def cut_white(im):
     return im
 
 
-def print_on(shirt, box):
+def print_on(shirt, box, design_path=None):
     """Paste the design into box=(x, y, width) and shade it with the shirt's folds."""
     x, y, w = box
     design = Image.open(DESIGN).convert("RGBA")
@@ -47,6 +49,6 @@ def print_on(shirt, box):
 fitted = Image.open("promo/source/tee-fitted-purple.png").convert("RGBA")
 unisex = cut_white(Image.open("promo/source/tee-unisex-purple.png"))
 # oversized "covers the whole front" print
-print_on(fitted, (205, 150, 488)).save("promo/brootal-goblin-fitted.png")
-print_on(unisex, (190, 100, 520)).save("promo/brootal-goblin-unisex.png")
+print_on(fitted, (205, 150, 488)).save(f"promo/brootal-goblin-fitted{SUFFIX}.png")
+print_on(unisex, (190, 100, 520)).save(f"promo/brootal-goblin-unisex{SUFFIX}.png")
 print("mockups saved")
