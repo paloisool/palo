@@ -4,4 +4,4 @@
 - `brootal-goblin-fitted.png` / `brootal-goblin-unisex.png`: the design printed on each purple shirt, with transparent backgrounds, for shop listings.
 - `source/`: the blank shirt photos.
 
-To rebuild: `python3 promo/mockups.py`, then `node promo/render.js` (needs Playwright), from the repo root. Add `BIG=1` before `node` for the oversized-print version (`*-big.png`).
+To rebuild: `python3 promo/mockups.py`, then `node promo/render.js` (needs Playwright), from the repo root.

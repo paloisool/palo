@@ -6,8 +6,7 @@ const { chromium } = require("playwright");
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap";
 const RED = "#e00000", DEEP = "#4a0000", BLACK = "#050505";
-// BIG=1 builds the oversized-print version
-const SUFFIX = process.env.BIG ? "-big" : "";
+const SUFFIX = "";
 const img = f => "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", f)).toString("base64");
 
 let seed = 7;
