@@ -40,7 +40,7 @@ function pfpSVG() {
     ${splat(C, C, 528, RED, 9)}${drips}
     <circle cx="${C}" cy="${C}" r="372" fill="${BLACK}"/>
     <clipPath id="face"><circle cx="${C}" cy="${C}" r="362"/></clipPath>
-    <image href="${face}" x="${C - 380}" y="${C - 395}" width="760" height="760" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>
+    <image href="${face}" x="${C - 372}" y="${C - 372}" width="744" height="744" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>
     <circle cx="${C}" cy="${C}" r="366" fill="none" stroke="${LIME}" stroke-width="14"/>
     <circle cx="${C}" cy="${C}" r="382" fill="none" stroke="${BLACK}" stroke-width="14"/>
     <path id="arc-top" d="M ${C - 432} ${C} A 432 432 0 0 1 ${C + 432} ${C}" fill="none"/>
