@@ -39,8 +39,8 @@ const BG = process.env.WOOD ? `<image href="${img("promo/source/private/store-te
 const gotShots = STORE ? [1, 2, 3, 4].map(n => storeTee(n)) : null;
 // [name, seconds, svg body]
 const shots = [
-  ["01", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-unisex.png")}" x="90" y="420" width="900" height="1035"/>${caption("what emo kids wanted:")}`],
-  ["03", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("what emo kids wanted:")}`],
+  ["01", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-unisex.png")}" x="90" y="420" width="900" height="1035"/>${caption("what emo/scene kids wanted:")}`],
+  ["03", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("what emo/scene kids wanted:")}`],
   ["05", 1.0, `${BG}${STORE ? gotShots[0] : `${boringTee("#e8e2d6", "#8a7f70", ["LIVE", "laugh love"])}`}${caption("vs what stores sell now:")}`],
   ["06", 1.0, `${BG}${STORE ? gotShots[1] : `${boringTee("#9aa3a8", "#ffffff", ["GOOD VIBES", "only"])}`}${caption("vs what stores sell now:")}`],
   ["07", 1.0, `${BG}${STORE ? gotShots[2] : `${boringTee("#f2f2f2", "#333", ["BASIC", "tee"])}`}${caption("vs what stores sell now:")}`],
