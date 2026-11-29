@@ -46,7 +46,7 @@ const LH = ME ? 48 : 54, FS = ME ? 30 : 33;
 for (const l of lines) {
   if (l[0] === "ME") {
     chat += `<rect x="90" y="${y - 22}" width="194" height="256" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
-      <image href="${img("promo/source/private/selfie-brootal-goblin-purple-2008-hard.jpg").replace("image/png", "image/jpeg")}" x="97" y="${y - 15}" width="180" height="242" preserveAspectRatio="xMidYMid slice"/>`;
+      <image href="${img(process.env.ME_PHOTO || "promo/source/private/selfie-brootal-goblin-purple-2008-hard.jpg").replace("image/png", "image/jpeg")}" x="97" y="${y - 15}" width="180" height="242" preserveAspectRatio="xMidYMid slice"/>`;
     y += 274; continue;
   }
   if (l[0] === "IMG" && ME) {
@@ -110,7 +110,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Rubik+Wet+Paint&display=swap"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.locator("svg").screenshot({ path: ME ? path.join(__dirname, "source/private/brootal-goblin-aim-ad-me.png") : path.join(__dirname, "brootal-goblin-aim-ad.png") });
+  await page.locator("svg").screenshot({ path: ME ? path.join(__dirname, `source/private/brootal-goblin-aim-ad-me${process.env.ME_PHOTO ? "-2" : ""}.png`) : path.join(__dirname, "brootal-goblin-aim-ad.png") });
   await browser.close();
   console.log("rendered promo/brootal-goblin-aim-ad.png");
 })();
