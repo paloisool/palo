@@ -15,7 +15,21 @@ for (let i = 0; i < 160; i++) bg += `<circle cx="${(rnd() * 1080).toFixed(0)}" c
 
 // chat lines: [who, text]
 const GN = "BrootalGoblin666", UN = "xx_brootalkidz_xx";
-const lines = [
+// ME=1: the brand account answers with a selfie (photo kept in the untracked private folder)
+const ME = !!process.env.ME;
+const lines = ME ? [
+  [GN, "heyyy"],
+  [UN, "who is this"],
+  [GN, "ur new mascot &gt;:D"],
+  [GN, "look at my new fit"],
+  ["IMG"],
+  [UN, "lol i already got mine on"],
+  ["ME"],
+  [GN, "...ok thats hard"],
+  [GN, "tell everyone 2 follow u 4 the drop"],
+  [GN, "or i eat their eyeballs"],
+  [UN, "rawr xD"],
+] : [
   [GN, "heyyy"],
   [UN, "who is this"],
   [GN, "ur new mascot &gt;:D"],
@@ -27,8 +41,20 @@ const lines = [
   [GN, "or i eat their eyeballs"],
   [UN, "rawr xD"],
 ];
-let y = 548, chat = "";
+let y = ME ? 520 : 548, chat = "";
+const LH = ME ? 48 : 54, FS = ME ? 30 : 33;
 for (const l of lines) {
+  if (l[0] === "ME") {
+    chat += `<rect x="90" y="${y - 22}" width="194" height="256" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
+      <image href="${img("promo/source/private/selfie-brootal-goblin-purple-2008-hard.jpg").replace("image/png", "image/jpeg")}" x="97" y="${y - 15}" width="180" height="242" preserveAspectRatio="xMidYMid slice"/>`;
+    y += 274; continue;
+  }
+  if (l[0] === "IMG" && ME) {
+    chat += `<rect x="90" y="${y - 22}" width="420" height="236" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
+      <image href="${img("promo/brootal-goblin-fitted.png")}" x="98" y="${y - 16}" width="200" height="223"/>
+      <image href="${img("promo/brootal-goblin-unisex.png")}" x="302" y="${y - 18}" width="200" height="230"/>`;
+    y += 258; continue;
+  }
   if (l[0] === "IMG") {
     chat += `<rect x="90" y="${y - 22}" width="500" height="290" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
       <image href="${img("promo/brootal-goblin-fitted.png")}" x="98" y="${y - 14}" width="240" height="268"/>
@@ -36,8 +62,8 @@ for (const l of lines) {
     y += 318; continue;
   }
   const [who, text] = l, c = who === GN ? GOB : US;
-  chat += `<text x="90" y="${y}" font-family="Arimo" font-size="33"><tspan font-weight="700" fill="${c}">${who}:</tspan> <tspan fill="#111">${text}</tspan></text>`;
-  y += 54;
+  chat += `<text x="90" y="${y}" font-family="Arimo" font-size="${FS}"><tspan font-weight="700" fill="${c}">${who}:</tspan> <tspan fill="#111">${text}</tspan></text>`;
+  y += LH;
 }
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
@@ -64,13 +90,13 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
     <rect x="986" y="310" width="40" height="36" rx="5" fill="#e0522b" stroke="#fff" stroke-width="2"/><text x="1006" y="338">X</text>
   </g>
   <text x="60" y="395" font-family="Arimo" font-size="26" fill="#222">File   Edit   Insert   People</text>
-  <rect x="60" y="415" width="960" height="940" fill="#fff" stroke="#7f9db9" stroke-width="3"/>
-  <text x="90" y="460" font-family="Arimo" font-style="italic" font-size="26" fill="#888">${GN} has signed on at 3:33 AM</text>
+  <rect x="60" y="415" width="960" height="${ME ? 1035 : 940}" fill="#fff" stroke="#7f9db9" stroke-width="3"/>
+  <text x="90" y="${ME ? 452 : 460}" font-family="Arimo" font-style="italic" font-size="26" fill="#888">${GN} has signed on at 3:33 AM</text>
   ${chat}
-  <rect x="60" y="1370" width="790" height="150" fill="#fff" stroke="#7f9db9" stroke-width="3"/>
-  <text x="80" y="1415" font-family="Arimo" font-size="30" fill="#aaa">type here... if u dare</text>
-  <rect x="870" y="1440" width="150" height="80" rx="8" fill="url(#btn)" stroke="#555" stroke-width="3"/>
-  <text x="945" y="1492" font-family="Arimo" font-weight="700" font-size="32" fill="#222" text-anchor="middle">Send</text>
+  <rect x="60" y="${ME ? 1462 : 1370}" width="790" height="${ME ? 72 : 150}" fill="#fff" stroke="#7f9db9" stroke-width="3"/>
+  <text x="80" y="${ME ? 1508 : 1415}" font-family="Arimo" font-size="30" fill="#aaa">type here... if u dare</text>
+  <rect x="870" y="${ME ? 1462 : 1440}" width="150" height="${ME ? 72 : 80}" rx="8" fill="url(#btn)" stroke="#555" stroke-width="3"/>
+  <text x="945" y="${ME ? 1509 : 1492}" font-family="Arimo" font-weight="700" font-size="32" fill="#222" text-anchor="middle">Send</text>
 
   <g transform="rotate(-8 830 255)">
     <rect x="660" y="208" width="360" height="86" rx="10" fill="#fff" stroke="${RED}" stroke-width="7"/>
@@ -84,7 +110,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await page.setContent(`<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Rubik+Wet+Paint&display=swap"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  await page.locator("svg").screenshot({ path: path.join(__dirname, "brootal-goblin-aim-ad.png") });
+  await page.locator("svg").screenshot({ path: ME ? path.join(__dirname, "source/private/brootal-goblin-aim-ad-me.png") : path.join(__dirname, "brootal-goblin-aim-ad.png") });
   await browser.close();
   console.log("rendered promo/brootal-goblin-aim-ad.png");
 })();
