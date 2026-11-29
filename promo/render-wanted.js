@@ -35,6 +35,7 @@ const lettering = `<image href="${img("promo/source/lettering-brootal@3x.png")}"
 // STORE=1: use photos of real store tees (kept in the untracked private folder) for the "what they got" part
 const STORE = !!process.env.STORE;
 const storeTee = n => `<image href="${img(`promo/source/private/store-tees/${n}.png`)}" x="60" y="440" width="960" height="1000" preserveAspectRatio="xMidYMid meet" style="filter: drop-shadow(0 12px 16px rgba(0,0,0,.35))"/>`;
+const BG = process.env.WOOD ? `<image href="${img("promo/source/private/store-tees/wood.jpg").replace("image/png", "image/jpeg")}" x="0" y="0" width="1080" height="1920"/>` : bedBg;
 const gotShots = STORE ? [1, 2, 3, 4].map(n => storeTee(n)) : null;
 // [name, seconds, svg body]
 const shots = [
@@ -42,10 +43,10 @@ const shots = [
   ["02", 0.9, `${skullBg}<image href="${img("logo/source/brootal-goblin-no-text.png")}" x="140" y="380" width="800" height="1083"/>${caption("what emo kids wanted:")}`],
   ["03", 0.9, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("what emo kids wanted:")}`],
   ["04", 0.9, `<image href="${img("logo/source/monster-face.png")}" x="0" y="420" width="1080" height="1080"/>${caption("what emo kids wanted:")}`],
-  ["05", 1.0, `${bedBg}${STORE ? gotShots[0] : `${boringTee("#e8e2d6", "#8a7f70", ["LIVE", "laugh love"])}`}${caption("vs what stores sell now:")}`],
-  ["06", 1.0, `${bedBg}${STORE ? gotShots[1] : `${boringTee("#9aa3a8", "#ffffff", ["GOOD VIBES", "only"])}`}${caption("vs what stores sell now:")}`],
-  ["07", 1.0, `${bedBg}${STORE ? gotShots[2] : `${boringTee("#f2f2f2", "#333", ["BASIC", "tee"])}`}${caption("vs what stores sell now:")}`],
-  ["08", 1.0, `${bedBg}${STORE ? gotShots[3] : `${boringTee("#c9b7a0", "#c9b7a0", [""])}`}${caption("vs what stores sell now:")}`],
+  ["05", 1.0, `${BG}${STORE ? gotShots[0] : `${boringTee("#e8e2d6", "#8a7f70", ["LIVE", "laugh love"])}`}${caption("vs what stores sell now:")}`],
+  ["06", 1.0, `${BG}${STORE ? gotShots[1] : `${boringTee("#9aa3a8", "#ffffff", ["GOOD VIBES", "only"])}`}${caption("vs what stores sell now:")}`],
+  ["07", 1.0, `${BG}${STORE ? gotShots[2] : `${boringTee("#f2f2f2", "#333", ["BASIC", "tee"])}`}${caption("vs what stores sell now:")}`],
+  ["08", 1.0, `${BG}${STORE ? gotShots[3] : `${boringTee("#c9b7a0", "#c9b7a0", [""])}`}${caption("vs what stores sell now:")}`],
   ["09", 1.4, `<rect width="1080" height="1920" fill="${BLACK}"/>${caption("so i made my own.", 980)}`],
   ["10", 3.2, `${skullBg}${lettering}<image href="${img("promo/brootal-goblin-unisex.png")}" x="150" y="400" width="780" height="897"/>
     <g transform="rotate(-4 540 1400)"><rect x="140" y="1320" width="800" height="130" rx="14" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
