@@ -36,6 +36,11 @@ const lettering = `<image href="${img("promo/source/lettering-brootal@3x.png")}"
 const STORE = !!process.env.STORE;
 const storeTee = n => `<image href="${img(`promo/source/private/store-tees/${n}.png`)}" x="60" y="440" width="960" height="1000" preserveAspectRatio="xMidYMid meet" style="filter: drop-shadow(0 12px 16px rgba(0,0,0,.35))"/>`;
 const BG = process.env.WOOD ? `<image href="${img("promo/source/private/store-tees/wood.jpg").replace("image/png", "image/jpeg")}" x="0" y="0" width="1080" height="1920"/>` : bedBg;
+// scene band tees for the "what emo/scene kids wanted" part (private folder); fitted into a photo card
+const WANTED = STORE && fs.existsSync(path.join(__dirname, "source/private/wanted-tees/1.jpg"));
+const jpg = f => "data:image/jpeg;base64," + fs.readFileSync(path.join(__dirname, "..", f)).toString("base64");
+const wantedCard = n => `<rect x="70" y="400" width="940" height="1180" rx="8" fill="#111" stroke="#fff" stroke-width="10" style="filter: drop-shadow(0 14px 18px rgba(0,0,0,.6))"/>
+  <image href="${jpg(`promo/source/private/wanted-tees/${n}.jpg`)}" x="80" y="410" width="920" height="1160" preserveAspectRatio="xMidYMid slice"/>`;
 const gotShots = STORE ? [1, 2, 3, 4].map(n => storeTee(n)) : null;
 // [name, seconds, svg body]
 const shots = [
@@ -43,9 +48,18 @@ const shots = [
   ["06", 1.0, `${BG}${STORE ? gotShots[1] : `${boringTee("#9aa3a8", "#ffffff", ["GOOD VIBES", "only"])}`}${caption("what stores sell now:")}`],
   ["07", 1.0, `${BG}${STORE ? gotShots[2] : `${boringTee("#f2f2f2", "#333", ["BASIC", "tee"])}`}${caption("what stores sell now:")}`],
   ["08", 1.0, `${BG}${STORE ? gotShots[3] : `${boringTee("#c9b7a0", "#c9b7a0", [""])}`}${caption("what stores sell now:")}`],
+  ...(WANTED ? [
+  ["w1", 0.9, `${skullBg}${wantedCard(1)}${caption("vs what emo/scene kids wanted:")}`],
+  ["w2", 0.9, `${skullBg}${wantedCard(2)}${caption("vs what emo/scene kids wanted:")}`],
+  ["w3", 0.9, `${skullBg}${wantedCard(3)}${caption("vs what emo/scene kids wanted:")}`],
+  ["w4", 0.9, `${skullBg}${wantedCard(4)}${caption("vs what emo/scene kids wanted:")}`],
+  ["01", 1.5, `${skullBg}<image href="${img("promo/brootal-goblin-unisex.png")}" x="90" y="420" width="900" height="1035"/>${caption("so i made my own.")}`],
+  ["03", 1.3, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("so i made my own.")}`],
+  ] : [
   ["01", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-unisex.png")}" x="90" y="420" width="900" height="1035"/>${caption("vs what emo/scene kids wanted:")}`],
   ["03", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("vs what emo/scene kids wanted:")}`],
   ["09", 1.4, `<rect width="1080" height="1920" fill="${BLACK}"/>${caption("so i made my own.", 980)}`],
+  ]),
   ["10", 3.2, `${skullBg}${lettering}<image href="${img("promo/brootal-goblin-unisex.png")}" x="150" y="400" width="780" height="897"/>
     <g transform="rotate(-4 540 1400)"><rect x="140" y="1320" width="800" height="130" rx="14" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
     <text x="540" y="1423" font-family="'Rubik Wet Paint'" font-size="104" fill="${RED}" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs">COMING SOON</text></g>
