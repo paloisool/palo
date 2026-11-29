@@ -39,12 +39,12 @@ const BG = process.env.WOOD ? `<image href="${img("promo/source/private/store-te
 const gotShots = STORE ? [1, 2, 3, 4].map(n => storeTee(n)) : null;
 // [name, seconds, svg body]
 const shots = [
-  ["01", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-unisex.png")}" x="90" y="420" width="900" height="1035"/>${caption("what emo/scene kids wanted:")}`],
-  ["03", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("what emo/scene kids wanted:")}`],
-  ["05", 1.0, `${BG}${STORE ? gotShots[0] : `${boringTee("#e8e2d6", "#8a7f70", ["LIVE", "laugh love"])}`}${caption("vs what stores sell now:")}`],
-  ["06", 1.0, `${BG}${STORE ? gotShots[1] : `${boringTee("#9aa3a8", "#ffffff", ["GOOD VIBES", "only"])}`}${caption("vs what stores sell now:")}`],
-  ["07", 1.0, `${BG}${STORE ? gotShots[2] : `${boringTee("#f2f2f2", "#333", ["BASIC", "tee"])}`}${caption("vs what stores sell now:")}`],
-  ["08", 1.0, `${BG}${STORE ? gotShots[3] : `${boringTee("#c9b7a0", "#c9b7a0", [""])}`}${caption("vs what stores sell now:")}`],
+  ["05", 1.0, `${BG}${STORE ? gotShots[0] : `${boringTee("#e8e2d6", "#8a7f70", ["LIVE", "laugh love"])}`}${caption("what stores sell now:")}`],
+  ["06", 1.0, `${BG}${STORE ? gotShots[1] : `${boringTee("#9aa3a8", "#ffffff", ["GOOD VIBES", "only"])}`}${caption("what stores sell now:")}`],
+  ["07", 1.0, `${BG}${STORE ? gotShots[2] : `${boringTee("#f2f2f2", "#333", ["BASIC", "tee"])}`}${caption("what stores sell now:")}`],
+  ["08", 1.0, `${BG}${STORE ? gotShots[3] : `${boringTee("#c9b7a0", "#c9b7a0", [""])}`}${caption("what stores sell now:")}`],
+  ["01", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-unisex.png")}" x="90" y="420" width="900" height="1035"/>${caption("vs what emo/scene kids wanted:")}`],
+  ["03", 1.4, `${skullBg}<image href="${img("promo/brootal-goblin-fitted.png")}" x="100" y="420" width="880" height="981"/>${caption("vs what emo/scene kids wanted:")}`],
   ["09", 1.4, `<rect width="1080" height="1920" fill="${BLACK}"/>${caption("so i made my own.", 980)}`],
   ["10", 3.2, `${skullBg}${lettering}<image href="${img("promo/brootal-goblin-unisex.png")}" x="150" y="400" width="780" height="897"/>
     <g transform="rotate(-4 540 1400)"><rect x="140" y="1320" width="800" height="130" rx="14" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
