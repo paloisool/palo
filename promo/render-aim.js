@@ -21,11 +21,10 @@ const lines = ME ? [
   [GN, "heyyy"],
   [UN, "who is this"],
   [GN, "ur new mascot &gt;:D"],
-  [GN, "look at my new fit"],
-  ["IMG"],
-  [UN, "lol i already got mine on"],
+  [UN, "look at my new fit"],
   ["ME"],
-  [GN, "...ok thats hard"],
+  [GN, "...wait thats ME on ur shirt"],
+  [GN, "ok thats hard"],
   [GN, "tell everyone 2 follow u 4 the drop"],
   [GN, "or i eat their eyeballs"],
   [UN, "rawr xD"],
@@ -45,9 +44,9 @@ let y = ME ? 520 : 548, chat = "";
 const LH = ME ? 48 : 54, FS = ME ? 30 : 33;
 for (const l of lines) {
   if (l[0] === "ME") {
-    chat += `<rect x="90" y="${y - 22}" width="194" height="256" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
-      <image href="${img(process.env.ME_PHOTO || "promo/source/private/selfie-brootal-goblin-purple-2008-hard.jpg").replace("image/png", "image/jpeg")}" x="97" y="${y - 15}" width="180" height="242" preserveAspectRatio="xMidYMid slice"/>`;
-    y += 274; continue;
+    chat += `<rect x="90" y="${y - 22}" width="354" height="470" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
+      <image href="${img(process.env.ME_PHOTO || "promo/source/private/selfie-brootal-goblin-purple-2008-hard.jpg").replace("image/png", "image/jpeg")}" x="97" y="${y - 15}" width="340" height="456" preserveAspectRatio="xMidYMid slice"/>`;
+    y += 490; continue;
   }
   if (l[0] === "IMG" && ME) {
     chat += `<rect x="90" y="${y - 22}" width="420" height="236" fill="#f3eefb" stroke="#c9bde6" stroke-width="3"/>
