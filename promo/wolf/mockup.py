@@ -16,7 +16,7 @@ blue = np.clip(np.array([88, 186, 232], np.float32) * (0.25 + 0.75 * t), 0, 255)
 a[..., :3] = blue
 shirt = Image.fromarray(a.astype(np.uint8), "RGBA")
 mk["DESIGN"] = "promo/wolf/brootal-wolf-print.png"
-out = mk["print_on"](shirt, (232, 105, 436))
+out = mk["print_on"](shirt, (225, 100, 450))
 out.save("promo/wolf/brootal-wolf-tee-blue.png")
 bg = Image.new("RGBA", out.size, (232, 234, 237, 255)); bg.alpha_composite(out)
 bg.convert("RGB").save("promo/wolf/brootal-wolf-tee-blue-preview.jpg", quality=92)
