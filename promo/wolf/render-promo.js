@@ -103,10 +103,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
     <rect x="${x - 150}" y="${y - 48}" width="300" height="84" rx="42" fill="${BLACK}" stroke="${RED}" stroke-width="8"/>
     <text x="${x}" y="${y + 14}" font-family="'Rubik Wet Paint'" font-size="46" fill="${RED}" text-anchor="middle" textLength="250" lengthAdjust="spacingAndGlyphs">${label}</text>
   </g>`).join("")}
-  <g font-family="'Rubik Wet Paint'" text-anchor="middle" fill="${RED}" stroke="#000" stroke-width="16" stroke-linejoin="round" paint-order="stroke" filter="url(#ink-outline)">
-    <text x="835" y="610" font-size="118" textLength="380" lengthAdjust="spacingAndGlyphs">${TITLE[0]}</text>
-    <text x="840" y="725" font-size="118" textLength="320" lengthAdjust="spacingAndGlyphs">${TITLE[1]}</text>
-  </g>
+  <image href="${img("promo/wolf/lettering-brootal@3x.png")}" x="640" y="492" width="380" height="${Math.round(380*195/362)}" filter="url(#ink-outline)"/>
+  <image href="${img("promo/wolf/lettering-wolf@3x.png")}" x="705" y="604" width="260" height="${Math.round(260*195/246)}" filter="url(#ink-outline)"/>
   ${band(1450, 470, "bot")}
   <g transform="rotate(-3 540 1650)">
     <rect x="70" y="1525" width="940" height="250" rx="18" fill="${BLACK}" stroke="${RED}" stroke-width="10"/>
