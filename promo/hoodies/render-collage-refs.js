@@ -40,7 +40,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   </defs>
   <image href="${data(path.join(P, "bg-stars.jpg"), "jpeg")}" x="0" y="0" width="1080" height="1920"/>
   <image href="${data(path.join(P, "checker.png"))}" x="0" y="0" width="1080" height="90" preserveAspectRatio="xMidYMid slice"/>
-  <text x="540" y="225" font-family="'Rubik Wet Paint'" font-size="140" fill="url(#gpink)" stroke="#000" stroke-width="14" paint-order="stroke" text-anchor="middle" textLength="960" lengthAdjust="spacingAndGlyphs">~*ZIP HOODIES*~</text>
+  ${process.env.TITLE ? (() => { const f = path.join(P, "../myspace", `title-${process.env.TITLE}.png`); const b = fs.readFileSync(f); const iw = b.readUInt32BE(16), ih = b.readUInt32BE(20); const w = 1000, h = Math.round(w * ih / iw);
+    return `<image href="${data(f)}" x="40" y="${175 - h / 2}" width="${w}" height="${h}" filter="url(#glow)"/>`; })()
+  : `<text x="540" y="225" font-family="'Rubik Wet Paint'" font-size="140" fill="url(#gpink)" stroke="#000" stroke-width="14" paint-order="stroke" text-anchor="middle" textLength="960" lengthAdjust="spacingAndGlyphs">~*ZIP HOODIES*~</text>`}
   ${hood("pink", 110, 420, -5)}${hood("blue", 540, 440, 4)}${hood("green", 110, 990, 3)}${hood("red", 545, 980, -4)}
   ${stickers.map(st).join("")}
   <g filter="url(#sticker)"><rect x="310" y="1560" width="470" height="170" fill="#ece9d8" stroke="#0a3fa0" stroke-width="4"/>
@@ -57,7 +59,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await p.setContent(`<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Rubik+Wet+Paint&display=swap"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(600);
-  await p.locator("svg").screenshot({ path: path.join(P, "brootal-hoodies-collage-refs.png") });
+  await p.locator("svg").screenshot({ path: path.join(P, `brootal-hoodies-collage-refs${process.env.TITLE ? "-" + process.env.TITLE : ""}.png`) });
   await b.close();
   console.log("rendered");
 })();
