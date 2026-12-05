@@ -5,7 +5,8 @@ const path = require("path");
 const { chromium } = require("playwright");
 const P = path.join(__dirname, "../source/private/collage");
 const data = (f, t = "png") => `data:image/${t};base64,` + fs.readFileSync(f).toString("base64");
-const c = n => data(path.join(P, `${n}.png`));
+const CUT = path.join(__dirname, "../source/private/myspace/cut");
+const c = n => data(path.join(CUT, `${n}.png`));
 let seed = 31;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 let glit = "";
@@ -13,15 +14,15 @@ for (let i = 0; i < 120; i++) glit += `<circle cx="${(rnd() * 40).toFixed(1)}" c
 
 // [name, x, y, width, rotation]
 const stickers = [
-  ["skull-heart", 20, 300, 150, -10], ["myspace-addict", 760, 250, 290, 7],
-  ["kitty-glasses", 840, 430, 210, 9], ["awesome", 20, 870, 150, -8],
-  ["checker-heart", 790, 830, 270, 10], ["gir-top", 455, 905, 180, -4],
-  ["domo", 10, 1340, 160, 6], ["rainbow-awesome", 900, 1350, 160, -7],
-  ["monster-can", 470, 1320, 95, 12], ["rawr-xd", 300, 245, 330, -6],
-  ["nyan", 20, 1555, 260, -5], ["emo-kitty", 880, 1520, 175, 8],
-  ["glitter-glue", 790, 1755, 260, 5], ["gir-bottom", 20, 1740, 190, -8],
+  ["rawr", 290, 245, 300, -6], ["myspace-addict", 730, 235, 320, 7],
+  ["skull-heart", 20, 300, 150, -10], ["kitty-glitter", 860, 450, 190, 9],
+  ["rainbow-star", 10, 640, 120, 10], ["pink-zebra-star", 955, 700, 110, -10],
+  ["awesome", 20, 870, 150, -8], ["checker-heart", 830, 850, 200, 10], ["gir-big", 470, 905, 150, -4],
+  ["leopard-heart", 10, 1350, 160, 6], ["awesome-rainbow", 905, 1350, 155, -7], ["monster-pink", 470, 1310, 90, 12],
+  ["nyan", 20, 1575, 270, -5], ["skull-bow", 880, 1530, 165, 8],
+  ["glitter-glue", 790, 1755, 260, 5], ["gir-happy", 40, 1665, 135, -8],
 ];
-const size = n => { const b = fs.readFileSync(path.join(P, `${n}.png`)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const size = n => { const b = fs.readFileSync(path.join(CUT, `${n}.png`)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 const st = ([n, x, y, w, r]) => { const [iw, ih] = size(n); const h = Math.round(w * ih / iw);
   return `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})" filter="url(#sticker)"><image href="${c(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`; };
 const hood = (f, x, y, r) => `<g transform="rotate(${r} ${x + 210} ${y + 233})" filter="url(#sticker)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="${x}" y="${y}" width="420" height="466"/></g>`;
