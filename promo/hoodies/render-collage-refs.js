@@ -28,7 +28,7 @@ const stickers = [
 ];
 const size = n => { const b = fs.readFileSync(path.join(CUT, `${n}.png`)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 const st = ([n, x, y, w, r]) => { const [iw, ih] = size(n); const h = Math.round(w * ih / iw);
-  return `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})" filter="url(#drop)"><image href="${c(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`; };
+  return `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})" filter="url(#glow)"><image href="${c(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`; };
 const hood = (f, x, y, r) => `<g transform="rotate(${r} ${x + 210} ${y + 233})" filter="url(#glow)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="${x}" y="${y}" width="420" height="466"/></g>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
