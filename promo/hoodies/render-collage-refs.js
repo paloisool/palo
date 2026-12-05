@@ -29,11 +29,12 @@ const stickers = [
 const size = n => { const b = fs.readFileSync(path.join(CUT, `${n}.png`)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 const st = ([n, x, y, w, r]) => { const [iw, ih] = size(n); const h = Math.round(w * ih / iw);
   return `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})" filter="url(#drop)"><image href="${c(n)}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`; };
-const hood = (f, x, y, r) => `<g transform="rotate(${r} ${x + 210} ${y + 233})" filter="url(#sticker)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="${x}" y="${y}" width="420" height="466"/></g>`;
+const hood = (f, x, y, r) => `<g transform="rotate(${r} ${x + 210} ${y + 233})" filter="url(#glow)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="${x}" y="${y}" width="420" height="466"/></g>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <defs>
     <pattern id="gpink" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#ff2fa0"/>${glit}</pattern>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feGaussianBlur in="d" stdDeviation="7" result="b"/><feFlood flood-color="#fff" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="drop" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".75"/></filter>
     <filter id="sticker" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feDropShadow in="w" dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".7" result="ws"/><feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
