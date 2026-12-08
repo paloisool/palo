@@ -9,6 +9,7 @@ const size = f => { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.
 const title = path.join(PV, "myspace/title-chrome-caps.png");
 const [tw, th] = size(title); const TW = 1000, TH = Math.round(TW * th / tw);
 
+const img = (n, x, y, w, extra = "") => { const f = path.join(PV, "myspace", n + ".png"); const [iw, ih] = size(f); return `<image href="${data(f)}" x="${x}" y="${y}" width="${w}" height="${Math.round(w * ih / iw)}" filter="url(#outline)" ${extra}/>`; };
 const rows = [
   ["pink", "#ff2fa0", "PINK", ["u have 47 bracelets on rn", "& ur top 8 is all besties"]],
   ["blue", "#2ec8ff", "BLUE", ["u cry 2 breakdowns", "& call it ur personality"]],
@@ -20,7 +21,8 @@ const row = ([f, c, label, lines], i) => {
   return `<g filter="url(#glow)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="70" y="${y}" width="250" height="277"/></g>
   <g filter="url(#shadow)">
     <rect x="350" y="${y + 30}" width="670" height="220" rx="14" fill="#0b0b12" stroke="${c}" stroke-width="6"/>
-    <text x="380" y="${y + 100}" font-family="'Rubik Wet Paint'" font-size="62" fill="${c}">${label}</text>
+    ${f === "pink" ? `<text x="380" y="${y + 100}" font-family="'Rubik Wet Paint'" font-size="62" fill="${c}">${label}</text>`
+      : img(`label-${f}`, 378, y + 46, { blue: 150, green: 210, red: 122 }[f])}
     <text x="380" y="${y + 160}" font-family="Arimo" font-weight="700" font-size="34" fill="#fff">${lines[0]}</text>
     <text x="380" y="${y + 205}" font-family="Arimo" font-weight="700" font-size="34" fill="#fff">${lines[1]}</text>
   </g>`;
@@ -29,16 +31,17 @@ const row = ([f, c, label, lines], i) => {
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <defs>
     <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feGaussianBlur in="d" stdDeviation="7" result="b"/><feFlood flood-color="#fff" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="outline" x="-5%" y="-10%" width="110%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#000"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".7"/></filter>
   </defs>
   <image href="${data(path.join(PV, "collage/bg-stars.jpg"), "jpeg")}" x="0" y="0" width="1080" height="1920"/>
   <rect width="1080" height="1920" fill="#000" opacity=".35"/>
   <image href="${data(path.join(PV, "collage/checker.png"))}" x="0" y="0" width="1080" height="70" preserveAspectRatio="xMidYMid slice"/>
   <image href="${data(title)}" x="40" y="130" width="${TW}" height="${TH}" filter="url(#glow)"/>
-  <text x="540" y="${175 + TH + 50}" font-family="'Rubik Wet Paint'" font-size="66" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="10" paint-order="stroke">what ur color says about u</text>
+  ${img("line-head", 60, 175 + TH, 960)}
   ${rows.map(row).join("")}
   <g filter="url(#shadow)"><rect x="110" y="1650" width="860" height="110" rx="14" fill="#0b0b12" stroke="#fff" stroke-width="5"/>
-    <text x="540" y="1722" font-family="'Rubik Wet Paint'" font-size="56" fill="#fff" text-anchor="middle">comment ur color xD</text></g>
+    ${img("line-comment", 150, 1672, 780)}</g>
   <text x="540" y="1830" font-family="Arimo" font-weight="700" font-size="40" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke">coming soon · follow @xx_brootalkidz_xx</text>
 </svg>`;
 (async () => {
