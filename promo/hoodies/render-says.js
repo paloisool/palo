@@ -22,8 +22,8 @@ const row = ([f, c, label, lines], i) => {
   return `<g filter="url(#glow)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="70" y="${y}" width="250" height="277"/></g>
   <g filter="url(#shadow)">
     <rect x="350" y="${y + 30}" width="670" height="220" rx="14" fill="#0b0b12" stroke="${c}" stroke-width="6"/>
-    ${f === "pink" ? `<text x="380" y="${y + 100}" font-family="'Rubik Wet Paint'" font-size="62" fill="#ff2fd0" filter="url(#neon)">${label}</text>`
-      : img(`label-${f}`, 378, y + 46, { blue: 150, green: 210, red: 122 }[f])}
+    ${false ? `<text x="380" y="${y + 100}" font-family="'Rubik Wet Paint'" font-size="62" fill="#ff2fd0" filter="url(#neon)">${label}</text>`
+      : img(`label-${f}`, 378, y + 46, { pink: 150, blue: 150, green: 210, red: 122 }[f])}
     <text x="380" y="${y + 160}" font-family="Arimo" font-weight="700" font-size="34" fill="#fff">${lines[0]}</text>
     <text x="380" y="${y + 205}" font-family="Arimo" font-weight="700" font-size="34" fill="#fff">${lines[1]}</text>
   </g>`;
