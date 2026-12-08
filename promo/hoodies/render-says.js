@@ -9,7 +9,7 @@ const size = f => { const b = fs.readFileSync(f); return [b.readUInt32BE(16), b.
 const title = path.join(PV, "myspace/title-chrome-caps.png");
 const [tw, th] = size(title); const TW = 1000, TH = Math.round(TW * th / tw);
 
-const img = (n, x, y, w, extra = "") => { const f = path.join(PV, "myspace", n + ".png"); const [iw, ih] = size(f); return `<image href="${data(f)}" x="${x}" y="${y}" width="${w}" height="${Math.round(w * ih / iw)}" filter="url(#outline)" ${extra}/>`; };
+const img = (n, x, y, w, extra = "") => { const f = path.join(PV, "myspace", n + ".png"); const [iw, ih] = size(f); return `<image href="${data(f)}" x="${x}" y="${y}" width="${w}" height="${Math.round(w * ih / iw)}" filter="url(#neon)" ${extra}/>`; };
 const rows = [
   ["pink", "#ff2fa0", "PINK", ["u have 47 bracelets on rn", "& ur top 8 is all besties"]],
   ["blue", "#2ec8ff", "BLUE", ["u cry 2 breakdowns", "& call it ur personality"]],
@@ -21,7 +21,7 @@ const row = ([f, c, label, lines], i) => {
   return `<g filter="url(#glow)"><image href="${data(path.join(__dirname, `hoodie-${f}.png`))}" x="70" y="${y}" width="250" height="277"/></g>
   <g filter="url(#shadow)">
     <rect x="350" y="${y + 30}" width="670" height="220" rx="14" fill="#0b0b12" stroke="${c}" stroke-width="6"/>
-    ${f === "pink" ? `<text x="380" y="${y + 100}" font-family="'Rubik Wet Paint'" font-size="62" fill="${c}">${label}</text>`
+    ${f === "pink" ? `<text x="380" y="${y + 100}" font-family="'Rubik Wet Paint'" font-size="62" fill="#ff2fd0" filter="url(#neon)">${label}</text>`
       : img(`label-${f}`, 378, y + 46, { blue: 150, green: 210, red: 122 }[f])}
     <text x="380" y="${y + 160}" font-family="Arimo" font-weight="700" font-size="34" fill="#fff">${lines[0]}</text>
     <text x="380" y="${y + 205}" font-family="Arimo" font-weight="700" font-size="34" fill="#fff">${lines[1]}</text>
@@ -31,6 +31,7 @@ const row = ([f, c, label, lines], i) => {
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <defs>
     <filter id="glow" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feGaussianBlur in="d" stdDeviation="7" result="b"/><feFlood flood-color="#fff" flood-opacity=".6"/><feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="neon" x="-10%" y="-40%" width="120%" height="180%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#000"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="g1"/><feGaussianBlur in="SourceGraphic" stdDeviation="16" result="g2"/><feMerge><feMergeNode in="g2"/><feMergeNode in="g1"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="outline" x="-5%" y="-10%" width="110%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feFlood flood-color="#000"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".7"/></filter>
   </defs>
