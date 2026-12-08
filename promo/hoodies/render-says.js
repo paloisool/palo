@@ -10,6 +10,7 @@ const title = path.join(PV, "myspace/title-chrome-caps.png");
 const [tw, th] = size(title); const TW = 1000, TH = Math.round(TW * th / tw);
 
 const img = (n, x, y, w, extra = "") => { const f = path.join(PV, "myspace", n + ".png"); const [iw, ih] = size(f); return `<image href="${data(f)}" x="${x}" y="${y}" width="${w}" height="${Math.round(w * ih / iw)}" filter="url(#neon)" ${extra}/>`; };
+const RB = process.env.RAINBOW ? "-rainbow" : "";
 const rows = [
   ["pink", "#ff2fa0", "PINK", ["u have 47 bracelets on rn", "& ur top 8 is all besties"]],
   ["blue", "#2ec8ff", "BLUE", ["u cry 2 breakdowns", "& call it ur personality"]],
@@ -39,10 +40,10 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   <rect width="1080" height="1920" fill="#000" opacity=".35"/>
   <image href="${data(path.join(PV, "collage/checker.png"))}" x="0" y="0" width="1080" height="70" preserveAspectRatio="xMidYMid slice"/>
   <image href="${data(title)}" x="40" y="130" width="${TW}" height="${TH}" filter="url(#glow)"/>
-  ${img("line-head", 60, 175 + TH, 960)}
+  ${img("line-head" + RB, 60, 175 + TH, 960)}
   ${rows.map(row).join("")}
   <g filter="url(#shadow)"><rect x="110" y="1650" width="860" height="110" rx="14" fill="#0b0b12" stroke="#fff" stroke-width="5"/>
-    ${img("line-comment", 150, 1672, 780)}</g>
+    ${img("line-comment" + RB, 150, 1672, 780)}</g>
   <text x="540" y="1830" font-family="Arimo" font-weight="700" font-size="40" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke">coming soon · follow @xx_brootalkidz_xx</text>
 </svg>`;
 (async () => {
@@ -51,7 +52,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" wid
   await p.setContent(`<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Rubik+Wet+Paint&display=swap"><style>html,body{margin:0;background:#000}</style></head><body>${svg}</body></html>`);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
-  await p.locator("svg").screenshot({ path: path.join(PV, "collage/brootal-hoodies-color-says.png") });
+  await p.locator("svg").screenshot({ path: path.join(PV, `collage/brootal-hoodies-color-says${RB}.png`) });
   await b.close();
   console.log("rendered");
 })();
