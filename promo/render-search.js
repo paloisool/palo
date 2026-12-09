@@ -24,9 +24,11 @@ shots.push(["t-hold", 0.6, 1, 1, search(word, false)]);
 ["ebay-1", "ebay-2", "ebay-3", "ebay-4"].forEach(n => shots.push([n, 1.1, 1.0, 1.06, shot(n)]));
 shots.push(["flash", 0.12, 1, 1, `<rect width="1080" height="1920" fill="#fff"/>`]);
 shots.push(["me", 3.4, 1.08, 1.0, `<image href="${d(path.join(PV, "real/raiders-purple.jpg"), "jpeg")}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
-  <rect width="1080" height="460" fill="url(#top)"/><rect y="1420" width="1080" height="500" fill="url(#bot)"/>
+  <rect width="1080" height="460" fill="url(#top)"/><rect y="1300" width="1080" height="620" fill="url(#bot)"/>
   ${cap("so i made my own.", 170, 70)}
   <g filter="url(#ink)"><image href="${d(path.join(__dirname, "source/lettering-brootal@3x.png"))}" x="130" y="210" width="400" height="222"/><image href="${d(path.join(__dirname, "source/lettering-goblin@3x.png"))}" x="550" y="210" width="345" height="228"/></g>
+  <g transform="rotate(-3 540 1440)"><rect x="110" y="1385" width="860" height="105" rx="14" fill="#fff" stroke="#000" stroke-width="5"/>
+  <text x="540" y="1458" font-family="Arimo" font-weight="700" font-size="50" fill="#111" text-anchor="middle">affordable. original. no reprints.</text></g>
   <g transform="rotate(-4 540 1600)"><rect x="190" y="1540" width="700" height="120" rx="14" fill="#000" stroke="${RED}" stroke-width="8"/>
   <text x="540" y="1635" font-family="'Rubik Wet Paint'" font-size="92" fill="${RED}" text-anchor="middle" textLength="620" lengthAdjust="spacingAndGlyphs">COMING SOON</text></g>
   ${cap("follow @xx_brootalkidz_xx", 1760, 50)}`]);
