@@ -14,13 +14,14 @@ const search = (typed, cursor) => `${stars}${cap("pov: ur looking 4 myspace tees
   <rect x="90" y="820" width="900" height="130" rx="65" fill="#fff" stroke="#ff2fa0" stroke-width="8"/>
   <circle cx="175" cy="882" r="28" fill="none" stroke="#666" stroke-width="8"/><path d="M195,902 L222,929" stroke="#666" stroke-width="9" stroke-linecap="round"/>
   <text x="255" y="905" font-family="Arimo" font-size="62" fill="#222">${typed}${cursor ? "|" : ""}</text>`;
-const tee = n => `${stars}<rect x="90" y="330" width="900" height="1150" rx="10" fill="#fff"/>
-  <image href="${d(path.join(PV, `wanted-tees/${n}.jpg`), "jpeg")}" x="100" y="340" width="880" height="1130" preserveAspectRatio="xMidYMid slice"/>${cap("its all just old band merch", 230)}`;
+const shot = n => `${stars}<rect x="130" y="300" width="820" height="1340" rx="18" fill="#111" stroke="#fff" stroke-width="6"/>
+  <image href="${d(path.join(PV, `wanted-tees/${n}.jpg`), "jpeg")}" x="140" y="310" width="800" height="1320" preserveAspectRatio="xMidYMid meet"/>
+  ${cap("its all just overpriced", 160)}${cap("scammers &amp; reprints 💀", 240)}`;
 const word = "myspace tees";
 const shots = [];
 for (let i = 0; i <= word.length; i++) shots.push([`t${String(i).padStart(2, "0")}`, i === 0 ? 0.6 : 0.09, 1, 1, search(word.slice(0, i), true)]);
 shots.push(["t-hold", 0.6, 1, 1, search(word, false)]);
-[1, 2, 3, 4].forEach(n => shots.push([`w${n}`, 0.75, 1.0, 1.06, tee(n)]));
+["ebay-1", "ebay-2", "ebay-3", "ebay-4"].forEach(n => shots.push([n, 1.1, 1.0, 1.06, shot(n)]));
 shots.push(["flash", 0.12, 1, 1, `<rect width="1080" height="1920" fill="#fff"/>`]);
 shots.push(["me", 3.4, 1.08, 1.0, `<image href="${d(path.join(PV, "real/raiders-purple.jpg"), "jpeg")}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
   <rect width="1080" height="460" fill="url(#top)"/><rect y="1420" width="1080" height="500" fill="url(#bot)"/>
