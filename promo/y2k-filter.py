@@ -10,7 +10,8 @@ from PIL import Image, ImageFilter
 
 src, dst = sys.argv[1], sys.argv[2]
 mode = sys.argv[3] if len(sys.argv) > 3 else "soft"
-im = Image.open(src).convert("RGB").resize((1080, 1440), Image.LANCZOS)
+from PIL import ImageOps
+im = ImageOps.exif_transpose(Image.open(src)).convert("RGB").resize((1080, 1440), Image.LANCZOS)
 x = np.array(im, dtype=np.float32) / 255
 H, W = x.shape[:2]
 yy, xx = np.mgrid[0:H, 0:W]
