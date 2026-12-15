@@ -69,14 +69,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     <!-- crack through the broken heart is cut out (no ink) -->
     <g transform="translate(905 1140) scale(1.25)"><path d="M100 52 L86 88 L112 112 L90 150 L104 176" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="round"/></g>
   </mask></defs>
-  <g fill="#000" mask="url(#cutmask)">
+  <g fill="#000">
     ${checkers('tl')}${checkers('br')}
-    ${splat(1120, 230, 70)}${splat(240, 1560, 60)}${splat(1215, 1010, 34)}${splat(150, 760, 30)}
-    <image href="${img('brootal-kids-black.png')}" x="75" y="520" width="1200" height="${1200 * 1041 / 3507}"/>
-    <image href="${img('stay-brootal-black.png')}" x="300" y="${520 + 1200 * 1041 / 3507 + 30}" width="750" height="${750 * 1043 / 3737}"/>
-    ${heart(170, 1140, 1.25, 'check')}
-    ${heart(530, 1200, 1.1, 'outline')}
-    ${heart(905, 1140, 1.25, 'broken')}
+    ${splat(1120, 230, 70)}${splat(240, 1560, 60)}${splat(1215, 1110, 34)}${splat(140, 1180, 30)}
+    <image href="${img('brootal-kids-black.png')}" x="75" y="600" width="1200" height="${1200 * 1041 / 3507}"/>
+    <image href="${img('stay-brootal-black.png')}" x="300" y="${600 + 1200 * 1041 / 3507 + 30}" width="750" height="${750 * 1043 / 3737}"/>
   </g>
 </svg>`;
 
