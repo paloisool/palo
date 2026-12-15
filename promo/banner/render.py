@@ -19,6 +19,12 @@ for _ in range(55):
 B=np.array(bg,np.float32); m=np.array(spl.filter(ImageFilter.GaussianBlur(1)),np.float32)[...,None]/255
 light=(B.mean(2,keepdims=True)>128)
 B=np.where(light,B*(1-m)+12*m,B*(1-m)+232*m)*0.55
+import os
+BG=os.environ.get('BG')
+if BG:
+    src=Image.open(BG).convert('RGB'); src=src.resize((1500,round(src.height*1500/src.width)),Image.LANCZOS)
+    tile=Image.new('RGB',(W,src.height)); tile.paste(src,(0,0)); tile.paste(src.transpose(Image.FLIP_LEFT_RIGHT),(1500,0))
+    t=(tile.height-H)//2; B=np.array(tile.crop((0,t,W,t+H)),np.float32)*0.6
 # dark center band so the logo reads
 yy,xx=np.mgrid[0:H,0:W]; band=np.exp(-((xx-W/2)/600)**2)*0.6
 B=B*(1-band[...,None])
@@ -36,10 +42,11 @@ def place(im,cx,cy,h,rot=0,col=None):
     img.alpha_composite(i,(int(cx-i.width/2),int(cy-i.height/2)))
 PINK,CYAN,LIME=(255,47,200),(40,245,255),(57,255,20)
 # icons scattered behind
+for_icons = [] if os.environ.get('NO_ICONS') else [1]
 for f,cx,cy,h,r in [('designs/pentagram/pentagram-lime.png',220,170,230,-10),('designs/knuckles/knuckles-pink-solid.png',2800,140,150,12),
                     ('designs/hearts/heart-pink-checker.png',2840,860,220,14),('designs/barbed/barbed-hearts-cyan.png',150,860,260,-8),
                     ('designs/hearts/heart-broken.png',1080,880,170,-12),('designs/hearts/heart-neon.png',1930,880,170,10)]:
-    place(load(f),cx,cy,h,r)
+    if for_icons: place(load(f),cx,cy,h,r)
 # left: tees
 place(load('promo/brootal-goblin-unisex.png'),480,560,760,-5,PINK)
 place(load('promo/wolf/brootal-wolf-unisex-blue.png'),860,600,720,5,CYAN)
@@ -51,4 +58,4 @@ place(load('promo/hoodies/hoodie-pink.png'),2650,600,640,5,PINK)
 place(load('tags/brootal-kids-neon-text.png'),1500,400,330)
 place(load('tags/stay-brootal-neon-text.png'),1500,640,190)
 d=ImageDraw.Draw(img)
-img.convert('RGB').save('promo/banner/brootal-kids-banner.png'); print('ok')
+img.convert('RGB').save(os.environ.get('OUT','promo/banner/brootal-kids-banner.png')); print('ok')
