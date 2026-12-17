@@ -20,7 +20,7 @@
   {
     "name": "Extras",
     "settings": [
-      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Leave empty to use the Brootal Goblin." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Leave empty to use the Brootal Kids badge logo." },
       { "type": "checkbox", "id": "enable_sparkles", "label": "Sparkles when you click", "default": true },
       { "type": "checkbox", "id": "cart_note", "label": "Let customers leave a note in the cart", "default": false }
     ]
