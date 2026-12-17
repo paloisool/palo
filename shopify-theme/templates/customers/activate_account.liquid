@@ -1,0 +1,12 @@
+<div class="page-width narrow">
+  <section class="box">
+    <h1 class="box-head">{{ 'customer.activate' | t }}</h1>
+    {%- form 'activate_customer_password', class: 'stack-form' -%}
+      {{ form.errors | default_errors }}
+      <label>{{ 'customer.password' | t }}<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+      <label>{{ 'customer.password_confirm' | t }}<input type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
+      <button type="submit" class="btn-glitter">{{ 'customer.activate' | t }}</button>
+      <button type="submit" name="decline" class="btn-plain">{{ 'customer.decline' | t }}</button>
+    {%- endform -%}
+  </section>
+</div>

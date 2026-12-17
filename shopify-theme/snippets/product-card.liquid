@@ -1,0 +1,41 @@
+{%- comment -%}
+  Renders a product card.
+  Accepts: product (product object), show_add (bool)
+{%- endcomment -%}
+{%- liquid
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<div class="card{% unless product.available %} is-sold{% endunless %}">
+  {%- unless product.available -%}
+    <span class="tag sold">{{ 'products.product.sold_out' | t }}</span>
+  {%- else -%}
+    {%- if on_sale -%}<span class="tag rare">{{ 'products.product.on_sale' | t }}</span>{%- endif -%}
+  {%- endunless -%}
+  <a class="img" href="{{ product.url }}">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.featured_media.alt | default: product.title, widths: '200, 300, 400, 600', sizes: '(max-width: 420px) 46vw, 200px' }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </a>
+  <h4><a href="{{ product.url }}">{{ product.title }}</a></h4>
+  {%- if product.type != blank -%}<div class="meta">{{ product.type | downcase }}</div>{%- endif -%}
+  <div class="price">
+    {%- if product.price_varies -%}{{ 'products.product.from' | t }} {% endif -%}
+    {{ product.price | money }}
+    {%- if on_sale -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+  </div>
+  {%- if show_add and product.available -%}
+    {%- if product.has_only_default_variant -%}
+      {%- form 'product', product, class: 'card-form', data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn-glitter btn-small">{{ 'products.product.add_to_cart' | t }}</button>
+      {%- endform -%}
+    {%- else -%}
+      <a class="btn-glitter btn-small" href="{{ product.url }}">{{ 'products.product.choose_size' | t }}</a>
+    {%- endif -%}
+  {%- endif -%}
+</div>

@@ -1,0 +1,12 @@
+<div class="page-width">
+  <section class="box center">
+    <h1 class="box-head">{{ 'general.404_title' | t }}</h1>
+    <p class="big-404">404 :'(</p>
+    <p>{{ 'general.404_text' | t }}</p>
+    <p><a class="btn-glitter" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+  </section>
+</div>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

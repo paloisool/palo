@@ -1,0 +1,33 @@
+<div class="page-width">
+  <section class="box">
+    <h1 class="box-head">{{ 'customer.addresses' | t }}</h1>
+    <p><a href="{{ routes.account_url }}">&larr; {{ 'customer.account' | t }}</a></p>
+    {%- paginate customer.addresses by 10 -%}
+      {%- for address in customer.addresses -%}
+        <div class="address-card">
+          {%- if address == customer.default_address -%}<b>{{ 'customer.default' | t }}</b>{%- endif -%}
+          {{ address | format_address }}
+          <details>
+            <summary>{{ 'customer.edit' | t }}</summary>
+            {%- form 'customer_address', address, class: 'stack-form' -%}
+              {% render 'address-fields', form: form, prefix: address.id %}
+              <button type="submit" class="btn-plain">{{ 'customer.save' | t }}</button>
+            {%- endform -%}
+          </details>
+          <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="btn-plain">{{ 'customer.delete' | t }}</button>
+          </form>
+        </div>
+      {%- endfor -%}
+      {%- if paginate.pages > 1 -%}<nav class="pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+    <details>
+      <summary>{{ 'customer.add_address' | t }}</summary>
+      {%- form 'customer_address', customer.new_address, class: 'stack-form' -%}
+        {% render 'address-fields', form: form, prefix: 'new' %}
+        <button type="submit" class="btn-glitter">{{ 'customer.save' | t }}</button>
+      {%- endform -%}
+    </details>
+  </section>
+</div>

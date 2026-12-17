@@ -1,0 +1,30 @@
+<div class="page-width narrow">
+  <section class="box">
+    <h1 class="box-head">{{ 'customer.login' | t }}</h1>
+    <div id="LoginForm">
+      {%- form 'customer_login', class: 'stack-form' -%}
+        {{ form.errors | default_errors }}
+        <label>{{ 'customer.email' | t }}<input type="email" name="customer[email]" autocomplete="email" required></label>
+        {%- if form.password_needed -%}
+          <label>{{ 'customer.password' | t }}<input type="password" name="customer[password]" autocomplete="current-password"></label>
+          <a href="#recover" data-toggle-recover>{{ 'customer.forgot' | t }}</a>
+        {%- endif -%}
+        <button type="submit" class="btn-glitter">{{ 'customer.sign_in' | t }}</button>
+        <a href="{{ routes.account_register_url }}">{{ 'customer.create' | t }}</a>
+      {%- endform -%}
+    </div>
+    <div id="recover">
+      <h2>{{ 'customer.reset' | t }}</h2>
+      {%- form 'recover_customer_password', class: 'stack-form' -%}
+        {{ form.errors | default_errors }}
+        {%- if form.posted_successfully? -%}<p class="ok">{{ 'customer.reset_sent' | t }}</p>{%- endif -%}
+        <label>{{ 'customer.email' | t }}<input type="email" name="email" autocomplete="email" required></label>
+        <button type="submit" class="btn-plain">{{ 'customer.submit' | t }}</button>
+      {%- endform -%}
+    </div>
+    {%- if shop.checkout.guest_login -%}
+      <h2>{{ 'customer.guest' | t }}</h2>
+      {%- form 'guest_login' -%}<button type="submit" class="btn-plain">{{ 'customer.guest_continue' | t }}</button>{%- endform -%}
+    {%- endif -%}
+  </section>
+</div>

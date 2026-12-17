@@ -1,0 +1,68 @@
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="logo-ms" href="{{ routes.root_url }}">
+      {{- section.settings.topbar_name | default: shop.name | downcase -}}<span class="dot">.</span><small>{{ section.settings.topbar_tag }}</small>
+    </a>
+    <nav class="toplinks" aria-label="{{ 'general.main_menu' | t }}">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- unless forloop.last %} | {% endunless -%}
+      {%- endfor -%}
+      {%- if section.settings.menu.links.size > 0 %} | {% endif -%}
+      <a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a> |
+      {%- if shop.customer_accounts_enabled %}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{{ 'customer.account' | t }}</a> |
+      {%- endif %}
+      <a href="{{ routes.cart_url }}" class="cart-link">{{ 'cart.title_short' | t }} (<span class="cart-count" data-cart-count>{{ cart.item_count }}</span>)</a>
+    </nav>
+  </div>
+</div>
+
+<header class="banner">
+  {%- if section.settings.show_stars -%}
+    <div class="stars-row" aria-hidden="true">✦ ✧ ★ ✦ ☆ ✧ ✦ ★ ✧ ☆ ✦ ✧ ★ ✦ ☆ ✧ ✦ ★ ✦ ✧ ★ ✦ ☆ ✧</div>
+  {%- endif -%}
+
+  <a href="{{ routes.root_url }}" class="banner-logo">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 1400 | image_tag: alt: shop.name, class: 'wordmark', loading: 'eager', widths: '400, 700, 1000, 1400', sizes: '(max-width: 760px) 92vw, 700px' }}
+    {%- else -%}
+      <img class="wordmark" src="{{ 'brootal-kids-neon.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1200" height="421" loading="eager">
+    {%- endif -%}
+  </a>
+
+  {%- if section.settings.tagline != blank -%}
+    <p class="subtitle">{{ section.settings.tagline }}</p>
+  {%- endif -%}
+
+  {%- assign messages = section.settings.marquee | newline_to_br | split: '<br />' -%}
+  {%- if section.settings.marquee != blank -%}
+    <div class="marquee" aria-label="{{ 'general.announcements' | t }}">
+      <div class="marquee-track">
+        {%- for i in (1..2) -%}
+          {%- for m in messages -%}
+            {%- assign msg = m | strip -%}
+            {%- if msg != blank -%}<span{% if i == 2 %} aria-hidden="true"{% endif %}>{{ msg }}</span>{%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+  <div class="checker" aria-hidden="true"></div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "topbar_name", "label": "Top bar name", "default": "brootalspace" },
+    { "type": "text", "id": "topbar_tag", "label": "Top bar tagline", "default": "a place for scene kids" },
+    { "type": "image_picker", "id": "logo", "label": "Logo / wordmark", "info": "Leave empty to use the neon BROOTAL KIDS lettering." },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "~*~ stay brootal ~*~ emo + scene tees and hoodies ~*~" },
+    { "type": "textarea", "id": "marquee", "label": "Scrolling announcements", "info": "One message per line.", "default": "☠ NEW DROP: scene zip hoodies in pink + blue ☠\n♥ original designs, made in small batches ♥\n★ stay brootal ★" },
+    { "type": "checkbox", "id": "show_stars", "label": "Show star row", "default": true }
+  ]
+}
+{% endschema %}

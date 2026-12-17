@@ -1,0 +1,13 @@
+<div class="page-width narrow">
+  <section class="box">
+    <h1 class="box-head">{{ 'customer.create' | t }}</h1>
+    {%- form 'create_customer', class: 'stack-form' -%}
+      {{ form.errors | default_errors }}
+      <label>{{ 'customer.first_name' | t }}<input type="text" name="customer[first_name]" autocomplete="given-name"></label>
+      <label>{{ 'customer.last_name' | t }}<input type="text" name="customer[last_name]" autocomplete="family-name"></label>
+      <label>{{ 'customer.email' | t }}<input type="email" name="customer[email]" autocomplete="email" required></label>
+      <label>{{ 'customer.password' | t }}<input type="password" name="customer[password]" autocomplete="new-password" required></label>
+      <button type="submit" class="btn-glitter">{{ 'customer.create' | t }}</button>
+    {%- endform -%}
+  </section>
+</div>

@@ -1,0 +1,15 @@
+<div class="page-width">
+  <section class="box">
+    <h1 class="box-head">📌 {{ article.title }}</h1>
+    <p class="when">{{ article.published_at | time_tag: format: 'date' }}</p>
+    {%- if article.image -%}
+      {{ article.image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'article-img', alt: article.title }}
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    <p><a href="{{ blog.url }}">&larr; {{ 'blogs.back' | t }}</a></p>
+  </section>
+</div>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

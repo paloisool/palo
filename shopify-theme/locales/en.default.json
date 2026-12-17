@@ -1,0 +1,148 @@
+{
+  "general": {
+    "skip_to_content": "skip 2 content",
+    "main_menu": "main menu",
+    "announcements": "announcements",
+    "search": "search",
+    "search_placeholder": "search 4 ur new fave fit...",
+    "search_results": {
+      "one": "{{ count }} result 4 \"{{ terms }}\"",
+      "other": "{{ count }} results 4 \"{{ terms }}\""
+    },
+    "page": "page {{ page }}",
+    "pagination": "pages",
+    "close": "close",
+    "404_title": "page not found",
+    "404_text": "this page ran away 2 a warped tour in 2007 and never came back."
+  },
+  "home": {
+    "online_now": "ONLINE NOW!",
+    "mood": "Mood",
+    "view_my": "View My",
+    "merch": "Merch",
+    "vibes": "Vibes",
+    "contacting": "Contacting {{ name }}",
+    "view_cart": "View Cart",
+    "all_merch": "All Merch",
+    "follow_tiktok": "Follow on TikTok",
+    "follow_ig": "Follow on IG",
+    "send_message": "Send Message",
+    "bulletins": "Bulletins",
+    "profile_song": "Profile Song",
+    "now_playing": "NOW PLAYING:",
+    "prev_song": "previous song",
+    "play_pause": "play or pause",
+    "next_song": "next song",
+    "interests": "{{ name }}'s Interests",
+    "details": "Details",
+    "blinkies": "blinkies 4 u",
+    "extended_network": "{{ name }} is in your extended network",
+    "latest_bulletin": "{{ name }}'s Latest Bulletin",
+    "friend_space": "{{ name }}'s Friend Space",
+    "top8_count": {
+      "one": "{{ name }} has {{ count }} best-selling friend.",
+      "other": "{{ name }} has {{ count }} best-selling friends."
+    },
+    "view_all": "View All of {{ name }}'s Merch",
+    "see_more": "see all the merch →",
+    "pick_collection": "pick a collection 4 this box in the theme editor.",
+    "sample_product": "ur product here"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "add 2 cart ♥",
+      "added": "added 2 cart!! xD",
+      "choose_size": "pick ur size",
+      "sold_out": "SOLD OUT",
+      "on_sale": "SALE",
+      "from": "from",
+      "quantity": "qty",
+      "shipping": "Shipping",
+      "error": "something broke :'( try again",
+      "view_image": "view image {{ n }}"
+    }
+  },
+  "collections": {
+    "count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "sort": "sort",
+    "empty": "nothing here yet... new drop coming soon",
+    "list_title": "ALL COLLECTIONS"
+  },
+  "cart": {
+    "title": "ur cart",
+    "title_short": "Cart",
+    "remove": "remove",
+    "note": "note 4 us (optional)",
+    "subtotal": "subtotal",
+    "taxes_shipping": "taxes + shipping get added at checkout",
+    "update": "update",
+    "checkout": "checkout xD",
+    "empty": "ur cart is empty :'(",
+    "continue": "go shop"
+  },
+  "blogs": {
+    "empty": "no bulletins yet.",
+    "back": "back 2 bulletins"
+  },
+  "password": {
+    "coming_soon": "coming soon xD",
+    "email": "ur email",
+    "notify": "tell me when it drops",
+    "signed_up": "ur on the list!! ♥",
+    "owner": "store owner? enter password",
+    "password": "password",
+    "enter": "enter"
+  },
+  "gift_card": {
+    "title": "gift card",
+    "code": "code",
+    "expired": "this gift card is expired or disabled."
+  },
+  "customer": {
+    "account": "Account",
+    "login": "log in",
+    "sign_in": "sign in",
+    "email": "email",
+    "password": "password",
+    "password_confirm": "confirm password",
+    "forgot": "forgot ur password?",
+    "create": "create account",
+    "reset": "reset password",
+    "reset_sent": "check ur email 4 a reset link.",
+    "submit": "submit",
+    "guest": "continue as guest",
+    "guest_continue": "continue",
+    "first_name": "first name",
+    "last_name": "last name",
+    "log_out": "log out",
+    "addresses": "addresses",
+    "orders": "ur orders",
+    "order": "order",
+    "date": "date",
+    "status": "status",
+    "total": "total",
+    "no_orders": "no orders yet.",
+    "cancelled": "cancelled",
+    "product": "item",
+    "track": "track",
+    "shipping_address": "shipping address",
+    "default": "default address",
+    "edit": "edit",
+    "delete": "delete",
+    "save": "save",
+    "add_address": "add a new address",
+    "address1": "address",
+    "address2": "apt, suite, etc.",
+    "city": "city",
+    "country": "country",
+    "province": "state",
+    "zip": "zip",
+    "phone": "phone",
+    "set_default": "set as default",
+    "activate": "activate account",
+    "decline": "decline"
+  }
+}

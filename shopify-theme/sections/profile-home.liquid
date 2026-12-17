@@ -1,0 +1,242 @@
+{%- liquid
+  assign name = section.settings.profile_name | default: shop.name
+  assign shop_collection = section.settings.shop_collection
+  assign top8_collection = section.settings.top8_collection | default: shop_collection
+-%}
+<div class="profile">
+
+  <aside class="col-left">
+
+    <section class="box profile-card">
+      <h2 class="name-tag">{{ name }}</h2>
+      <div class="pfp-wrap">
+        <div class="pfp">
+          {%- if section.settings.pfp != blank -%}
+            {{ section.settings.pfp | image_url: width: 300, height: 300, crop: 'center' | image_tag: alt: name, loading: 'eager' }}
+          {%- else -%}
+            <img src="{{ 'brootal-pfp.jpg' | asset_url }}" alt="{{ name | escape }}" width="600" height="600" loading="eager">
+          {%- endif -%}
+        </div>
+        <ul class="pfp-info">
+          {%- if section.settings.quote != blank -%}<li>"{{ section.settings.quote }}"</li>{%- endif -%}
+          {%- if section.settings.location != blank -%}<li>{{ section.settings.location }}</li>{%- endif -%}
+          <li class="online"><span class="online-dot"></span> {{ 'home.online_now' | t }}</li>
+        </ul>
+      </div>
+      {%- if section.settings.moods != blank -%}
+        <p class="mood" data-moods="{{ section.settings.moods | escape }}"><b>{{ 'home.mood' | t }}:</b> <span data-mood-text></span></p>
+      {%- endif -%}
+      <p class="view-more"><b>{{ 'home.view_my' | t }}:</b> <a href="#shop">{{ 'home.merch' | t }}</a> | <a href="#about">{{ 'home.vibes' | t }}</a></p>
+    </section>
+
+    <section class="box contact-box">
+      <h3 class="box-head">{{ 'home.contacting' | t: name: name }}</h3>
+      <div class="contact-grid">
+        <a href="{{ routes.cart_url }}">🛒 {{ 'home.view_cart' | t }}</a>
+        <a href="{{ routes.all_products_collection_url }}">⭐ {{ 'home.all_merch' | t }}</a>
+        {%- if section.settings.tiktok != blank -%}<a href="{{ section.settings.tiktok }}" target="_blank" rel="noopener">➕ {{ 'home.follow_tiktok' | t }}</a>{%- endif -%}
+        {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" target="_blank" rel="noopener">📸 {{ 'home.follow_ig' | t }}</a>{%- endif -%}
+        {%- if section.settings.contact_page != blank -%}<a href="{{ section.settings.contact_page.url }}">✉ {{ 'home.send_message' | t }}</a>{%- endif -%}
+        <a href="#bulletin">📌 {{ 'home.bulletins' | t }}</a>
+      </div>
+    </section>
+
+    {%- if section.settings.songs != blank -%}
+      <section class="box">
+        <h3 class="box-head">♫ {{ 'home.profile_song' | t }} ♫</h3>
+        <div class="player" data-songs="{{ section.settings.songs | escape }}">
+          <div class="player-screen">
+            <div class="np-label">{{ 'home.now_playing' | t }}</div>
+            <div class="np-song"><span data-song-text></span></div>
+            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="player-btns">
+            <button type="button" data-song-prev aria-label="{{ 'home.prev_song' | t }}">⏮</button>
+            <button type="button" data-song-play aria-label="{{ 'home.play_pause' | t }}">⏯</button>
+            <button type="button" data-song-next aria-label="{{ 'home.next_song' | t }}">⏭</button>
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+
+    {%- liquid
+      assign interest_count = 0
+      assign detail_count = 0
+      for block in section.blocks
+        if block.type == 'interest'
+          assign interest_count = interest_count | plus: 1
+        elsif block.type == 'detail'
+          assign detail_count = detail_count | plus: 1
+        endif
+      endfor
+    -%}
+
+    {%- if interest_count > 0 -%}
+      <section class="box" id="about">
+        <h3 class="box-head">{{ 'home.interests' | t: name: name }}</h3>
+        <table class="interests">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'interest' -%}
+              <tr {{ block.shopify_attributes }}><th>{{ block.settings.label }}</th><td>{{ block.settings.text }}</td></tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </table>
+      </section>
+    {%- endif -%}
+
+    {%- if detail_count > 0 -%}
+      <section class="box">
+        <h3 class="box-head">{{ 'home.details' | t }}</h3>
+        <table class="interests">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'detail' -%}
+              <tr {{ block.shopify_attributes }}><th>{{ block.settings.label }}</th><td>{{ block.settings.text }}</td></tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </table>
+      </section>
+    {%- endif -%}
+
+    {%- if section.settings.blinkies != blank -%}
+      {%- assign blinks = section.settings.blinkies | split: ',' -%}
+      <section class="box blinkies-box">
+        <h3 class="box-head">{{ 'home.blinkies' | t }}</h3>
+        <div class="blinkies">
+          {%- for b in blinks -%}
+            {%- assign n = forloop.index0 | modulo: 8 | plus: 1 -%}
+            <span class="blinkie b{{ n }}">{{ b | strip }}</span>
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+  </aside>
+
+  <div class="col-right">
+
+    <section class="box network-box">
+      <p class="network">{{ 'home.extended_network' | t: name: name }}</p>
+    </section>
+
+    {%- if section.settings.bulletin != blank -%}
+      <section class="box" id="bulletin">
+        <h3 class="box-head">{{ 'home.latest_bulletin' | t: name: name }}</h3>
+        <div class="blurb rte">
+          {{ section.settings.bulletin }}
+          {%- if section.settings.signoff != blank -%}<p class="sig">{{ section.settings.signoff }}</p>{%- endif -%}
+        </div>
+      </section>
+    {%- endif -%}
+
+    <section class="box" id="top8">
+      <h3 class="box-head">{{ 'home.friend_space' | t: name: name }}</h3>
+      {%- if top8_collection != blank and top8_collection.products_count > 0 -%}
+        {%- assign top8_n = top8_collection.products_count | at_most: 8 -%}
+        <p class="top8-count">{{ 'home.top8_count' | t: name: name, count: top8_n }}</p>
+        <div class="top8">
+          {%- for product in top8_collection.products limit: 8 -%}
+            <a class="friend" href="{{ product.url }}">
+              <div class="thumb">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', alt: product.title }}
+                {%- else -%}
+                  {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder' }}
+                {%- endif -%}
+              </div>
+              <b>{{ product.title }}</b>
+            </a>
+          {%- endfor -%}
+        </div>
+        <p class="view-all"><a href="{{ top8_collection.url }}">{{ 'home.view_all' | t: name: name }}</a></p>
+      {%- else -%}
+        <p class="top8-count">{{ 'home.pick_collection' | t }}</p>
+      {%- endif -%}
+    </section>
+
+    <section class="box" id="shop">
+      <h3 class="box-head">☠ {{ section.settings.shop_heading }} ☠</h3>
+      {%- if shop_collection != blank and shop_collection.products_count > 0 -%}
+        <div class="shop-grid">
+          {%- for product in shop_collection.products limit: section.settings.shop_limit -%}
+            {% render 'product-card', product: product, show_add: true %}
+          {%- endfor -%}
+        </div>
+        {%- if shop_collection.products_count > section.settings.shop_limit -%}
+          <p class="view-all"><a href="{{ shop_collection.url }}">{{ 'home.see_more' | t }}</a></p>
+        {%- endif -%}
+      {%- else -%}
+        <div class="shop-grid">
+          {%- for i in (1..4) -%}
+            <div class="card">
+              <span class="img">{{ 'product-apparel-' | append: i | placeholder_svg_tag: 'placeholder' }}</span>
+              <h4>{{ 'home.sample_product' | t }}</h4>
+              <div class="price">$40.00</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <p class="top8-count">{{ 'home.pick_collection' | t }}</p>
+      {%- endif -%}
+    </section>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "MySpace profile",
+  "tag": "section",
+  "class": "section-profile",
+  "settings": [
+    { "type": "header", "content": "Profile" },
+    { "type": "text", "id": "profile_name", "label": "Profile name", "default": "xX Brootal Kids Xx" },
+    { "type": "image_picker", "id": "pfp", "label": "Profile picture", "info": "Leave empty to use the Brootal Goblin." },
+    { "type": "text", "id": "quote", "label": "Profile quote", "default": "just a small brand w/ big feelings" },
+    { "type": "text", "id": "location", "label": "Location line", "default": "Chicago, IL" },
+    { "type": "text", "id": "moods", "label": "Moods", "info": "Comma separated. One shows at random.", "default": "brootal xD, angsty :'(, scene ^_^, emo >.<, sleepy -_-, crushed </3, hyper :D" },
+    { "type": "url", "id": "tiktok", "label": "TikTok link" },
+    { "type": "url", "id": "instagram", "label": "Instagram link" },
+    { "type": "page", "id": "contact_page", "label": "Contact page" },
+    { "type": "header", "content": "Profile song" },
+    { "type": "textarea", "id": "songs", "label": "Songs", "info": "One per line. Leave empty to hide the player.", "default": "asking alexandria - the final episode (let's change the channel)\nattack attack! - stick stickly\nbullet for my valentine - tears don't fall\nescape the fate - situations\nblack veil brides - knives and pens\nblessthefall - hey baby, here's that song you wanted\nmayday parade - jamie all over\nfalling in reverse - the drug in me is you\nbring me the horizon - chelsea smile\nof mice & men - second & sebring\nthe devil wears prada - hey john, what's your name again?\na skylit drive - wires and the concept of breathing\nalesana - the thespian\ntaking back sunday - cute without the 'e' (cut from the team)\na day to remember - the downfall of us all\nthe used - the taste of ink\nchiodos - there's no penguins in alaska\nunderoath - writing on the walls\nbreathe carolina - blackout\ndance gavin dance - me and zoloft get along just fine" },
+    { "type": "header", "content": "Bulletin" },
+    { "type": "richtext", "id": "bulletin", "label": "Bulletin text", "default": "<p><b>★ About me:</b></p><p>heyyy!! welcome 2 my page &lt;3 i'm Brootal Kids, a lil scene brand bringing back the y2k emo days: side bangs, studded belts and top 8 drama. every tee + hoodie here is my own design, made in small batches.</p><p>pick ur faves + ur size, add 2 cart and check out. <b>thank u sm for supporting a small brand!!</b></p>" },
+    { "type": "text", "id": "signoff", "label": "Sign-off", "default": "~ xoxo, stay brootal ~ ♥♡♥" },
+    { "type": "header", "content": "Products" },
+    { "type": "collection", "id": "top8_collection", "label": "Top 8 collection", "info": "First 8 products show as your Top 8 friends." },
+    { "type": "collection", "id": "shop_collection", "label": "Shop collection" },
+    { "type": "text", "id": "shop_heading", "label": "Shop heading", "default": "THE MERCH" },
+    { "type": "range", "id": "shop_limit", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 12 },
+    { "type": "header", "content": "Blinkies" },
+    { "type": "text", "id": "blinkies", "label": "Blinkies", "info": "Comma separated. Leave empty to hide.", "default": "rawr xD, stay brootal, i ♥ band tees, scene queen, emo 4 ever, y2k 4 ever, eyeliner ✓, ~*~ scene ~*~" }
+  ],
+  "blocks": [
+    {
+      "type": "interest",
+      "name": "Interest row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "General" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "drawing skulls in the margins" }
+      ]
+    },
+    {
+      "type": "detail",
+      "name": "Details row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Status:" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Taken (by my merch)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MySpace profile",
+      "blocks": [
+        { "type": "interest", "settings": { "label": "General", "text": "drawing skulls in the margins, eyeliner, side bangs, studded belts, checkered everything" } },
+        { "type": "interest", "settings": { "label": "Music", "text": "emo, screamo, scene, post-hardcore, crunkcore" } },
+        { "type": "detail", "settings": { "label": "Status:", "text": "Taken (by my merch)" } },
+        { "type": "detail", "settings": { "label": "Here for:", "text": "Networking, Selling Hoodies" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

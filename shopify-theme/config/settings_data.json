@@ -1,0 +1,22 @@
+{
+  "current": {
+    "color_pink": "#FF2FA0",
+    "color_lime": "#39FF14",
+    "color_cyan": "#28F5FF",
+    "color_purple": "#9D00FF",
+    "color_bg": "#050505",
+    "enable_sparkles": true,
+    "cart_note": false
+  },
+  "presets": {
+    "Default": {
+      "color_pink": "#FF2FA0",
+      "color_lime": "#39FF14",
+      "color_cyan": "#28F5FF",
+      "color_purple": "#9D00FF",
+      "color_bg": "#050505",
+      "enable_sparkles": true,
+      "cart_note": false
+    }
+  }
+}

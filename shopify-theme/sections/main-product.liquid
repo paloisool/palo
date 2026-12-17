@@ -1,0 +1,117 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+<div class="page-width">
+  <section class="box product-window">
+    <div class="win-titlebar">
+      <span>{{ product.title | downcase | replace: ' ', '_' }}.exe</span>
+      <a class="win-btn" href="{{ routes.all_products_collection_url }}" aria-label="{{ 'general.close' | t }}">✖</a>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-media">
+        {%- if product.media.size > 0 -%}
+          <div class="main-image" data-main-image>
+            {%- assign featured = current_variant.featured_media | default: product.featured_media -%}
+            {{ featured | image_url: width: 1200 | image_tag: loading: 'eager', widths: '400, 600, 800, 1200', sizes: '(max-width: 760px) 92vw, 450px', alt: featured.alt | default: product.title, data-main-img: '' }}
+          </div>
+          {%- if product.media.size > 1 -%}
+            <div class="thumbs">
+              {%- for media in product.media -%}
+                {%- if media.media_type == 'image' -%}
+                  <button type="button" class="thumb-btn{% if media.id == featured.id %} active{% endif %}" data-thumb data-src="{{ media | image_url: width: 1200 }}" data-media-id="{{ media.id }}" aria-label="{{ 'products.product.view_image' | t: n: forloop.index }}">
+                    {{ media | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="main-image">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}</div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-info">
+        <h1 class="product-title">{{ product.title }}</h1>
+        <div class="m-price" data-price>
+          {{ current_variant.price | money }}
+          {%- if current_variant.compare_at_price > current_variant.price -%} <s>{{ current_variant.compare_at_price | money }}</s>{%- endif -%}
+        </div>
+
+        {%- form 'product', product, class: 'product-form', data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="option">
+                <legend>{{ option.name }}</legend>
+                <div class="option-pills">
+                  {%- for value in option.values -%}
+                    <label class="pill">
+                      <input type="radio" name="option-{{ forloop.parentloop.index0 }}" value="{{ value | escape }}" data-option-index="{{ forloop.parentloop.index0 }}" {% if option.selected_value == value %}checked{% endif %}>
+                      <span>{{ value }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div class="qty-pick">
+            <label for="Quantity">{{ 'products.product.quantity' | t }}</label>
+            <input id="Quantity" type="number" name="quantity" value="1" min="1" max="20">
+          </div>
+
+          <button type="submit" class="btn-glitter add-btn" data-add-btn {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+          {{ form | payment_button }}
+        {%- endform -%}
+
+        {%- if section.settings.size_note != blank -%}
+          <p class="size-note">📏 {{ section.settings.size_note }}</p>
+        {%- endif -%}
+
+        <div class="m-desc rte">{{ product.description }}</div>
+
+        {%- if section.settings.shipping_note != blank -%}
+          <dl class="specs">
+            <dt>{{ 'products.product.shipping' | t }}</dt><dd>{{ section.settings.shipping_note }}</dd>
+          </dl>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" data-product-json>
+  {
+    "variants": [
+      {%- for v in product.variants -%}
+        {
+          "id": {{ v.id }},
+          "options": {{ v.options | json }},
+          "available": {{ v.available | json }},
+          "price": {{ v.price | money | json }},
+          "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %},
+          "image": {% if v.featured_media %}{{ v.featured_media | image_url: width: 1200 | json }}{% else %}null{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{%- assign product_jsonld = product | structured_data -%}
+{%- if product_jsonld -%}
+<script type="application/ld+json">{{ product_jsonld }}</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [
+    { "type": "text", "id": "size_note", "label": "Size note", "default": "scene cut: fitted 2000s fit, runs small. size up 4 a looser fit." },
+    { "type": "text", "id": "shipping_note", "label": "Shipping note", "default": "made in small batches + packed by us. ships in 3–5 biz days." }
+  ]
+}
+{% endschema %}

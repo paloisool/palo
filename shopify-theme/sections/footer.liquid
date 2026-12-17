@@ -1,0 +1,47 @@
+<footer class="footer">
+  <div class="checker" aria-hidden="true"></div>
+
+  <img class="footer-stay" src="{{ 'stay-brootal-neon.png' | asset_url }}" alt="Stay Brootal" width="1200" height="397" loading="lazy">
+
+  {%- if section.settings.tiktok != blank or section.settings.instagram != blank -%}
+    <p class="socials">
+      {%- if section.settings.tiktok != blank -%}<a class="badge badge-tt" href="{{ section.settings.tiktok }}" target="_blank" rel="noopener">tiktok</a>{%- endif -%}
+      {%- if section.settings.instagram != blank -%}<a class="badge badge-ig" href="{{ section.settings.instagram }}" target="_blank" rel="noopener">instagram</a>{%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if section.settings.menu.links.size > 0 -%}
+    <p class="foot-links">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>{% unless forloop.last %} · {% endunless %}
+      {%- endfor -%}
+    </p>
+  {%- endif -%}
+
+  {%- if section.settings.show_badges -%}
+    <p class="badges" aria-hidden="true">
+      <span class="badge">best viewed in 800x600</span>
+      <span class="badge">rawr xD</span>
+      <span class="badge">scene 4 lyfe</span>
+      <span class="badge">no ads ever</span>
+    </p>
+  {%- endif -%}
+
+  <p class="copy">
+    &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}{% if section.settings.copy != blank %} · {{ section.settings.copy }}{% endif %}
+  </p>
+  <p class="copy powered">{{ powered_by_link }}</p>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "url", "id": "tiktok", "label": "TikTok link" },
+    { "type": "url", "id": "instagram", "label": "Instagram link" },
+    { "type": "checkbox", "id": "show_badges", "label": "Show old-web badges", "default": true },
+    { "type": "text", "id": "copy", "label": "Footer note", "default": "all designs are original. pls don't steal them, it's not very scene of u" }
+  ]
+}
+{% endschema %}
