@@ -1,6 +1,7 @@
-// TikTok / reels ad (1080 x 1920) from the real wolf tee photo.
-// The photo stays in the untracked private folder, and so does the output.
-// run from repo root: node promo/render-wolf-ad.js
+// TikTok / reels ad (1080 x 1920) from a real photo of the tees.
+// Photos stay in the untracked private folder, and so do the outputs.
+// run from repo root: node promo/render-wolf-ad.js [photo.jpg] [out.png] [caption] [title] [tag1] [tag2]
+// e.g. node promo/render-wolf-ad.js both-tees-myspace.jpg both-tees-ad.png "the whole fit xD" "GOBLIN + WOLF TEES" "2 NEW TEES" "OUT NOW"
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -8,6 +9,7 @@ const ROOT = path.join(__dirname, "..");
 const P = path.join(__dirname, "source/private/real");
 const d = (f, t = "png") => `data:image/${t};base64,` + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 
+const [PHOTO = "wolf-tee-hats.jpg", OUT = "wolf-tee-ad.png", CAPTION = "my new fave fit xD", TITLE = "BROOTAL WOLF TEE", TAG1 = "WOLF TEE", TAG2 = "OUT NOW"] = process.argv.slice(2);
 const PINK = "#FF2FA0", LIME = "#39FF14", CYAN = "#28F5FF", PURPLE = "#9D00FF";
 const checker = (y, h = 36) => {
   let s = "";
@@ -25,8 +27,8 @@ ${checker(0)}
 <!-- photo, myspace style frame -->
 <g transform="rotate(-1.5 540 980)">
   <rect x="78" y="390" width="924" height="1170" fill="#fff"/>
-  <image href="${d("promo/source/private/real/wolf-tee-hats.jpg", "jpeg")}" x="96" y="408" width="888" height="1080" preserveAspectRatio="xMidYMid slice" style="filter:saturate(1.12) contrast(1.05)"/>
-  <text x="540" y="1535" font-family="'VT323'" font-size="44" fill="#111" text-anchor="middle">my new fave fit xD ♥</text>
+  <image href="${d("promo/source/private/real/" + PHOTO, "jpeg")}" x="96" y="408" width="888" height="1080" preserveAspectRatio="xMidYMax slice" style="filter:saturate(1.12) contrast(1.05)"/>
+  <text x="540" y="1535" font-family="'VT323'" font-size="44" fill="#111" text-anchor="middle">${CAPTION} ♥</text>
 </g>
 
 <!-- badge sticker -->
@@ -35,11 +37,11 @@ ${checker(0)}
 <!-- price tag -->
 <g transform="rotate(-8 170 1300)">
   <rect x="40" y="1240" width="270" height="110" rx="10" fill="${PINK}" stroke="#000" stroke-width="6"/>
-  <text x="175" y="1290" font-family="'Press Start 2P'" font-size="22" fill="#fff" text-anchor="middle">WOLF TEE</text>
-  <text x="175" y="1330" font-family="'Press Start 2P'" font-size="22" fill="#000" text-anchor="middle">OUT NOW</text>
+  <text x="175" y="1290" font-family="'Press Start 2P'" font-size="22" fill="#fff" text-anchor="middle">${TAG1}</text>
+  <text x="175" y="1330" font-family="'Press Start 2P'" font-size="22" fill="#000" text-anchor="middle">${TAG2}</text>
 </g>
 
-<text x="540" y="1645" font-family="'Press Start 2P'" font-size="40" fill="${CYAN}" text-anchor="middle" filter="url(#glow)">BROOTAL WOLF TEE</text>
+<text x="540" y="1645" font-family="'Press Start 2P'" font-size="${TITLE.length > 16 ? 34 : 40}" fill="${CYAN}" text-anchor="middle" filter="url(#glow)">${TITLE}</text>
 <text x="540" y="1712" font-family="'VT323'" font-size="58" fill="#fff" text-anchor="middle">link in bio ★ @xx_brootalkidz_xx</text>
 <image href="${d("tags/stay-brootal-neon-text.png")}" x="330" y="1722" width="420" height="139"/>
 ${checker(1884)}
@@ -55,7 +57,7 @@ ${sparkle(70, 200, 1.4, PINK)}${sparkle(1010, 210, 1.1, CYAN)}${sparkle(980, 163
     </defs>${svg}</svg></body></html>`);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
-  await p.locator("svg").screenshot({ path: path.join(P, "wolf-tee-ad.png") });
+  await p.locator("svg").screenshot({ path: path.join(P, OUT) });
   await b.close();
-  console.log("rendered", path.join(P, "wolf-tee-ad.png"));
+  console.log("rendered", path.join(P, OUT));
 })();
