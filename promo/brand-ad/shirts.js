@@ -3,6 +3,7 @@
 // run from repo root:
 //   python3 promo/brand-ad/layers.py
 //   node promo/brand-ad/shirts.js [out.png] [title] [sub]
+// ICONS=1 adds the scene icons (pentagram, knuckles, hearts); off by default.
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
@@ -27,10 +28,10 @@ html,body{margin:0;background:#000}
 .sub{position:absolute;left:0;width:1080px;text-align:center;font-family:'Metal Mania';font-size:54px;color:#fff;
   text-shadow:0 0 4px #000,0 0 14px ${CYAN},0 0 30px ${CYAN}}
 </style></head><body><div id="c">
-${img("designs/pentagram/pentagram-lime.png", 30, 360, 190, -10, LIME, 8)}
+${process.env.ICONS ? `${img("designs/pentagram/pentagram-lime.png", 30, 360, 190, -10, LIME, 8)}
 ${img("designs/knuckles/knuckles-pink-solid.png", 820, 400, 200, 14, PINK, 8)}
 ${img("designs/barbed/barbed-hearts-cyan.png", 10, 1300, 230, -8, CYAN, 6)}
-${img("designs/hearts/heart-broken.png", 900, 1330, 140, 12, PINK, 6)}
+${img("designs/hearts/heart-broken.png", 900, 1330, 140, 12, PINK, 6)}` : ""}
 ${img("promo/brootal-goblin-unisex.png", -20, 470, 730, -6, PINK, 22)}
 ${img("promo/wolf/brootal-wolf-unisex-blue.png", 370, 620, 730, 5, CYAN, 22)}
 <img class="logo" src="${d("promo/source/private/gen/brootal-kids-clean.png")}">
