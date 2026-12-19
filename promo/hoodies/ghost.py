@@ -67,33 +67,74 @@ def cut(im):
 def finish(im, m, hem):
     W, H = im.size
     m = m.astype(np.uint8)
+    rgb0 = np.array(im).astype(np.float32)
     lum = np.array(im.convert("L")).astype(int)
-    # neck / hood opening: inside the convex hull of the top part, where the hoodie isn't
     ys, xs = np.nonzero(m)
     top, bot = ys.min(), ys.max()
     c = top + int((bot - top) * 0.28)
+    # area around the neck / folded-down hood: convex hull of the top part, minus the fabric
     hull = np.zeros_like(m)
     cv2.fillConvexPoly(hull, cv2.convexHull(np.column_stack([xs[ys < c], ys[ys < c]]).astype(np.int32)), 1)
     hull[c:] = 0
-    neck = (hull == 1) & (m == 0)
-    rgb = np.array(im).astype(np.float32)
-    yy = np.mgrid[0:H, 0:W][0].astype(np.float32)
-    shade = 18 + 22 * np.clip((yy - top) / max(1, c - top), 0, 1)  # darker deeper in the hood
-    rgb = np.where(neck[..., None], shade[..., None].repeat(3, 2), rgb)
+    R = (hull == 1) & (m == 0)
+    sat = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2HSV)[..., 1].astype(int)
+    lining = R & (lum < 55) & (sat < 70)  # real black lining in the photo (dark hair is brown, so it's left out)
+    unknown = R & ~lining            # hair / skin covering the hood or neck
+    # hood rim = where fabric meets the real lining; fit a smooth curve through it
+    rim = (m == 1) & np.roll(lining, 4, axis=0)
+    ry, rx = np.nonzero(rim[:c])
+    fill_fab = np.zeros_like(m, bool)
+    if len(rx) > 30:
+        poly = np.polyfit(rx, ry, 3)
+        yr = np.polyval(poly, np.arange(W))
+        below = yy_grid(H, W) >= yr[None, :]
+        fill_fab = unknown & below
+    keep = biggest(fill_holes(((m == 1) | R).astype(np.uint8)))
+    # anything kept that isn't fabric, real lining or rebuilt fabric is hair/skin -> lining
+    # (the real lining is replaced too, so the whole opening is one smooth shade)
+    fill_lin = (keep == 1) & (m == 0) & ~fill_fab
+    rgb = rgb0.copy()
+    # fabric fill: copy the pattern from just below, same column
+    if fill_fab.any():
+        med = np.median(rgb0[m == 1], axis=0)
+        fy, fx = np.nonzero(fill_fab)
+        for x in np.unique(fx):
+            col = fy[fx == x]
+            off = col.max() - col.min() + 20
+            for y in col:
+                sy = min(H - 1, y + off)
+                rgb[y, x] = rgb0[sy, x] if m[sy, x] else med
+    # lining fill: dark, a little darker deeper in
+    yy = yy_grid(H, W)
+    shade = 16 + 18 * np.clip((yy - top) / max(1, c - top), 0, 1)
+    lin_rgb = shade[..., None].repeat(3, 2)
+    # soft shadow: lining gets a touch lighter right next to the fabric edge
+    dist = cv2.distanceTransform(fill_lin.astype(np.uint8), cv2.DIST_L2, 5)
+    lin_rgb = lin_rgb + 14 * np.exp(-dist / 6)[..., None]
+    rgb = np.where(fill_lin[..., None], lin_rgb, rgb)
     # hem: one clean charcoal so pants never show through
     dark = rgb[(hem == 1) & (lum < 75)]
     hem_col = np.median(dark, axis=0) if len(dark) > 50 else np.array([34., 34., 36.])
     rgb = np.where((hem == 1)[..., None], hem_col + (rgb - hem_col) * 0.25, rgb)
-    alpha = ((m == 1) | neck).astype(np.uint8) * 255
-    # pull the edge in a little so no white studio halo is left, then soften
-    alpha = cv2.GaussianBlur(cv2.erode(alpha, np.ones((5, 5), np.uint8), iterations=2), (5, 5), 0)
-    # defringe: edge pixels take the colour from a few px further inside
-    inner = cv2.erode(alpha, np.ones((9, 9), np.uint8))
-    edge = (alpha > 0) & (inner < 200)
-    fill = cv2.inpaint(rgb.clip(0, 255).astype(np.uint8), edge.astype(np.uint8), 3, cv2.INPAINT_TELEA).astype(np.float32)
-    rgb = np.where(edge[..., None], fill, rgb)
+    # edge: follow the real outline against the white studio background (smooth, anti-aliased),
+    # but only where the original is background; elsewhere (hair, pants) use the mask
+    white = rgb0.min(2)
+    bg_a = np.clip((255 - white - 6) / 28, 0, 1)          # 0 on white studio bg, 1 on anything else
+    soft = cv2.GaussianBlur(keep.astype(np.float32), (5, 5), 0)
+    near_bg = cv2.dilate((bg_a < 0.5).astype(np.uint8), np.ones((5, 5), np.uint8)) == 1
+    a = np.where(near_bg, np.minimum(bg_a, cv2.dilate(keep, np.ones((5, 5), np.uint8)).astype(np.float32)), soft)
+    a[keep == 0] = np.minimum(a[keep == 0], soft[keep == 0])
+    # un-mix the white studio background from the soft edge pixels
+    af = np.clip(a, 1e-3, 1)[..., None]
+    rgb = np.where((a > 0.02)[..., None] & (a < 0.98)[..., None] & near_bg[..., None],
+                   (rgb - (1 - af) * 255) / af, rgb)
+    alpha = (a * 255).astype(np.uint8)
     alpha[biggest(alpha > 20) == 0] = 0
     return Image.fromarray(np.dstack([rgb.clip(0, 255).astype(np.uint8), alpha]), "RGBA")
+
+
+def yy_grid(H, W):
+    return np.mgrid[0:H, 0:W][0].astype(np.float32)
 
 
 def main():
