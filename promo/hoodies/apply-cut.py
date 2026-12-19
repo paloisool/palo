@@ -1,5 +1,6 @@
 """Copies a hand-made hoodie cutout onto the other color variants of the same mockup photo.
 The variants are the same photo recolored, so the cut lines up pixel for pixel.
+Brown hair left inside the cut near the top (hood opening) is painted over with the black lining.
 Usage: python3 promo/hoodies/apply-cut.py cut_on_white.jpg matching_original.jpg out_dir other1.jpg [other2.jpg ...]
 Finds where the cut sits in the original, takes everything that isn't white as the hoodie,
 and writes <name>-white.jpg (same framing as the cut) and <name>.png (transparent) for each photo.
@@ -27,8 +28,21 @@ n, lab, stats, _ = cv2.connectedComponentsWithStats((a > 0.5).astype(np.uint8))
 main = lab == (1 + np.argmax(stats[1:, cv2.CC_STAT_AREA]))
 main = cv2.dilate(main.astype(np.uint8), np.ones((5, 5), np.uint8)) == 1
 a = a * main  # drop leftover specks (stray hair bits)
+ys = np.nonzero(a > 0.5)[0]
+top_rows = ys.min() + int((ys.max() - ys.min()) * 0.15)
+# hair in the hood opening: warm brown (r > g > b), top of the hoodie only.
+# Found on the reference photo only, then used for every colour (same photo), so red fabric is never mistaken for hair.
+rs = ref[oy:oy + H, ox:ox + W]
+rr, gg, bb = rs[..., 0], rs[..., 1], rs[..., 2]
+hair = (rr > gg + 8) & (gg > bb) & (rr > 55) & (rr - bb > 25) & (rr < 235)
+hair[top_rows:] = False
+hair = cv2.dilate(hair.astype(np.uint8), np.ones((5, 5), np.uint8)) == 1
+lining = (rs.max(2) < 60) & ~hair
+lining[top_rows:] = False
 for p in [ref_p] + others:
     src = np.array(Image.open(p).convert("RGB")).astype(np.float32)[oy:oy + H, ox:ox + W]
+    if hair.any() and lining.sum() > 50:
+        src[hair] = np.median(src[lining], axis=0)
     name = os.path.splitext(os.path.basename(p))[0]
     white = src * a[..., None] + 255 * (1 - a[..., None])
     Image.fromarray(white.clip(0, 255).astype(np.uint8)).save(f"{out_dir}/{name}-white.jpg", quality=95)
