@@ -46,6 +46,14 @@ for p in [ref_p] + others:
     name = os.path.splitext(os.path.basename(p))[0]
     white = src * a[..., None] + 255 * (1 - a[..., None])
     Image.fromarray(white.clip(0, 255).astype(np.uint8)).save(f"{out_dir}/{name}-white.jpg", quality=95)
-    rgba = Image.fromarray(np.dstack([src.clip(0, 255).astype(np.uint8), (a * 255).astype(np.uint8)]), "RGBA")
+    # transparent version: pull the edge in 1px and un-mix the white studio background,
+    # so there's no white outline when it's put on a dark background
+    at = cv2.erode(a.astype(np.float32), np.ones((3, 3), np.uint8))
+    edge = cv2.dilate((a > 0).astype(np.uint8), np.ones((9, 9), np.uint8)) & (cv2.erode((a > 0.99).astype(np.uint8), np.ones((9, 9), np.uint8)) == 0)
+    lum_s = src.min(2)
+    wf = np.clip((lum_s - 120) / 135, 0, 1) * edge  # how much white is mixed into edge pixels
+    clean = np.where((wf > 0)[..., None], (src - 255 * wf[..., None] * 0.85) / (1 - wf[..., None] * 0.85), src)
+    at = at * (1 - 0.6 * wf)
+    rgba = Image.fromarray(np.dstack([clean.clip(0, 255).astype(np.uint8), (at * 255).astype(np.uint8)]), "RGBA")
     rgba.crop(rgba.getbbox()).save(f"{out_dir}/{name}.png")
     print("saved", name)
