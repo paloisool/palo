@@ -25,7 +25,7 @@ const REFS = [
   ["gir-big", 20, 960, 140, -4], ["checker-heart", 870, 990, 190, 10],
   ["leopard-heart", 0, 1250, 155, 6], ["awesome-rainbow", 915, 1240, 150, -7],
   ["welcome-myspace", 170, 1375, 210, -8], ["love-emo", 450, 1395, 125, -6], ["hottie", 640, 1385, 180, 7],
-  ["gir-happy", 20, 1690, 130, -8], ["myspace-whore", 10, 1125, 270, -6], ["skull-bow", 905, 1690, 150, 8],
+  ["gir-happy", 20, 1690, 130, -8], ["myspace-whore", 10, 1125, 270, -6], ["boo-you-whore", 515, 340, 165, 8], ["suck-it", 850, 1465, 160, 6], ["skull-bow", 905, 1690, 150, 8],
 ];
 const CUT = path.join(ROOT, "promo/source/private/myspace/cut");
 const refSticker = ([n, x, y, w, r]) => {
