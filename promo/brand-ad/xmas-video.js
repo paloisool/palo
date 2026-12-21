@@ -1,9 +1,9 @@
-// "Don't know what to get them for Christmas?" video ad (1080 x 1920, 30 fps, ~15 s, no audio:
-// add a trending sound in TikTok/IG). Frames are drawn in the page for each time t, screenshotted, then
+// "Don't know what to get them for Christmas?" video ad (1080 x 1920, 30 fps, 16 s). Silent by default
+// (add a trending sound in TikTok/IG); AUDIO=1 adds the ElevenLabs voiceover + music. Frames are drawn in the page for each time t, screenshotted, then
 // joined with ffmpeg. Uses the private hoodie cutouts + collage stickers, so the output stays private.
 // run from repo root:
 //   python3 promo/brand-ad/layers.py
-//   node promo/brand-ad/xmas-video.js [out.mp4]
+//   [AUDIO=1] node promo/brand-ad/xmas-video.js [out.mp4]
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 const [OUT = "promo/source/private/xmas-video.mp4"] = process.argv.slice(2);
-const FPS = 30, DUR = 15;
+const FPS = 30, DUR = 16;
 const PINK = "#FF2FA0", LIME = "#39FF14", CYAN = "#28F5FF", RED = "#FF2A45", GREEN = "#3CCB4A";
 const HC = (c) => `promo/source/private/hoodies-your-cut/hoodie-${c}-front-transparent.png`;
 const STK = (n) => `promo/source/private/myspace/cut/${n}.png`;
@@ -26,8 +26,13 @@ const PRODUCTS = [
   [HC("green"), GREEN, "for the grinch ;)", "stay brootal zip hoodie", "$37.99"],
   [HC("red"), RED, "for santa's emo kid", "stay brootal zip hoodie", "$37.99"],
 ];
-// scene times (s)
-const T_HOOK = 0, T_SAY = 3.0, T_PROD = 4.6, PER = 1.2, T_END = T_PROD + PER * PRODUCTS.length; // 11.8
+// scene times (s), lined up with the voiceover's word timings
+const HOOKT = [0.16, 0.36, 0.48, 0.6, 0.72, 0.88, 1.04, 1.52];   // "don't know what to get them for christmas??"
+const T_SAY = 1.95, T_SAY2 = 3.75;                                // "say less." / "get them something brootal."
+const STARTS = [5.7, 6.85, 7.9, 10.2, 10.7, 11.25];               // goblin, wolf, (hoodies in) pink, blue, green, red
+const T_PROD = STARTS[0], T_END = 12.05;                          // "brootal kids. link in bio. stay brootal."
+// voiceover + music (ElevenLabs, private): AUDIO=1 mixes them in; their files carry a C2PA "AI-generated" tag
+const VOICE = "promo/source/private/audio/voice.mp3", MUSIC = "promo/source/private/audio/music.mp3";
 
 const html = `<!doctype html><html><head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rubik+Wet+Paint&family=VT323&display=swap">
@@ -76,7 +81,7 @@ html,body{margin:0;background:#000}
 </div>
 <script>
 const P = ${JSON.stringify(PRODUCTS.map(([f, g, c, n, p]) => [d(f), g, c, n, p]))};
-const C = ${JSON.stringify({ T_HOOK, T_SAY, T_PROD, PER, T_END, PINK, LIME, CYAN, RED, GREEN })};
+const C = ${JSON.stringify({ HOOKT, STARTS, T_SAY, T_SAY2, T_PROD, T_END, PINK, LIME, CYAN, RED, GREEN })};
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const back = (x) => { x = cl(x); const s = 1.9; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
@@ -107,19 +112,19 @@ window.setT = (t) => {
 
   // 1) hook: words pop in
   show($("hook"), t < C.T_SAY);
-  HOOK.forEach((w, i) => { const t0 = 0.15 + i * 0.22, e = $("w" + i);
+  HOOK.forEach((w, i) => { const t0 = C.HOOKT[i], e = $("w" + i);
     e.style.opacity = t >= t0 ? 1 : 0; e.style.transform = "scale(" + back((t - t0) / 0.25) + ")"; });
   // 2) say less / get them something brootal (shake on slam)
   show($("say1"), t >= C.T_SAY && t < C.T_PROD);
   $("say1").style.opacity = cl((t - C.T_SAY) / 0.2);
-  const s2 = C.T_SAY + 0.5; show($("say2"), t >= s2 && t < C.T_PROD);
+  const s2 = C.T_SAY2; show($("say2"), t >= s2 && t < C.T_PROD);
   const k = 2.4 - 1.4 * cl((t - s2) / 0.18), sh = t - s2 < 0.45 && t > s2 + 0.18 ? 14 * Math.sin(t * 90) : 0;
   $("say2").style.transform = "translate(" + sh + "px," + (-sh / 2) + "px) scale(" + k + ")";
   // 3) products
-  const pi = Math.floor((t - C.T_PROD) / C.PER), on = t >= C.T_PROD && pi < P.length;
+  let pi = -1; C.STARTS.forEach((s, i) => { if (t >= s) pi = i; }); const on = pi >= 0 && t < C.T_END;
   show($("prod"), on);
   if (on) {
-    const [src, g, cap, nm, pr] = P[pi], lt = t - C.T_PROD - pi * C.PER, kk = back(lt / 0.3);
+    const [src, g, cap, nm, pr] = P[pi], lt = t - C.STARTS[pi], kk = back(lt / 0.3);
     const img = $("pimg"); if (img.dataset.i != pi) { img.src = src; img.dataset.i = pi; }
     const tee = pi < 2, w = tee ? 860 : 700;
     img.style.width = w + "px"; img.style.left = (540 - w / 2) + "px"; img.style.top = (tee ? 470 : 450) + "px";
@@ -164,7 +169,10 @@ function hat() {
     await p.locator("#c").screenshot({ path: path.join(dir, String(i).padStart(4, "0") + ".jpg"), type: "jpeg", quality: 92 });
   }
   await b.close();
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "%04d.jpg"),
+  const audio = process.env.AUDIO ? ["-i", path.join(ROOT, VOICE), "-i", path.join(ROOT, MUSIC), "-filter_complex",
+    "[2:a]volume=0.28,afade=t=out:st=14:d=2[m];[1:a]volume=1.6[v];[v][m]amix=inputs=2:duration=longest:normalize=0[a]",
+    "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-t", String(DUR)] : [];
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "%04d.jpg"), ...audio,
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", path.join(ROOT, OUT)]);
   fs.rmSync(dir, { recursive: true });
   console.log("rendered", OUT);
