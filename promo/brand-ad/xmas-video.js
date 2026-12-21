@@ -3,7 +3,7 @@
 // joined with ffmpeg. Uses the private hoodie cutouts + collage stickers, so the output stays private.
 // run from repo root:
 //   python3 promo/brand-ad/layers.py
-//   [AUDIO=1] node promo/brand-ad/xmas-video.js [out.mp4]
+//   [VO=roxy|whisper] [AUDIO=1] node promo/brand-ad/xmas-video.js [out.mp4]
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -12,7 +12,7 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 const [OUT = "promo/source/private/xmas-video.mp4"] = process.argv.slice(2);
-const FPS = 30, DUR = 16;
+const FPS = 30;
 const PINK = "#FF2FA0", LIME = "#39FF14", CYAN = "#28F5FF", RED = "#FF2A45", GREEN = "#3CCB4A";
 const HC = (c) => `promo/source/private/hoodies-your-cut/hoodie-${c}-front-transparent.png`;
 const STK = (n) => `promo/source/private/myspace/cut/${n}.png`;
@@ -26,13 +26,31 @@ const PRODUCTS = [
   [HC("green"), GREEN, "for the grinch ;)", "stay brootal zip hoodie", "$37.99"],
   [HC("red"), RED, "for santa's emo kid", "stay brootal zip hoodie", "$37.99"],
 ];
-// scene times (s), lined up with the voiceover's word timings
-const HOOKT = [0.16, 0.36, 0.48, 0.6, 0.72, 0.88, 1.04, 1.52];   // "don't know what to get them for christmas??"
-const T_SAY = 1.95, T_SAY2 = 3.75;                                // "say less." / "get them something brootal."
-const STARTS = [5.7, 6.85, 7.9, 10.2, 10.7, 11.25];               // goblin, wolf, (hoodies in) pink, blue, green, red
-const T_PROD = STARTS[0], T_END = 12.05;                          // "brootal kids. link in bio. stay brootal."
-// voiceover + music (ElevenLabs, private): AUDIO=1 mixes them in; their files carry a C2PA "AI-generated" tag
-const VOICE = "promo/source/private/audio/voice.mp3", MUSIC = "promo/source/private/audio/music.mp3";
+// Scene times (s), lined up with each voiceover's word timings. VO picks the version:
+//   roxy    - sassy girl voice over music the whole way.
+//   whisper - soft slow whisper, quiet and dark, then a yelled echoey "BROOTAL!" where the lights + music kick in,
+//             and a yelled echoey "STAY BROOTAL!" at the end.
+// Voiceovers + music are ElevenLabs (private): AUDIO=1 mixes them in; their files carry a C2PA "AI-generated" tag.
+const MODES = {
+  roxy: { DUR: 16, VOICE: "voice.mp3", HOOKT: [0.16, 0.36, 0.48, 0.6, 0.72, 0.88, 1.04, 1.52],
+    T_SAY: 1.95, SAY1: "say less...", T_SAY2: 3.75, SAY2: "get them<br>something<br>BROOTAL", S2SIZE: 150,
+    STARTS: [5.7, 6.85, 7.9, 10.2, 10.7, 11.25], T_END: 12.05, T_STAY: 0, T_LIGHTS: 0,
+    MIX: "[2:a]volume=0.28,afade=t=out:st=14:d=2[m];[1:a]volume=1.6[v];[v][m]amix=inputs=2:duration=longest:normalize=0[a]" },
+  whisper: { DUR: 18, VOICE: "whisper.mp3", HOOKT: [0.16, 0.4, 0.56, 0.8, 0.96, 1.2, 1.84, 2.0],
+    T_SAY: 3.2, SAY1: "get them something...", T_SAY2: 4.64, SAY2: "BROOTAL!!", S2SIZE: 185,
+    STARTS: [6.0, 7.28, 8.4, 10.36, 11.12, 11.84], T_END: 12.64, T_STAY: 14.96, T_LIGHTS: 4.64,
+    // whispers boosted; the two yells boosted + stacked echoes; music drops in on "BROOTAL!" and fades before the last yell
+    MIX: "[1:a]asplit[w0][s0];" +
+      "[w0]volume=0:enable='between(t,4.56,5.72)+between(t,14.9,16.3)',volume=2.4[w];" +
+      "[s0]volume=0:enable='not(between(t,4.56,5.72)+between(t,14.9,16.3))',volume=1.5," +
+      "aecho=0.8:0.9:110|230|380|560|800|1100:0.6|0.48|0.38|0.28|0.2|0.12,apad[s];" +
+      "[2:a]adelay=4640|4640,volume=0.24,afade=t=out:st=13.4:d=1.3[m];" +
+      "[w][s][m]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]" },
+};
+const M = MODES[process.env.VO || "roxy"];
+const { DUR, HOOKT, T_SAY, T_SAY2, STARTS, T_END, T_STAY, T_LIGHTS } = M;
+const T_PROD = STARTS[0];
+const VOICE = "promo/source/private/audio/" + M.VOICE, MUSIC = "promo/source/private/audio/music.mp3";
 
 const html = `<!doctype html><html><head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rubik+Wet+Paint&family=VT323&display=swap">
@@ -55,8 +73,9 @@ html,body{margin:0;background:#000}
 <div id="snow"></div><div id="lights"></div>
 
 <div id="hook" class="a big hook wht" style="top:560px;font-size:118px"></div>
-<div id="say1" class="a big wht" style="top:600px;font-size:96px">say less...</div>
-<div id="say2" class="a big grad" style="top:760px;font-size:150px">get them<br>something<br>BROOTAL</div>
+<div id="say1" class="a big wht" style="top:600px;font-size:96px">${M.SAY1}</div>
+<div id="say2" class="a big grad" style="top:760px;font-size:${M.S2SIZE}px">${M.SAY2}</div>
+<div id="flash" class="a" style="inset:0;background:#fff;opacity:0"></div>
 
 <div id="prod" class="a" style="inset:0">
   <div id="pcap" class="a big cap" style="top:330px"></div>
@@ -81,7 +100,7 @@ html,body{margin:0;background:#000}
 </div>
 <script>
 const P = ${JSON.stringify(PRODUCTS.map(([f, g, c, n, p]) => [d(f), g, c, n, p]))};
-const C = ${JSON.stringify({ HOOKT, STARTS, T_SAY, T_SAY2, T_PROD, T_END, PINK, LIME, CYAN, RED, GREEN })};
+const C = ${JSON.stringify({ HOOKT, STARTS, T_SAY, T_SAY2, T_PROD, T_END, T_STAY, T_LIGHTS, PINK, LIME, CYAN, RED, GREEN })};
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const back = (x) => { x = cl(x); const s = 1.9; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
@@ -107,7 +126,7 @@ window.setT = (t) => {
   // background: darkened behind text scenes
   $("dim").style.opacity = t < C.T_PROD ? 0.45 : 0.25;
   flakes.forEach((f, i) => { const e = $("f" + i); e.style.left = (f.x + 22 * Math.sin(t * 1.5 + f.w)) + "px"; e.style.top = ((f.y + f.v * t) % 1960 - 40) + "px"; });
-  bulbs.forEach((b, i) => { const on = (Math.floor(t * 3) + i) % 3 !== 0, c = BC[i % BC.length], e = $("b" + i);
+  bulbs.forEach((b, i) => { const on = t >= C.T_LIGHTS && (Math.floor(t * 3) + i) % 3 !== 0, c = BC[i % BC.length], e = $("b" + i);
     e.style.background = on ? c : "#333"; e.style.boxShadow = on ? "0 0 12px " + c + ",0 0 26px " + c : "none"; });
 
   // 1) hook: words pop in
@@ -140,7 +159,14 @@ window.setT = (t) => {
   $("elogo").style.transform = "scale(" + back(et / 0.35) + ")";
   $("ehat").style.transform = "translateY(" + (-500 * (1 - back((et - 0.3) / 0.35))) + "px) rotate(18deg)";
   $("e1").style.opacity = cl((et - 0.5) / 0.25); $("e2").style.opacity = cl((et - 0.9) / 0.25);
-  $("estay").style.opacity = cl((et - 1.2) / 0.25);
+  if (C.T_STAY) { // yelled "STAY BROOTAL!": bigger, slam + shake
+    $("estay").style.left = "140px"; $("estay").style.top = "1330px"; $("estay").style.width = "800px";
+    const st = t - C.T_STAY, ks = 2.6 - 1.6 * cl(st / 0.18), shk = st > 0.18 && st < 0.7 ? 16 * Math.sin(t * 90) : 0;
+    $("estay").style.opacity = st >= 0 ? 1 : 0;
+    $("estay").style.transform = "translate(" + shk + "px," + (-shk / 2) + "px) scale(" + ks + ")";
+  } else $("estay").style.opacity = cl((et - 1.2) / 0.25);
+  const fl = (t0) => t >= t0 ? Math.max(0, 1 - (t - t0) / 0.3) * 0.55 : 0;
+  $("flash").style.opacity = Math.max(fl(C.T_SAY2), C.T_STAY ? fl(C.T_STAY) : 0);
   // stickers
   sticker($("s1"), 30, 300, -8, 1.2, t < C.T_SAY ? t : -1);
   sticker($("s2"), 820, 1280, 10, 2.2, t < C.T_SAY ? t : -1);
@@ -170,7 +196,7 @@ function hat() {
   }
   await b.close();
   const audio = process.env.AUDIO ? ["-i", path.join(ROOT, VOICE), "-i", path.join(ROOT, MUSIC), "-filter_complex",
-    "[2:a]volume=0.28,afade=t=out:st=14:d=2[m];[1:a]volume=1.6[v];[v][m]amix=inputs=2:duration=longest:normalize=0[a]",
+    M.MIX,
     "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-t", String(DUR)] : [];
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "%04d.jpg"), ...audio,
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", path.join(ROOT, OUT)]);
