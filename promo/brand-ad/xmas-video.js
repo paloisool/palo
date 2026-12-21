@@ -28,7 +28,7 @@ const PRODUCTS = [
 ];
 // Scene times (s), lined up with each voiceover's word timings. VO picks the version:
 //   roxy    - sassy girl voice over music the whole way.
-//   whisper - soft slow whisper, quiet and dark, then a yelled echoey "BROOTAL!" where the lights + music kick in,
+//   whisper - soft slow whisper, quiet and dark, then a yelled echoey "BROOTAL!" where the lights kick in,
 //             and a yelled echoey "STAY BROOTAL!" at the end.
 // Voiceovers + music are ElevenLabs (private): AUDIO=1 mixes them in; their files carry a C2PA "AI-generated" tag.
 const MODES = {
@@ -39,13 +39,12 @@ const MODES = {
   whisper: { DUR: 18, VOICE: "whisper.mp3", HOOKT: [0.16, 0.4, 0.56, 0.8, 0.96, 1.2, 1.84, 2.0],
     T_SAY: 3.2, SAY1: "get them something...", T_SAY2: 4.64, SAY2: "BROOTAL!!", S2SIZE: 185,
     STARTS: [6.0, 7.28, 8.4, 10.36, 11.12, 11.84], T_END: 12.64, T_STAY: 14.96, T_LIGHTS: 4.64,
-    // whispers boosted; the two yells boosted + stacked echoes; music drops in on "BROOTAL!" and fades before the last yell
+    // whispers boosted; the two yells boosted + stacked echoes. No music: a metal Christmas track gets added in the app.
     MIX: "[1:a]asplit[w0][s0];" +
       "[w0]volume=0:enable='between(t,4.56,5.72)+between(t,14.9,16.3)',volume=2.4[w];" +
       "[s0]volume=0:enable='not(between(t,4.56,5.72)+between(t,14.9,16.3))',volume=1.5," +
       "aecho=0.8:0.9:110|230|380|560|800|1100:0.6|0.48|0.38|0.28|0.2|0.12,apad[s];" +
-      "[2:a]adelay=4640|4640,volume=0.24,afade=t=out:st=13.4:d=1.3[m];" +
-      "[w][s][m]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]" },
+      "[w][s]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]" },
 };
 const M = MODES[process.env.VO || "roxy"];
 const { DUR, HOOKT, T_SAY, T_SAY2, STARTS, T_END, T_STAY, T_LIGHTS } = M;
