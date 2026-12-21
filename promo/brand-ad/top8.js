@@ -21,7 +21,7 @@ const TOP8 = [
   ["blue hoodie", HC("blue"), CYAN, "$37.99"],
   ["green hoodie", HC("green"), "#3CCB4A", "$37.99"],
   ["red hoodie", HC("red"), "#FF2A45", "$37.99"],
-  ["stay brootal", "promo/source/private/gen/stay-brootal-clean.png", LIME, "the motto"],
+  ["new tees", "SOON", LIME, "coming soon"],
   ["YOU?", null, PINK, "add me ♥"],
 ];
 
@@ -37,8 +37,14 @@ const refSticker = ([n, x, y, w, r]) => {
   return `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})" filter="url(#wglow)"><image href="data:image/png;base64,${b.toString("base64")}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`;
 };
 
+// mystery tee for the "new tees coming soon" slot: neon tee outline with SOON inside
+const SOON = `<svg viewBox="0 0 200 210" width="200" height="210" style="filter:drop-shadow(0 0 8px ${LIME}) drop-shadow(0 0 20px ${LIME})">
+  <path d="M62 12 L20 32 L4 78 L38 90 L44 70 L44 200 L156 200 L156 70 L162 90 L196 78 L180 32 L138 12 Q100 40 62 12 Z"
+    fill="#140022" stroke="${LIME}" stroke-width="5" stroke-linejoin="round" stroke-dasharray="14 8"/>
+  <text x="100" y="125" text-anchor="middle" font-family="Metal Mania" font-size="78" fill="#fff" stroke="${PINK}" stroke-width="2">?</text>
+  <text x="100" y="172" text-anchor="middle" font-family="Metal Mania" font-size="36" fill="${LIME}">SOON</text></svg>`;
 const cell = ([label, f, glow, price]) => `<div class="cell">
-  <div class="pic" style="--g:${glow}">${f ? `<img src="${d(f)}">` : `<div class="you">?</div>`}</div>
+  <div class="pic" style="--g:${glow}">${f === "SOON" ? SOON : f ? `<img src="${d(f)}">` : `<div class="you">?</div>`}</div>
   <div class="nm">${label}</div><div class="pr">${price}</div></div>`;
 
 const html = `<!doctype html><html><head>
