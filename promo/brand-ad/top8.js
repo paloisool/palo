@@ -81,7 +81,7 @@ html,body{margin:0;background:#000}
     <h1>Brootal Kids</h1>
     <div class="q">"stay brootal xD"</div>
     <div><span class="k">Mood:</span> brootal &gt;:D</div>
-    <div><span class="k">Location:</span> Chicago, IL</div>
+    <div><span class="k">Interests:</span> rawr, glitter, ur mom</div>
     <div><span class="k">Scene:</span> emo / scene / y2k</div>
     <div><span class="k">Status:</span> new drop out now!!</div>
     <div><span class="k">Last Login:</span> today</div>
