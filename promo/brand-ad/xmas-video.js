@@ -178,11 +178,18 @@ window.setT = (t) => {
 };
 </script></body></html>`;
 
-function hat() {
-  return `<svg viewBox="0 0 200 170" width="200" height="170"><defs><filter id="hg"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <g filter="url(#hg)"><path d="M20 130 Q60 20 150 30 Q185 40 178 95 L160 92 Q150 60 120 62 Q90 70 70 130 Z" fill="${RED}" stroke="#000" stroke-width="4"/>
-  <rect x="8" y="118" width="120" height="34" rx="17" fill="#fff" stroke="#000" stroke-width="4"/>
-  <circle cx="172" cy="104" r="20" fill="#fff" stroke="#000" stroke-width="4"/></g></svg>`;
+function hat() { // black santa hat with fluffy white fur (drawn here, no photo)
+  return `<svg viewBox="0 0 200 170" width="200" height="170" style="overflow:visible"><defs>
+  <filter id="fur" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="12"/></filter>
+  <filter id="hg" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="${PINK}"/>
+    <feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="${PINK}" flood-opacity=".6"/></filter>
+  <linearGradient id="vel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#111"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+  <g filter="url(#hg)">
+    <path d="M22 128 Q50 22 140 28 Q182 36 176 100 L158 98 Q150 62 120 64 Q92 72 74 128 Z" fill="url(#vel)" stroke="#000" stroke-width="3"/>
+    <path d="M60 60 Q100 34 140 40" fill="none" stroke="#555" stroke-width="4" opacity=".6"/>
+    <g filter="url(#fur)" fill="#fff"><rect x="6" y="114" width="126" height="38" rx="19"/><circle cx="170" cy="106" r="22"/></g>
+  </g></svg>`;
 }
 
 (async () => {
