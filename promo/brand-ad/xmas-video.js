@@ -39,6 +39,9 @@ const MODES = {
   whisper: { DUR: 18, VOICE: "whisper.mp3", HOOKT: [0.16, 0.4, 0.56, 0.8, 0.96, 1.2, 1.84, 2.0],
     T_SAY: 3.2, SAY1: "get them something...", T_SAY2: 4.64, SAY2: "BROOTAL!!", S2SIZE: 185,
     STARTS: [6.0, 7.28, 8.4, 10.36, 11.12, 11.84], T_END: 12.64, T_STAY: 14.96, T_LIGHTS: 4.64,
+    // on-screen words = exactly what he says
+    CAPS: ["the goblin tee.", "the wolf tee.", "the zip hoodie... in pink.", "blue.", "green.", "and red."],
+    E1: "link in bio.", T_E1: 13.84, E2: "",
     // whispers boosted; the two yells boosted + stacked echoes. No music: a metal Christmas track gets added in the app.
     MIX: "[1:a]asplit[w0][s0];" +
       "[w0]volume=0:enable='between(t,4.56,5.72)+between(t,14.9,16.3)',volume=2.4[w];" +
@@ -86,7 +89,7 @@ html,body{margin:0;background:#000}
 <div id="end" class="a" style="inset:0">
   <img id="elogo" class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:70px;top:520px;width:940px;filter:drop-shadow(0 0 22px rgba(255,47,160,.85)) drop-shadow(0 0 50px rgba(157,0,255,.5))">
   <div id="ehat" class="a" style="left:820px;top:430px;width:200px">${hat()}</div>
-  <div id="e1" class="a big wht" style="top:960px;font-size:92px">the gift they<br>actually want</div>
+  <div id="e1" class="a big wht" style="top:960px;font-size:92px">${M.E1 ?? "the gift they<br>actually want"}</div>
   <div id="e2" class="a big" style="top:1220px;font-family:'Metal Mania';font-size:64px;color:#fff;text-shadow:0 0 14px ${CYAN},0 0 30px ${CYAN}">shop ✦ link in bio</div>
   <img id="estay" class="a" src="${d("promo/source/private/gen/stay-brootal-clean.png")}" style="left:280px;top:1360px;width:520px;filter:drop-shadow(0 0 18px rgba(40,245,255,.7))">
   <div class="a big" style="top:1560px;font-family:'Metal Mania';font-size:44px;color:#fff;text-shadow:0 0 12px ${PINK}">@xx_brootalkidz_xx</div>
@@ -99,7 +102,7 @@ html,body{margin:0;background:#000}
 </div>
 <script>
 const P = ${JSON.stringify(PRODUCTS.map(([f, g, c, n, p]) => [d(f), g, c, n, p]))};
-const C = ${JSON.stringify({ HOOKT, STARTS, T_SAY, T_SAY2, T_PROD, T_END, T_STAY, T_LIGHTS, PINK, LIME, CYAN, RED, GREEN })};
+const C = ${JSON.stringify({ CAPS: M.CAPS || null, T_E1: M.T_E1 || 0, HOOKT, STARTS, T_SAY, T_SAY2, T_PROD, T_END, T_STAY, T_LIGHTS, PINK, LIME, CYAN, RED, GREEN })};
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const back = (x) => { x = cl(x); const s = 1.9; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
@@ -148,7 +151,7 @@ window.setT = (t) => {
     img.style.width = w + "px"; img.style.left = (540 - w / 2) + "px"; img.style.top = (tee ? 470 : 450) + "px";
     img.style.transform = "scale(" + kk + ") rotate(" + ((pi % 2 ? 4 : -4) * (1 - cl(lt / 0.3))) + "deg)";
     img.style.filter = "drop-shadow(0 0 18px " + g + ") drop-shadow(0 0 45px " + g + ")";
-    $("pcap").textContent = cap; $("pcap").style.setProperty("--g", g); $("pcap").style.opacity = cl((lt - 0.1) / 0.2);
+    $("pcap").textContent = C.CAPS ? C.CAPS[pi] : cap; $("pnm").style.display = C.CAPS ? "none" : ""; $("pcap").style.setProperty("--g", g); $("pcap").style.opacity = cl((lt - 0.1) / 0.2);
     $("pnm").textContent = nm; $("ppr").textContent = pr;
     $("pnm").style.opacity = $("ppr").style.opacity = cl((lt - 0.25) / 0.2);
   }
@@ -157,7 +160,8 @@ window.setT = (t) => {
   const et = t - C.T_END;
   $("elogo").style.transform = "scale(" + back(et / 0.35) + ")";
   $("ehat").style.transform = "translateY(" + (-500 * (1 - back((et - 0.3) / 0.35))) + "px) rotate(18deg)";
-  $("e1").style.opacity = cl((et - 0.5) / 0.25); $("e2").style.opacity = cl((et - 0.9) / 0.25);
+  $("e1").style.opacity = C.T_E1 ? cl((t - C.T_E1) / 0.2) : cl((et - 0.5) / 0.25);
+  $("e2").style.opacity = C.CAPS ? 0 : cl((et - 0.9) / 0.25);
   if (C.T_STAY) { // yelled "STAY BROOTAL!": bigger, slam + shake
     $("estay").style.left = "140px"; $("estay").style.top = "1330px"; $("estay").style.width = "800px";
     const st = t - C.T_STAY, ks = 2.6 - 1.6 * cl(st / 0.18), shk = st > 0.18 && st < 0.7 ? 16 * Math.sin(t * 90) : 0;
