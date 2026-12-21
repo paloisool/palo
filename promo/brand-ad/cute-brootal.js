@@ -81,7 +81,10 @@ ${img("designs/barbed/barbed-hearts-white.png", 440, 250, 200, 0, "#fff", 0)}
 
 ${fs.existsSync(path.join(ROOT, BLOOD_DIR, "drip-a.png")) ? bloodDrips() : drips()}
 
-<div class="a brut" style="top:1100px">brootal on the inside<small>goblin + wolf tees</small></div>
+${fs.existsSync(path.join(ROOT, BLOOD_DIR, "text2.png"))
+  ? `<img class="a" src="${d(BLOOD_DIR + "/text2.png")}" style="left:50px;top:1078px;width:980px;filter:brightness(1.15) drop-shadow(0 0 14px rgba(255,20,50,.6))">
+     <div class="a brut" style="top:1192px"><small>goblin + wolf tees</small></div>`
+  : `<div class="a brut" style="top:1100px">brootal on the inside<small>goblin + wolf tees</small></div>`}
 ${img("promo/brootal-goblin-unisex.png", 95, 1255, 420, -6, "#ff1030", 18)}
 ${img("promo/wolf/brootal-wolf-unisex-blue.png", 565, 1265, 420, 6, "#ff1030", 18)}
 ${img("designs/hearts/heart-black-red.png", 10, 1290, 110, -12, BLOOD, 6)}
