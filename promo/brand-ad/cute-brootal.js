@@ -34,6 +34,19 @@ function drips() {
     <g fill="url(#bl)" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"><path d="${dPath}"/>${ds}</g>${hi}</svg>`;
 }
 
+// your blood drip graphics (cut from the white sheet with cut-white.py), three side by side across the split,
+// the middle one flipped so the dark ends meet; falls back to the drawn drips if they aren't there
+const BLOOD_DIR = "promo/source/private/blood";
+function bloodDrips() {
+  const parts = [["drip-a", 1], ["drip-b", -1], ["drip-c", 1]].map(([n, flip]) => {
+    const b = fs.readFileSync(path.join(ROOT, BLOOD_DIR, n + ".png"));
+    return { n, flip, w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  });
+  const k = 1110 / parts.reduce((t, p) => t + p.w, 0);
+  let x = -15;
+  return parts.map((p) => { const w = p.w * k, el = `<img class="a" src="${d(BLOOD_DIR + "/" + p.n + ".png")}" style="left:${x}px;top:${SPLIT - 22}px;width:${w + 6}px;transform:scaleX(${p.flip});filter:brightness(1.45) saturate(1.3) drop-shadow(0 0 10px rgba(255,20,50,.55))">`; x += w; return el; }).join("");
+}
+
 const img = (f, x, y, w, rot, glow, big = 16) =>
   `<img class="a" src="${d(f)}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);${big ? `filter:drop-shadow(0 0 ${big}px ${glow}) drop-shadow(0 0 ${big * 2.5}px ${glow})` : ""}">`;
 
@@ -66,7 +79,7 @@ ${img("designs/hearts/heart-glitter.png", 20, 560, 150, -14, "#fff", 6)}
 ${img("designs/hearts/heart-pink-checker.png", 930, 600, 130, 12, "#fff", 6)}
 ${img("designs/barbed/barbed-hearts-white.png", 440, 250, 200, 0, "#fff", 0)}
 
-${drips()}
+${fs.existsSync(path.join(ROOT, BLOOD_DIR, "drip-a.png")) ? bloodDrips() : drips()}
 
 <div class="a brut" style="top:1100px">brootal on the inside<small>goblin + wolf tees</small></div>
 ${img("promo/brootal-goblin-unisex.png", 95, 1255, 420, -6, "#ff1030", 18)}
