@@ -1,4 +1,4 @@
-// Old horror movie poster ad (1080 x 1920): "THEY CAME FROM THE SCENE!" with the goblin and wolf art as the monsters,
+// Old horror movie poster ad (1080 x 1920): "THEY CAME FROM THE SCENE!" with the goblin and wolf tees as the monsters,
 // fake movie credits and "RATED B FOR BROOTAL". Only uses the brand's own art, so the output can be committed.
 // run from repo root:
 //   python3 promo/brand-ad/layers.py
@@ -41,8 +41,8 @@ html,body{margin:0;background:#000}
 <div class="a pres" style="top:60px">BROOTAL KIDS PRESENTS</div>
 <div class="a title" style="top:140px;font-size:170px">THEY CAME<br>FROM THE<br>SCENE!</div>
 
-<img class="a mon" src="${d("logo/source/brootal-goblin-no-text.png")}" style="--g:${LIME};left:-30px;top:650px;width:600px;transform:rotate(-7deg)">
-<img class="a mon" src="${d("promo/wolf/brootal-wolf-art.png")}" style="--g:${CYAN};left:510px;top:640px;width:600px;transform:rotate(6deg)">
+<img class="a mon" src="${d("promo/brootal-goblin-unisex.png")}" style="--g:${LIME};left:-10px;top:720px;width:560px;transform:rotate(-6deg)">
+<img class="a mon" src="${d("promo/wolf/brootal-wolf-unisex-blue.png")}" style="--g:${CYAN};left:530px;top:730px;width:560px;transform:rotate(6deg)">
 
 <div class="a band" style="top:1400px">WEAR THEM IF YOU DARE</div>
 
