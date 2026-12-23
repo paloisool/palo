@@ -34,7 +34,7 @@ html,body{margin:0;background:#000}
 .lab{width:540px;text-align:center;font:700 62px Oswald;letter-spacing:10px}
 .vs{left:470px;top:900px;width:140px;height:140px;border-radius:50%;background:#000;border:5px solid #fff;
   font:34px/140px 'Press Start 2P';color:#fff;text-align:center;box-shadow:0 0 26px #fff,0 0 50px ${PURP}}
-.poll{left:190px;top:1500px;width:700px;height:140px;border:5px dashed rgba(255,255,255,.55);border-radius:28px;
+.poll{left:190px;top:1470px;width:700px;height:290px;border:5px dashed rgba(255,255,255,.55);border-radius:28px;
   display:flex;align-items:center;justify-content:center;font:500 34px Oswald;letter-spacing:4px;color:rgba(255,255,255,.6)}
 .foot{left:0;width:1080px;text-align:center;font:500 36px Oswald;letter-spacing:4px;color:#fff;text-shadow:0 0 10px #000}
 </style></head><body><div id="c">
@@ -45,7 +45,7 @@ ${fs.existsSync(path.join(ROOT, NT + "/title-new-tee-out-lime.png"))
   : `<div class="a out" style="top:190px">NEW TEE OUT!!</div>`}
 <img class="a" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:190px;top:372px;width:700px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
 <img class="a" src="${d(NT + "/title-zombie-lime.png")}" style="left:330px;top:460px;width:420px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
-<div class="a q" style="top:1410px">which one r u getting?</div>
+<div class="a q" style="top:1385px">which one r u getting?</div>
 
 <div class="a split"></div>
 <img class="a tee" src="${d(NT + "/slime-zombie-black.png")}" style="--g:rgba(155,255,46,.55);left:-30px;top:610px;width:560px;transform:rotate(-4deg)">
@@ -55,8 +55,8 @@ ${fs.existsSync(path.join(ROOT, NT + "/title-new-tee-out-lime.png"))
 <div class="a lab" style="left:0;top:1290px;color:${LIME};text-shadow:0 0 16px ${LIME}">BLACK</div>
 <div class="a lab" style="left:540px;top:1290px;color:${PURP};text-shadow:0 0 18px ${PURP}">PURPLE</div>
 
-${process.env.BOX === "0" ? "" : `<div class="a poll">${process.env.GUIDE === "0" ? "" : "put the poll sticker here"}</div>`}
-<div class="a foot" style="top:1670px">$22.99 · link in bio</div>
+${process.env.BOX !== "1" ? "" : `<div class="a poll">${process.env.GUIDE === "0" ? "" : "put the poll sticker here"}</div>`}
+<div class="a foot" style="top:1790px">$22.99 · link in bio</div>
 </div></body></html>`;
 
 (async () => {
