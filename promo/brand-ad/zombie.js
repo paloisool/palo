@@ -52,8 +52,8 @@ html,body{margin:0;background:#000}
 ${fs.existsSync(path.join(ROOT, SLIMEPNG)) ? `<img class="a" src="${d(SLIMEPNG)}" style="left:-1px;top:-10px;width:1082px;filter:drop-shadow(0 0 16px rgba(75,255,30,.6)) drop-shadow(0 6px 6px rgba(0,0,0,.6))">` : slime()}
 <div class="a new" style="top:290px">✦ NEW DROP ✦</div>
 ${fs.existsSync(path.join(ROOT, NT + "/title-zombie.png")) ? `
-<img class="a ttl" src="${d(NT + "/title-brootal-skeleton.png")}" style="left:60px;top:355px;width:960px">
-<img class="a ttl" src="${d(NT + "/title-zombie.png")}" style="left:205px;top:490px;width:670px">` : `<div class="a name" style="top:350px">BROOTAL<br>ZOMBIE</div>`}
+<img class="a ttl" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:60px;top:355px;width:960px">
+<img class="a ttl" src="${d(NT + "/title-zombie-lime.png")}" style="left:205px;top:490px;width:670px">` : `<div class="a name" style="top:350px">BROOTAL<br>ZOMBIE</div>`}
 
 <img class="a tee" src="${d(NT + "/slime-zombie-purple.png")}" style="--g:rgba(176,77,255,.75);left:470px;top:690px;width:620px;transform:rotate(8deg)">
 <img class="a tee" src="${d(NT + "/slime-zombie-black.png")}" style="--g:rgba(75,255,30,.6);left:-20px;top:660px;width:680px;transform:rotate(-5deg)">
