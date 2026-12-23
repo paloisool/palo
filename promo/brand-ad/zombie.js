@@ -11,6 +11,7 @@ const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).
 const [OUT = "promo/source/private/zombie-ad.png"] = process.argv.slice(2);
 const SLIME = "#4BFF1E", PURP = "#B04DFF", RED = "#E0102A";
 const NT = "promo/source/private/new-tee";
+const SLIMEPNG = "promo/source/private/slime/slime-a-cut.png";   // user-supplied drip, falls back to the drawn one
 
 // slime drip edge along the top: a band with drips of mixed lengths and a highlight on each
 function slime() {
@@ -47,7 +48,7 @@ html,body{margin:0;background:#000}
 .foot{left:0;width:1080px;text-align:center;font:500 36px Oswald;letter-spacing:3px;color:#fff;text-shadow:0 0 10px #000}
 </style></head><body><div id="c">
 <div id="spl" class="a"></div>
-${slime()}
+${fs.existsSync(path.join(ROOT, SLIMEPNG)) ? `<img class="a" src="${d(SLIMEPNG)}" style="left:-1px;top:-10px;width:1082px;filter:drop-shadow(0 0 16px rgba(75,255,30,.6)) drop-shadow(0 6px 6px rgba(0,0,0,.6))">` : slime()}
 <div class="a new" style="top:290px">✦ NEW DROP ✦</div>
 <div class="a name" style="top:350px">BROOTAL<br>ZOMBIE</div>
 
