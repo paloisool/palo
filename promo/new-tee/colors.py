@@ -29,7 +29,7 @@ def recolor(shirt, rgb):
 blank = mk["cut_white"](Image.open("promo/source/tee-unisex-purple.png"))
 tiles = []
 for name, rgb in COLORS.items():
-  im = mk["print_on"](recolor(blank, rgb), (250, 95, 400))
+  im = mk["print_on"](recolor(blank, rgb), (232, 100, 436))
   im.save(f"{OUT}/slime-zombie-{name.replace(' ', '-')}.png")
   tiles.append((name, im))
 
