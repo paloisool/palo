@@ -55,7 +55,7 @@ ${fs.existsSync(path.join(ROOT, NT + "/title-new-tee-out-lime.png"))
 <div class="a lab" style="left:0;top:1290px;color:${LIME};text-shadow:0 0 16px ${LIME}">BLACK</div>
 <div class="a lab" style="left:540px;top:1290px;color:${PURP};text-shadow:0 0 18px ${PURP}">PURPLE</div>
 
-<div class="a poll">${process.env.GUIDE === "0" ? "" : "put the poll sticker here"}</div>
+${process.env.BOX === "0" ? "" : `<div class="a poll">${process.env.GUIDE === "0" ? "" : "put the poll sticker here"}</div>`}
 <div class="a foot" style="top:1670px">$22.99 · link in bio</div>
 </div></body></html>`;
 
