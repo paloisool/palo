@@ -1,4 +1,5 @@
-// Animated "Specimen 003" ad (1080 x 1920, 12 s, silent: add a sound in TikTok). Bubbles rise in the slime tank, the alarm
+// Animated "Specimen 003" ad (1080 x 1920, 12 s). AUDIO=1 mixes in the ElevenLabs sound effects from
+// promo/source/private/audio/specimen (alarm, bubbles, slam, typing, glass thud, shatter + splash). Bubbles rise in the slime tank, the alarm
 // flashes, the title drops in, the lab readouts type out, the glass cracks and the purple tee bursts out in a slime splash,
 // then the label plate and logo come in. Frames are drawn for each time t, screenshotted, and joined with ffmpeg.
 // The design is private, so the output stays private.
@@ -184,6 +185,24 @@ window.setT = (t) => {
 };
 </script></body></html>`;
 
+// each sound: file, start time in the video (s, minus the file's own lead-in), volume
+const SFX = [
+  ["bubbles", 0.0, 2.2], ["slam", 0.49, 1.0], ["alarm", 0.6, 0.5], ["typing", 2.2, 7], ["typing", 2.75, 6],
+  ["thud", 3.29, 1.1], ["shatter", 4.6, 1.2], ["slam", 5.29, 0.45],
+];
+function addSound(mp4) {
+  const A = path.join(ROOT, "promo/source/private/audio/specimen");
+  const ins = SFX.flatMap(([f]) => ["-i", path.join(A, f + ".mp3")]);
+  const parts = SFX.map(([, t, v], i) => `[${i + 1}:a]volume=${v},adelay=${Math.round(t * 1000)}:all=1[s${i}]`);
+  const mix = parts.join(";") + ";" + SFX.map((_, i) => `[s${i}]`).join("") +
+    `amix=inputs=${SFX.length}:normalize=0,afade=t=out:st=10.8:d=1.2,alimiter=limit=0.9[a]`;
+  const tmp = mp4.replace(/\.mp4$/, ".tmp.mp4");
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", mp4, ...ins, "-filter_complex", mix, "-map", "0:v", "-map", "[a]",
+    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(DUR), "-movflags", "+faststart", tmp]);
+  fs.renameSync(tmp, mp4);
+}
+if (process.env.SOUND_ONLY) { addSound(path.resolve(ROOT, OUT)); console.log("added sound to", OUT); process.exit(0); }
+
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "specimen-"));
   const b = await chromium.launch();
@@ -206,5 +225,6 @@ window.setT = (t) => {
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "%04d.jpg"),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", path.resolve(ROOT, OUT)]);
   fs.rmSync(dir, { recursive: true });
+  if (process.env.AUDIO) addSound(path.resolve(ROOT, OUT));
   console.log("rendered", OUT);
 })();
