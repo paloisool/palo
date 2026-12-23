@@ -40,9 +40,11 @@ html,body{margin:0;background:#000}
 </style></head><body><div id="c">
 <div id="l" class="a half"></div><div id="r" class="a half"></div><div id="spl" class="a"></div>
 
-<div class="a out" style="top:190px">NEW TEE OUT!!</div>
-<img class="a" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:190px;top:345px;width:700px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
-<img class="a" src="${d(NT + "/title-zombie-lime.png")}" style="left:330px;top:435px;width:420px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
+${fs.existsSync(path.join(ROOT, NT + "/title-new-tee-out-lime.png"))
+  ? `<img class="a" src="${d(NT + "/title-new-tee-out-lime.png")}" style="left:70px;top:185px;width:940px;filter:drop-shadow(0 0 3px #0b3a00) drop-shadow(6px 7px 0 #000) drop-shadow(0 0 26px rgba(176,77,255,.9))">`
+  : `<div class="a out" style="top:190px">NEW TEE OUT!!</div>`}
+<img class="a" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:190px;top:372px;width:700px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
+<img class="a" src="${d(NT + "/title-zombie-lime.png")}" style="left:330px;top:460px;width:420px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
 <div class="a q" style="top:1410px">which one r u getting?</div>
 
 <div class="a split"></div>
