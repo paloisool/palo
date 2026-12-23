@@ -66,7 +66,11 @@ html,body{margin:0;background:#000}
     <path pathLength="1" d="M850 1080 L820 1010 L830 940"/>
   </g>
 </svg>
-<svg id="splash" class="a" width="1080" height="1920" style="left:0;top:0"></svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="goo"><feGaussianBlur stdDeviation="9" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/>
+    <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#9BFF2E" flood-opacity=".8"/></filter>
+  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ff4a"/><stop offset="1" stop-color="#3fd012"/></linearGradient>
+</defs></svg>
 
 <img id="t1" class="a" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:150px;top:235px;width:780px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 20px rgba(155,255,46,.8))">
 <img id="t2" class="a" src="${d(NT + "/title-zombie-lime.png")}" style="left:300px;top:335px;width:480px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 20px rgba(155,255,46,.8))">
@@ -75,6 +79,7 @@ html,body{margin:0;background:#000}
 <div id="sr" class="a side" style="left:880px;top:640px;text-align:right;width:170px;left:780px"></div>
 
 <img id="esc" class="a" src="${d(NT + "/slime-zombie-purple.png")}">
+<svg id="splash" class="a" width="1080" height="1920" style="left:0;top:0"></svg>
 <div id="tag" class="a">1 ESCAPED: PURPLE</div>
 
 <div id="plate" class="a">
@@ -89,7 +94,7 @@ html,body{margin:0;background:#000}
 const LEFT = ${JSON.stringify(LEFT)}, RIGHT = ${JSON.stringify(RIGHT)};
 let seed = 7; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const B = Array.from({ length: 46 }, () => ({ x: 30 + r() * 560, y: r() * 1000, rad: 4 + r() * (r() < 0.2 ? 22 : 10), v: 60 + r() * 110, w: r() * 6 }));
-const S = Array.from({ length: 34 }, () => ({ a: -Math.PI * (0.05 + r() * 0.75), s: 300 + r() * 700, rad: 8 + r() * 26 }));
+const S = Array.from({ length: 40 }, () => ({ a: -Math.PI * (0.5 * r() + 0.05) + (r() < 0.3 ? 0.4 : 0), s: 350 + r() * 650, rad: 6 + r() * 20 }));
 const $ = (id) => document.getElementById(id);
 const cl = (x) => Math.max(0, Math.min(1, x));
 const k = (t, a, b) => cl((t - a) / (b - a));
@@ -143,14 +148,19 @@ window.setT = (t) => {
   $("esc").style.top = (930 + 70 * eb) + "px";
   $("esc").style.transform = "scale(" + (0.4 + 0.6 * eb) + ") rotate(" + (-30 + 44 * eb + (t > 5.2 ? 2 * Math.sin((t - 5.2) * 2) : 0)) + "deg)";
 
-  // slime splash
+  // slime splash: stretched droplets along their motion, merged into goo by the svg filter, with a shine on each
   const st = t - 4.7;
-  let ss = "";
-  if (st > 0 && st < 1.4) for (const p of S) {
-    const x = 850 + Math.cos(p.a) * p.s * st * -1 * (p.a < -1.2 ? -1 : 1) * 0.9;
-    const y = 1080 + Math.sin(p.a) * p.s * st + 900 * st * st;
-    ss += '<circle cx="' + x + '" cy="' + y + '" r="' + p.rad * (1 - st / 1.6) + '" fill="${LIME}" stroke="#0b3a00" stroke-width="3"/>';
+  let ss = "", hi = "";
+  if (st > 0 && st < 1.5) for (const p of S) {
+    const vx = Math.cos(p.a) * p.s, vy = Math.sin(p.a) * p.s + 1500 * st;
+    const x = 850 + vx * st, y = 1080 + Math.sin(p.a) * p.s * st + 750 * st * st;
+    const sp = Math.hypot(vx, vy), ang = Math.atan2(vy, vx) * 180 / Math.PI;
+    const rad = p.rad * Math.max(0, 1 - st / 1.5), len = rad * (1 + sp / 500);
+    ss += '<ellipse cx="' + x + '" cy="' + y + '" rx="' + len + '" ry="' + rad + '" transform="rotate(' + ang + ' ' + x + ' ' + y + ')"/>';
+    if (rad > 6) hi += '<ellipse cx="' + (x - rad * .3) + '" cy="' + (y - rad * .35) + '" rx="' + rad * .35 + '" ry="' + rad * .18 + '" fill="rgba(255,255,255,.75)" transform="rotate(' + ang + ' ' + x + ' ' + y + ')"/>';
   }
+  if (st > 0 && st < 0.5) ss += '<ellipse cx="850" cy="1080" rx="' + 70 * (1 - st * 2) + '" ry="' + 50 * (1 - st * 2) + '"/>';
+  ss = '<g filter="url(#goo)" fill="url(#sg)">' + ss + '</g>' + hi;
   $("splash").innerHTML = ss;
 
   // flash + shake on the break
