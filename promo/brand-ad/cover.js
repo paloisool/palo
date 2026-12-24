@@ -1,5 +1,5 @@
 // TikTok cover for the beat edit (1080 x 1920): the goblin and wolf tee mockups on a checker background with the logo
-// and "IN REAL LIFE" on a slanted band across the middle (kept inside the 3:4 profile-grid crop).
+// and the user's "IN REAL LIFE" lettering (private) on a slanted band across the middle (kept inside the 3:4 profile-grid crop).
 // run from repo root:
 //   node promo/brand-ad/cover.js [out.png]
 const fs = require("fs");
@@ -16,7 +16,7 @@ const html = `<!doctype html><html><head>
 .a{position:absolute}
 #bg{inset:0;background:url(${d("promo/source/private/gen/bg-checker-1080x1920.png")});opacity:.5}
 .tee{width:760px;filter:drop-shadow(0 0 30px var(--g)) drop-shadow(0 20px 24px #000)}
-.band{left:-60px;width:1200px;top:870px;height:300px;background:#000;transform:rotate(-12.5deg);box-shadow:0 0 0 8px #9BFF2E,0 0 50px rgba(155,255,46,.6)}
+.band{left:-60px;width:1200px;top:860px;height:340px;background:#000;transform:rotate(-12.5deg);box-shadow:0 0 0 8px #9BFF2E,0 0 50px rgba(155,255,46,.6)}
 .irl{left:0;width:1080px;top:1010px;text-align:center;font:130px/1 'Rubik Wet Paint';color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill;
   text-shadow:8px 8px 0 #B04DFF,0 0 30px rgba(0,0,0,.8);transform:rotate(-12.5deg)}
 </style></head><body><div id="c">
@@ -24,8 +24,8 @@ const html = `<!doctype html><html><head>
 <img class="a tee" src="${d("promo/brootal-goblin-unisex.png")}" style="--g:rgba(155,255,46,.6);left:-20px;top:30px;transform:rotate(-8deg)">
 <img class="a tee" src="${d("promo/wolf/brootal-wolf-unisex-blue.png")}" style="--g:rgba(40,245,255,.6);left:340px;top:1040px;transform:rotate(7deg)">
 <div class="a band"></div>
-<img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:210px;top:835px;width:660px;transform:rotate(-12.5deg);filter:drop-shadow(0 0 16px rgba(155,255,46,.7))">
-<div class="a irl">IN REAL LIFE</div>
+<img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:230px;top:815px;width:620px;transform:rotate(-12.5deg);filter:drop-shadow(0 0 16px rgba(155,255,46,.7))">
+<img class="a" src="${d("promo/source/private/lettering/in-real-life.png")}" style="left:90px;top:985px;width:900px;transform:rotate(-12.5deg);filter:drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000) drop-shadow(0 0 18px rgba(255,0,255,.6))">
 </div></body></html>`;
 
 (async () => {
