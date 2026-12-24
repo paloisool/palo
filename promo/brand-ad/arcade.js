@@ -17,7 +17,7 @@ const bar = (label, n, col) => `<div class="st"><span>${label}</span><i>${Array.
   `<b style="background:${i < n ? col : "#222"}"></b>`).join("")}</i></div>`;
 
 const fighter = (img, name, col, x, sel, stats) => `
-<div class="a fr ${sel ? "sel" : ""}" style="left:${x}px;--c:${col}">
+<div id="${sel ? "frL" : "frR"}" class="a fr ${sel ? "sel" : ""}" style="left:${x}px;--c:${col}">
   ${sel ? `<div class="p1">P1 ▼</div>` : `<div class="p1" style="color:${PURP}">P2 ▼</div>`}
   <div class="win"><img src="${d(img)}"></div>
   <div class="nm">${name}</div>
@@ -57,16 +57,16 @@ html,body{margin:0;background:#000}
 </style></head><body><div id="c"><div id="scr" class="a">
 <div id="grid" class="a"></div>
 
-<div class="a t hs" style="top:70px">HI-SCORE 999999</div>
-<img class="a" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:130px;top:170px;width:760px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 18px rgba(155,255,46,.8))">
-<img class="a" src="${d(NT + "/title-zombie-lime.png")}" style="left:280px;top:268px;width:460px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 18px rgba(155,255,46,.8))">
-<div class="a t sel-t" style="top:440px">SELECT UR ZOMBIE</div>
+<div id="hs" class="a t hs" style="top:70px">HI-SCORE 999999</div>
+<img id="t1" class="a" src="${d(NT + "/title-brootal-skeleton-lime.png")}" style="left:130px;top:170px;width:760px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 18px rgba(155,255,46,.8))">
+<img id="t2" class="a" src="${d(NT + "/title-zombie-lime.png")}" style="left:280px;top:268px;width:460px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 18px rgba(155,255,46,.8))">
+<div id="selt" class="a t sel-t" style="top:440px">SELECT UR ZOMBIE</div>
 
 ${fighter(NT + "/slime-zombie-black.png", "BLACK", LIME, 50, true, [["HEADS", 10], ["CHILL", 0], ["DRIP", 9]])}
-<div class="a vs">VS</div>
+<div id="vs" class="a vs">VS</div>
 ${fighter(NT + "/slime-zombie-purple.png", "PURPLE", PURP, 570, false, [["HEADS", 10], ["CHILL", 0], ["SCENE", 10]])}
 
-<div class="a tbl">
+<div id="tbl" class="a tbl">
   <div style="color:${YEL};justify-content:center">— HIGH SCORES —</div>
   <div class="me"><span>1ST BRK</span><span>999999</span></div>
   <div><span>2ND RWR</span><span>666666</span></div>
@@ -74,13 +74,14 @@ ${fighter(NT + "/slime-zombie-purple.png", "PURPLE", PURP, 570, false, [["HEADS"
   <div style="color:#777"><span>4TH POSER</span><span>000001</span></div>
 </div>
 
-<div class="a t coin" style="top:1600px">INSERT COIN</div>
-<div class="a t" style="top:1665px;font:26px 'Press Start 2P';color:${YEL}">$22.99 · LINK IN BIO</div>
-<img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:300px;top:1715px;width:420px;filter:drop-shadow(0 0 14px rgba(255,47,160,.7))">
+<div id="coin" class="a t coin" style="top:1600px">INSERT COIN</div>
+<div id="price" class="a t" style="top:1665px;font:26px 'Press Start 2P';color:${YEL}">$22.99 · LINK IN BIO</div>
+<img id="logo" class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:300px;top:1715px;width:420px;filter:drop-shadow(0 0 14px rgba(255,47,160,.7))">
 <div id="scan" class="a"></div>
 </div></div></body></html>`;
 
-(async () => {
+module.exports = { html };
+if (require.main === module) (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.setContent(html);
