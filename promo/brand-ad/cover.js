@@ -7,7 +7,9 @@ const path = require("path");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
-const [OUT = "promo/source/private/cover.png"] = process.argv.slice(2);
+// LINE=stay puts the Stay Brootal lettering under the logo instead of "IN REAL LIFE"
+const LINE = process.env.LINE || "irl";
+const [OUT = LINE === "stay" ? "promo/source/private/cover-stay.png" : "promo/source/private/cover.png"] = process.argv.slice(2);
 
 const html = `<!doctype html><html><head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Oswald:wght@700&display=swap">
@@ -25,7 +27,7 @@ const html = `<!doctype html><html><head>
 <img class="a tee" src="${d("promo/wolf/brootal-wolf-unisex-blue.png")}" style="--g:rgba(40,245,255,.6);left:340px;top:1040px;transform:rotate(7deg)">
 <div class="a band"></div>
 <img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:230px;top:815px;width:620px;transform:rotate(-12.5deg);filter:drop-shadow(0 0 16px rgba(155,255,46,.7))">
-<img class="a" src="${d("promo/source/private/lettering/in-real-life.png")}" style="left:90px;top:985px;width:900px;transform:rotate(-12.5deg);filter:drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000) drop-shadow(0 0 18px rgba(255,0,255,.6))">
+${LINE === "stay" ? `<img class="a" src="${d("promo/source/private/gen/stay-brootal-clean.png")}" style="left:150px;top:975px;width:780px;transform:rotate(-12.5deg)">` : `<img class="a" src="${d("promo/source/private/lettering/in-real-life.png")}" style="left:90px;top:985px;width:900px;transform:rotate(-12.5deg);filter:drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000) drop-shadow(0 0 18px rgba(255,0,255,.6))">`}
 </div></body></html>`;
 
 (async () => {
