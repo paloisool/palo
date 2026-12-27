@@ -17,7 +17,7 @@ const TEES = [
 ];
 // [tier, color, tiles]  tile = [emoji, label]
 const TIERS = [
-  ["A", "#FFB347", [["🖤", "eyeliner"], ["💇", "side bangs"], ["🎸", "breakdowns"]]],
+  ["A", "#FFB347", [["🖤", "eyeliner"], ["💇", "side bangs"], ["🤘", "moshing"]]],
   ["B", "#FFE066", [["📱", "top 8 drama"], ["🦇", "bats"]]],
   ["C", "#9BFF2E", [["⚡", "energy drinks at 3am"]]],
   ["D", "#5CC8FF", [["💔", "ur ex"]]],
