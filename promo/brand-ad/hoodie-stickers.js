@@ -14,7 +14,7 @@ const LIME = "#9BFF2E", PINK = "#FF2FA0", CYAN = "#28F5FF";
 // [sticker, x, y, width, rotation]
 const REFS = [
   ["rawr", 0, 0, 0, 0], // placeholder removed below
-  ["kitty-emo", 10, 330, 190, -8], ["you-suck", 440, 300, 170, 6], ["monster-rainbow", 900, 300, 150, 10],
+  ["kitty-emo", 10, 330, 190, -8], ["you-suck", 440, 300, 170, 6], ["monster-rainbow", 880, 300, 150, 6],
   ["star-face", 230, 360, 130, -10], ["gir-pixel", 720, 360, 150, 8],
   ["crown", 470, 520, 150, -6], ["checker-heart2", 0, 640, 140, -12], ["skull-bat", 920, 600, 150, 8],
   ["bleed-sparkles", 330, 780, 260, -7], ["rainbow-cat-big", 20, 860, 150, 6], ["cherry-frog", 930, 860, 130, -8],
@@ -26,9 +26,9 @@ const REFS = [
 ].slice(1);
 // SPICY=1 swaps some of these for the cuss stickers from the first batch (myspace/cut).
 const SPICY = {
-  "you-suck": ["boo-you-whore", 440, 300, 170, 6], "bleed-sparkles": ["girly", 350, 790, 220, -7],
+  "you-suck": ["boo-you-whore", 440, 295, 170, 6], "bleed-sparkles": ["girly", 350, 790, 220, -7],
   "zombie-btn": ["suck-it", 440, 1015, 190, 5], "childish": ["myspace-whore", 390, 1300, 290, -4],
-  "morgue": ["gay-juice", 790, 1360, 120, 6], "crown": ["women-pretty", 440, 490, 210, -6],
+  "morgue": ["gay-juice", 790, 1360, 120, 6], "crown": ["you-suck", 455, 470, 170, -6],
 };
 if (process.env.SPICY) REFS.forEach((r, i) => { if (SPICY[r[0]]) REFS[i] = SPICY[r[0]]; });
 const CUT = path.join(ROOT, "promo/source/private/stickers2/cut"), CUT1 = path.join(ROOT, "promo/source/private/myspace/cut");
