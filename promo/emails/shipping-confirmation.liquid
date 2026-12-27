@@ -4,7 +4,6 @@
   Dark neon look, email-safe tables + inline styles. Deliberately shows NO shop address anywhere.
   Uses the email logo from Settings > Notifications > Customize email templates if one is set.
 {% endcomment %}
-{%- capture email_title -%}ur tee is on the way 🧟{%- endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="supported-color-schemes" content="dark">
-  <title>{{ email_title }}</title>
+  <title>{{ shop.name }}</title>
 </head>
 <body style="margin:0;padding:0;background:#0b0710;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b0710;">
