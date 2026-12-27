@@ -16,7 +16,7 @@ const LIME = "#9BFF2E", PURP = "#B04DFF", PINK = "#FF2FA0";
 // all made up
 const QUEUE = [
   ["my mom thinks this is a phase", "3:33"],
-  ["starting a brootal moshpit", "2:22"],
+  ["two brootal heads r better", "2:22"],
   ["eyeliner 4 life (demo)", "1:11"],
 ];
 
@@ -51,7 +51,7 @@ const html = `<!doctype html><html><head>
 <div class="a sb"><span>3:33</span><span>5G · 🔋</span></div>
 <div class="a top"><span style="font-size:44px">⌄</span><span>NOW PLAYING</span><span style="font-size:44px">⋯</span></div>
 <div class="a art"><img src="${d(NT + "/slime-zombie-black.png")}"></div>
-<div class="a ttl">two brootal heads r better</div>
+<div class="a ttl">starting a brootal moshpit</div>
 <div class="a art2">Brootal Kids · zombie tee (deluxe)</div>
 <div class="a heart">💚</div>
 <div class="a bar"><i></i></div>
