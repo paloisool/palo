@@ -24,9 +24,16 @@ const REFS = [
   ["morgue", 760, 1380, 160, 6], ["shutter-shades", 160, 1415, 190, -8],
   ["kitty-zombie", 10, 1690, 170, -10], ["gir-c", 900, 1700, 170, 8], ["xoxo2", 50, 1860, 150, -4], ["hello", 880, 1865, 160, 5],
 ].slice(1);
-const CUT = path.join(ROOT, "promo/source/private/stickers2/cut");
+// SPICY=1 swaps some of these for the cuss stickers from the first batch (myspace/cut).
+const SPICY = {
+  "you-suck": ["boo-you-whore", 440, 300, 170, 6], "bleed-sparkles": ["girly", 350, 790, 220, -7],
+  "zombie-btn": ["suck-it", 440, 1015, 190, 5], "childish": ["myspace-whore", 390, 1300, 290, -4],
+  "morgue": ["gay-juice", 790, 1360, 120, 6], "crown": ["women-pretty", 440, 490, 210, -6],
+};
+if (process.env.SPICY) REFS.forEach((r, i) => { if (SPICY[r[0]]) REFS[i] = SPICY[r[0]]; });
+const CUT = path.join(ROOT, "promo/source/private/stickers2/cut"), CUT1 = path.join(ROOT, "promo/source/private/myspace/cut");
 const refSticker = ([n, x, y, w, r]) => {
-  const b = fs.readFileSync(path.join(CUT, `${n}.png`));
+  const f2 = path.join(CUT, `${n}.png`), b = fs.readFileSync(fs.existsSync(f2) ? f2 : path.join(CUT1, `${n}.png`));
   const h = Math.round(w * b.readUInt32BE(20) / b.readUInt32BE(16));
   return `<g transform="rotate(${r} ${x + w / 2} ${y + h / 2})" filter="url(#wglow)"><image href="data:image/png;base64,${b.toString("base64")}" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`;
 };
