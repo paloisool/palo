@@ -1,5 +1,5 @@
-// "SCENE TIER LIST" ad (1080 x 1920): classic S-F tier rows, the four tees all in S tier, joke tiles below
-// (eyeliner, side bangs, ur ex, posers in F). Uses the private zombie-tee mockups, so the output stays private.
+// "SCENE TIER LIST" ad (1080 x 1920): neon S-F tier rows on the checker background, the four tees all in S tier,
+// joke sticker tiles below (eyeliner, moshing, ur ex, posers in F). Uses the private zombie-tee mockups, so the output stays private.
 // run from repo root:
 //   python3 promo/new-tee/colors.py
 //   node promo/brand-ad/tierlist.js [out.png]
@@ -17,41 +17,49 @@ const TEES = [
 ];
 // [tier, color, tiles]  tile = [emoji, label]
 const TIERS = [
-  ["A", "#FFB347", [["🖤", "eyeliner"], ["💇", "side bangs"], ["🤘", "moshing"]]],
-  ["B", "#FFE066", [["📱", "top 8 drama"], ["🦇", "bats"]]],
-  ["C", "#9BFF2E", [["⚡", "energy drinks at 3am"]]],
-  ["D", "#5CC8FF", [["💔", "ur ex"]]],
-  ["F", "#B04DFF", [["🤡", "posers"], ["👖", "khakis"]]],
+  ["A", "#FF9F1C", [["🖤", "eyeliner"], ["💇", "side bangs"], ["🤘", "moshing"], ["⛓️", "studded belts"]]],
+  ["B", "#FFE53B", [["📱", "top 8 drama"], ["🦇", "bats"], ["💿", "burned CDs"]]],
+  ["C", "#9BFF2E", [["⚡", "energy drinks @ 3am"], ["📞", "flip phones"]]],
+  ["D", "#28F5FF", [["💔", "ur ex"], ["🚓", "mall cops"]]],
+  ["F", "#B04DFF", [["🤡", "posers"], ["👖", "khakis"], ["😐", "being normal"]]],
 ];
+const rot = (i) => [-4, 3, -2, 5, -3][i % 5];
 
 const html = `<!doctype html><html><head>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;700&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Oswald:wght@500;700&family=Permanent+Marker&display=swap">
 <style>html,body{margin:0;background:#000}
-#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#141018}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0710}
+#bg{inset:0;background:url(${d("promo/source/private/gen/bg-checker-1080x1920.png")});opacity:.35}
+#vg{inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(80,20,110,.35),rgba(0,0,0,.85) 80%)}
 .a{position:absolute}
-.title{left:0;width:1080px;top:70px;text-align:center;font:120px/1 Anton;color:#fff;letter-spacing:3px;text-shadow:6px 6px 0 #ff2f5a}
-.subt{left:0;width:1080px;top:205px;text-align:center;font:700 38px Oswald;color:#bbb;letter-spacing:6px}
-.board{left:40px;top:290px;width:1000px;border:4px solid #000;background:#1d1a22}
-.tr{display:flex;border-bottom:4px solid #000}
-.tl{width:150px;flex:none;display:flex;align-items:center;justify-content:center;font:90px Anton;color:#111}
-.tiles{flex:1;display:flex;flex-wrap:wrap;align-content:center;gap:12px;padding:12px}
-.tee{width:192px;height:300px;background:#2a2533;border-radius:8px;position:relative;overflow:hidden}
-.tee img{width:260px;position:absolute;left:-34px;top:10px}
-.tee span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);color:#fff;font:700 26px Oswald;text-align:center;letter-spacing:2px;padding:3px 0}
-.t{width:192px;height:130px;background:#2a2533;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;font:700 28px/1.1 Oswald;text-align:center}
-.t b{font-size:56px;line-height:1.1}
-.note{font:44px 'Permanent Marker';color:#9BFF2E;text-shadow:3px 3px 0 #000}
+.title{left:0;width:1080px;top:50px;text-align:center;font:112px/1 'Rubik Wet Paint';color:#9BFF2E;-webkit-text-stroke:5px #000;paint-order:stroke fill;
+  text-shadow:7px 7px 0 #ff2fa0,0 0 40px rgba(155,255,46,.5)}
+.subt{left:0;width:1080px;top:190px;text-align:center;font:700 36px Oswald;color:#fff;letter-spacing:8px}
+.board{left:36px;top:265px;width:1008px;display:flex;flex-direction:column;gap:14px}
+.tr{display:flex;min-height:150px;background:rgba(15,10,22,.82);border:3px solid var(--c);border-radius:14px;box-shadow:0 0 18px var(--c);overflow:visible}
+.tl{width:130px;flex:none;display:flex;align-items:center;justify-content:center;font:100px/1 'Rubik Wet Paint';color:#000;background:var(--c);border-radius:10px 0 0 10px}
+.tiles{flex:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-evenly;padding:10px 8px}
+.tee{width:205px;height:260px;position:relative}
+.tee img{width:236px;position:absolute;left:-16px;top:-6px;filter:drop-shadow(0 8px 10px #000)}
+.tee span{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font:30px 'Permanent Marker';color:#fff;text-shadow:3px 3px 0 #000}
+.t{width:190px;height:118px;background:#fff;border:5px solid #000;border-radius:14px;box-shadow:5px 6px 0 rgba(0,0,0,.7);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;font:26px/1.05 'Permanent Marker';text-align:center}
+.t b{font-size:48px;line-height:1.1;font-weight:400}
+.crown{left:58px;top:250px;font-size:60px;transform:rotate(-18deg)}
+.note{left:0;width:1080px;text-align:center;font:58px 'Permanent Marker';color:#9BFF2E;text-shadow:4px 4px 0 #000;transform:rotate(-3deg)}
 .foot{left:0;width:1080px;text-align:center;font:500 34px Oswald;letter-spacing:3px;color:#fff}
 </style></head><body><div id="c">
+<div id="bg" class="a"></div><div id="vg" class="a"></div>
 <div class="a title">SCENE TIER LIST</div>
 <div class="a subt">NO DEBATE. NO POSERS.</div>
 <div class="a board">
-  <div class="tr"><div class="tl" style="background:#FF4D6D;font-size:110px">S</div><div class="tiles">${TEES.map(([s, n]) => `<div class="tee"><img src="${d(s)}"><span>${n}</span></div>`).join("")}</div></div>
-  ${TIERS.map(([t, c, tiles]) => `<div class="tr"><div class="tl" style="background:${c}">${t}</div><div class="tiles">${tiles.map(([e, l]) => `<div class="t"><b>${e}</b>${l}</div>`).join("")}</div></div>`).join("")}
+  <div class="tr" style="--c:#FF2F5A"><div class="tl" style="font-size:120px">S</div><div class="tiles">${TEES.map(([s, n], i) => `<div class="tee" style="transform:rotate(${rot(i)}deg)"><img src="${d(s)}"><span>${n}</span></div>`).join("")}</div></div>
+  ${TIERS.map(([t, c, tiles], k) => `<div class="tr" style="--c:${c}"><div class="tl">${t}</div><div class="tiles">${tiles.map(([e, l], i) => `<div class="t" style="transform:rotate(${rot(i + k)}deg)"><b>${e}</b>${l}</div>`).join("")}</div></div>`).join("")}
 </div>
-<div class="a note" style="left:0;width:1080px;text-align:center;top:1470px;font-size:64px;transform:rotate(-3deg)">all 4 r S tier. don't @ me 💀</div>
-<div class="a" style="left:0;width:1080px;text-align:center;top:1580px;font:700 44px Oswald;color:#fff;letter-spacing:4px">$22.99 EACH</div>
-<img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:250px;top:1700px;width:580px;filter:drop-shadow(0 0 16px rgba(255,47,90,.6))">
+<div class="a crown">👑</div>
+<div class="a note" style="top:1500px">all 4 r S tier. don't @ me 💀</div>
+<div class="a" style="left:0;width:1080px;text-align:center;top:1600px;font:700 42px Oswald;color:#fff;letter-spacing:5px">$22.99 EACH</div>
+<img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:260px;top:1690px;width:560px;filter:drop-shadow(0 0 16px rgba(255,47,160,.6))">
 <div class="a foot" style="top:1868px">LINK IN BIO · @XX_BROOTALKIDZ_XX</div>
 </div></body></html>`;
 
