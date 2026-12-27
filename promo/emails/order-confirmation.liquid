@@ -1,0 +1,107 @@
+{% comment %}
+  Brootal Kids order confirmation email (Shopify > Settings > Notifications > Customer notifications >
+  Order confirmation > Edit code: replace everything with this file).
+  Dark neon look, email-safe tables + inline styles. Deliberately shows NO shop address anywhere.
+  Uses the email logo from Settings > Notifications > Customize email templates if one is set.
+{% endcomment %}
+{%- capture email_title -%}ur order is in 🖤{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>{{ email_title }}</title>
+</head>
+<body style="margin:0;padding:0;background:#0b0710;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b0710;">
+<tr><td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#15101c;border:2px solid #9BFF2E;border-radius:18px;font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
+
+    <!-- logo -->
+    <tr><td align="center" style="padding:28px 24px 8px;">
+      {%- if shop.email_logo_url -%}
+        <img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 260 }}" style="display:block;max-width:100%;height:auto;border:0;">
+      {%- else -%}
+        <div style="font-size:30px;font-weight:bold;letter-spacing:3px;color:#28F5FF;">{{ shop.name | upcase }}</div>
+      {%- endif -%}
+    </td></tr>
+
+    <!-- headline -->
+    <tr><td align="center" style="padding:10px 24px 0;">
+      <div style="font-size:34px;line-height:1.15;font-weight:bold;color:#9BFF2E;">ur order is in 🖤</div>
+      <div style="font-size:15px;letter-spacing:3px;color:#B04DFF;padding-top:8px;font-weight:bold;">ORDER {{ order_name }}</div>
+    </td></tr>
+
+    <tr><td style="padding:22px 28px 6px;font-size:16px;line-height:1.55;color:#e8e2f0;">
+      {%- if customer.first_name -%}hey {{ customer.first_name }},{%- else -%}hey brootal kid,{%- endif -%}<br><br>
+      thank u for staying brootal. every tee is <b style="color:#ffffff;">printed just for u</b>, so we're making urs rn.
+      it takes a few days to make, then it ships. u'll get another email with tracking as soon as it's on the way 🧟
+    </td></tr>
+
+    <!-- items -->
+    <tr><td style="padding:16px 28px 0;">
+      <div style="font-size:13px;letter-spacing:3px;color:#8e8e93;font-weight:bold;padding-bottom:8px;">WHAT U GOT</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {%- for line in line_items -%}
+        <tr>
+          <td width="76" style="padding:10px 0;border-top:1px solid #2c2433;vertical-align:middle;">
+            {%- if line.image -%}
+              <img src="{{ line | img_url: 'compact_cropped' }}" alt="" width="64" height="64" style="display:block;border-radius:10px;border:2px solid #2c2433;background:#ffffff;">
+            {%- endif -%}
+          </td>
+          <td style="padding:10px 8px;border-top:1px solid #2c2433;vertical-align:middle;font-size:15px;color:#ffffff;">
+            <b>{{ line.title }}</b>
+            {%- if line.variant.title != 'Default Title' -%}<br><span style="color:#a9a0b5;font-size:13px;">{{ line.variant.title }}</span>{%- endif -%}
+            <br><span style="color:#a9a0b5;font-size:13px;">qty {{ line.quantity }}</span>
+          </td>
+          <td align="right" style="padding:10px 0;border-top:1px solid #2c2433;vertical-align:middle;font-size:15px;color:#ffffff;white-space:nowrap;">
+            {{ line.final_line_price | money }}
+          </td>
+        </tr>
+        {%- endfor -%}
+      </table>
+    </td></tr>
+
+    <!-- totals -->
+    <tr><td style="padding:6px 28px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #2c2433;font-size:15px;color:#c9c0d4;">
+        <tr><td style="padding:10px 0 4px;">subtotal</td><td align="right" style="padding:10px 0 4px;">{{ subtotal_price | money }}</td></tr>
+        {%- if discounts_savings > 0 -%}
+        <tr><td style="padding:4px 0;">discount</td><td align="right" style="padding:4px 0;color:#9BFF2E;">-{{ discounts_savings | money }}</td></tr>
+        {%- endif -%}
+        <tr><td style="padding:4px 0;">shipping</td><td align="right" style="padding:4px 0;">{{ shipping_price | money }}</td></tr>
+        {%- if tax_price > 0 -%}
+        <tr><td style="padding:4px 0;">tax</td><td align="right" style="padding:4px 0;">{{ tax_price | money }}</td></tr>
+        {%- endif -%}
+        <tr><td style="padding:10px 0 4px;font-size:20px;font-weight:bold;color:#ffffff;">total</td>
+            <td align="right" style="padding:10px 0 4px;font-size:20px;font-weight:bold;color:#9BFF2E;">{{ total_price | money_with_currency }}</td></tr>
+      </table>
+    </td></tr>
+
+    <!-- button -->
+    {%- if order_status_url -%}
+    <tr><td align="center" style="padding:26px 28px 8px;">
+      <a href="{{ order_status_url }}" style="display:inline-block;background:#9BFF2E;color:#000000;text-decoration:none;font-weight:bold;font-size:16px;letter-spacing:2px;padding:14px 30px;border-radius:30px;">VIEW UR ORDER</a>
+    </td></tr>
+    {%- endif -%}
+
+    <!-- tag us -->
+    <tr><td align="center" style="padding:18px 28px 6px;font-size:15px;line-height:1.5;color:#e8e2f0;">
+      when it shows up, post a pic + tag us on tiktok<br>
+      <a href="https://www.tiktok.com/@xx_brootalkidz_xx" style="color:#FF2FA0;font-weight:bold;text-decoration:none;">@xx_brootalkidz_xx</a> 🦇
+    </td></tr>
+
+    <!-- footer: no address on purpose -->
+    <tr><td align="center" style="padding:20px 28px 28px;font-size:13px;line-height:1.5;color:#8e8e93;">
+      questions? just reply to this email{% if shop.email != blank %} or write <a href="mailto:{{ shop.email }}" style="color:#28F5FF;text-decoration:none;">{{ shop.email }}</a>{% endif %}.<br>
+      <span style="color:#B04DFF;font-weight:bold;letter-spacing:2px;">STAY BROOTAL</span> · <a href="{{ shop.url }}" style="color:#8e8e93;text-decoration:none;">{{ shop.name }}</a>
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
