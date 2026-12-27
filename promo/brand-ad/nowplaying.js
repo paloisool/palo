@@ -16,7 +16,7 @@ const LIME = "#9BFF2E", PURP = "#B04DFF", PINK = "#FF2FA0";
 // all made up
 const QUEUE = [
   ["my mom thinks this is a phase", "3:33"],
-  ["mosh pit in the cafeteria", "2:22"],
+  ["starting a brootal moshpit", "2:22"],
   ["eyeliner 4 life (demo)", "1:11"],
 ];
 
