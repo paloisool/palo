@@ -30,7 +30,7 @@ const STICKERS = [
 // [color, x, y, width, rotation]
 const HOODIES = [["pink", 110, 250, 360, -6], ["blue", 610, 240, 360, 5], ["green", 110, 830, 360, 4], ["red", 610, 840, 360, -5]];
 // pixel text strips: [text, x, y, rotation, font size]
-const STRIPS = [["✦ SCENE ZIP HOODIES ✦", 1575, 1, 40], ["$37.99 ✦ 4 colors ✦ link in bio", 1640, -1, 30]];
+const STRIPS = [["✦ ALL-OVER PRINT ✦", 1575, 1, 40], ["$37.99 ✦ 4 colors ✦ link in bio", 1640, -1, 30]];
 
 const html = `<!doctype html><html><head>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
@@ -52,7 +52,7 @@ const html = `<!doctype html><html><head>
 <feDropShadow in="w" dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".65" result="ws"/>
 <feMerge><feMergeNode in="ws"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <div class="a sheet"></div>
-<div class="a hdr">BROOTAL STICKER SHEET<small>&gt;.&lt; peel + stick + stay brootal</small></div>
+<div class="a hdr">BROOTAL SCENE HOODIES<small>&gt;.&lt; zip up + stay brootal</small></div>
 ${HOODIES.map(([c, x, y, w, r]) => `<img class="dc" src="${HOOD(c)}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`).join("")}
 ${STICKERS.map(([n, x, y, w, r, alt]) => `<img class="dc" src="${st(process.env.CLEAN && alt ? alt : n)}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)">`).join("")}
 <img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:300px;top:1420px;width:480px;filter:drop-shadow(0 0 4px #000) drop-shadow(0 0 16px rgba(155,255,46,.7))">
