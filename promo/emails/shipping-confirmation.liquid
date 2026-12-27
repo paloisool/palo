@@ -1,0 +1,101 @@
+{% comment %}
+  Brootal Kids shipping confirmation email (Shopify > Settings > Notifications > Customer notifications >
+  Shipping confirmation > Edit code: replace everything with this file).
+  Dark neon look, email-safe tables + inline styles. Deliberately shows NO shop address anywhere.
+  Uses the email logo from Settings > Notifications > Customize email templates if one is set.
+{% endcomment %}
+{%- capture email_title -%}ur tee is on the way 🧟{%- endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>{{ email_title }}</title>
+</head>
+<body style="margin:0;padding:0;background:#0b0710;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b0710;">
+<tr><td align="center" style="padding:24px 12px;">
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#15101c;border:2px solid #9BFF2E;border-radius:18px;font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
+
+    <!-- logo -->
+    <tr><td align="center" style="padding:28px 24px 8px;">
+      {%- if shop.email_logo_url -%}
+        <img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 260 }}" style="display:block;max-width:100%;height:auto;border:0;">
+      {%- else -%}
+        <div style="font-size:30px;font-weight:bold;letter-spacing:3px;color:#28F5FF;">{{ shop.name | upcase }}</div>
+      {%- endif -%}
+    </td></tr>
+
+    <!-- headline -->
+    <tr><td align="center" style="padding:10px 24px 0;">
+      <div style="font-size:34px;line-height:1.15;font-weight:bold;color:#9BFF2E;">ur tee is on the way 🧟</div>
+      <div style="font-size:15px;letter-spacing:3px;color:#B04DFF;padding-top:8px;font-weight:bold;">ORDER {{ order_name }}</div>
+    </td></tr>
+
+    <tr><td style="padding:22px 28px 6px;font-size:16px;line-height:1.55;color:#e8e2f0;">
+      {%- if customer.first_name -%}hey {{ customer.first_name }},{%- else -%}hey brootal kid,{%- endif -%}<br><br>
+      it's out of the lab and on its way to u 🖤 tracking can take a day to start updating, so don't panic if it's quiet at first.
+    </td></tr>
+
+    <!-- tracking -->
+    {%- if fulfillment.tracking_numbers.size > 0 -%}
+    <tr><td style="padding:14px 28px 4px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0b0710;border:2px dashed #B04DFF;border-radius:14px;">
+        <tr><td style="padding:16px 18px;font-size:15px;line-height:1.5;color:#e8e2f0;">
+          <div style="font-size:13px;letter-spacing:3px;color:#8e8e93;font-weight:bold;">TRACKING</div>
+          {%- if fulfillment.tracking_company -%}<div style="color:#ffffff;">{{ fulfillment.tracking_company }}</div>{%- endif -%}
+          <div style="font-size:18px;font-weight:bold;color:#28F5FF;word-break:break-all;">{{ fulfillment.tracking_numbers.first }}</div>
+        </td></tr>
+      </table>
+    </td></tr>
+    {%- endif -%}
+
+    <!-- items -->
+    <tr><td style="padding:16px 28px 0;">
+      <div style="font-size:13px;letter-spacing:3px;color:#8e8e93;font-weight:bold;padding-bottom:8px;">IN THIS BOX</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {%- for item in fulfillment.fulfillment_line_items -%}{%- assign line = item.line_item -%}
+        <tr>
+          <td width="76" style="padding:10px 0;border-top:1px solid #2c2433;vertical-align:middle;">
+            {%- if line.image -%}
+              <img src="{{ line | img_url: 'compact_cropped' }}" alt="" width="64" height="64" style="display:block;border-radius:10px;border:2px solid #2c2433;background:#ffffff;">
+            {%- endif -%}
+          </td>
+          <td style="padding:10px 8px;border-top:1px solid #2c2433;vertical-align:middle;font-size:15px;color:#ffffff;">
+            <b>{{ line.title }}</b>
+            {%- if line.variant.title != 'Default Title' -%}<br><span style="color:#a9a0b5;font-size:13px;">{{ line.variant.title }}</span>{%- endif -%}
+            <br><span style="color:#a9a0b5;font-size:13px;">qty {{ item.quantity }}</span>
+          </td>
+        </tr>
+        {%- endfor -%}
+      </table>
+    </td></tr>
+
+    <!-- button -->
+    {%- if fulfillment.tracking_url -%}{%- assign btn_url = fulfillment.tracking_url -%}{%- assign btn_txt = 'TRACK UR TEE' -%}{%- else -%}{%- assign btn_url = order_status_url -%}{%- assign btn_txt = 'VIEW UR ORDER' -%}{%- endif -%}
+    {%- if btn_url -%}
+    <tr><td align="center" style="padding:26px 28px 8px;">
+      <a href="{{ btn_url }}" style="display:inline-block;background:#9BFF2E;color:#000000;text-decoration:none;font-weight:bold;font-size:16px;letter-spacing:2px;padding:14px 30px;border-radius:30px;">{{ btn_txt }}</a>
+    </td></tr>
+    {%- endif -%}
+
+    <!-- tag us -->
+    <tr><td align="center" style="padding:18px 28px 6px;font-size:15px;line-height:1.5;color:#e8e2f0;">
+      when it shows up, post a pic + tag us on tiktok<br>
+      <a href="https://www.tiktok.com/@xx_brootalkidz_xx" style="color:#FF2FA0;font-weight:bold;text-decoration:none;">@xx_brootalkidz_xx</a> 🦇
+    </td></tr>
+
+    <!-- footer: no address on purpose -->
+    <tr><td align="center" style="padding:20px 28px 28px;font-size:13px;line-height:1.5;color:#8e8e93;">
+      questions? just reply to this email{% if shop.email != blank %} or write <a href="mailto:{{ shop.email }}" style="color:#28F5FF;text-decoration:none;">{{ shop.email }}</a>{% endif %}.<br>
+      <span style="color:#B04DFF;font-weight:bold;letter-spacing:2px;">STAY BROOTAL</span> · <a href="{{ shop.url }}" style="color:#8e8e93;text-decoration:none;">{{ shop.name }}</a>
+    </td></tr>
+
+  </table>
+</td></tr>
+</table>
+</body>
+</html>
