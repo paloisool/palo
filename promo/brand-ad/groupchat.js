@@ -1,7 +1,8 @@
-// Group chat ad for the Brootal Skeleton Zombie tee (1080 x 1920): a dark, generic messaging screen (no real app's look)
-// where friends react to the new tee. The design is private, so the output stays private.
+// Group-chat phone-screen ad (1080 x 1920): a generic dark-mode messaging thread "scene kids 🦇" where friends
+// react to the zombie tee photo. Generic chat UI, no real app branding; made-up first names only. Uses the private
+// zombie-tee mockups, so the output stays private.
 // run from repo root:
-//   python3 promo/brand-ad/layers.py && python3 promo/new-tee/colors.py
+//   python3 promo/new-tee/colors.py
 //   node promo/brand-ad/groupchat.js [out.png]
 const fs = require("fs");
 const path = require("path");
@@ -12,71 +13,66 @@ const [OUT = "promo/source/private/groupchat-ad.png"] = process.argv.slice(2);
 const NT = "promo/source/private/new-tee";
 const LIME = "#9BFF2E", PURP = "#B04DFF", PINK = "#FF2FA0", CYAN = "#28F5FF";
 
-// [who, text or {img}], who = "me" or a friend name
-const FR = { "xXvampXx": PINK, "rawr.jess": CYAN, "deadboi": LIME };
+// [who | "me", text, color]  (who = null: same sender as previous, no name)
 const MSGS = [
-  ["xXvampXx", "omg whats on ur shirt 😭"],
-  ["me", { imgs: [NT + "/slime-zombie-black.png", NT + "/slime-zombie-purple.png"] }],
-  ["me", "brootal skeleton zombie. new drop 🧟"],
-  ["rawr.jess", "why does he have 2 heads"],
-  ["me", "2 heads. 0 chill."],
-  ["deadboi", "ok i need the purple one"],
-  ["me", "comes in black + purple 💜"],
-  ["xXvampXx", "LINK????"],
-  ["me", "brootalkids.net 🖤"],
-  ["rawr.jess", "ordered. dont tell my mom"],
+  ["raven", "who just posted the zombie tee", PINK],
+  ["me", "IT HAS TWO HEADS"],
+  ["me", "IMG"],
+  ["jinx", "the purple one is so evil omg 💜", PURP],
+  ["raven", "i need it for the show friday", PINK],
+  ["dex", "my mom said no", CYAN],
+  ["dex", "ordering anyway 🧟", CYAN],
+  ["me", "link in bio fr"],
 ];
 
-function chat() {
-  let h = "", prev = "";
-  for (const [who, m] of MSGS) {
-    const me = who === "me";
-    const name = !me && who !== prev ? `<div class="nm" style="color:${FR[who]}">${who}</div>` : "";
-    const body = typeof m === "string" ? `<div class="b ${me ? "me" : "them"}">${m}</div>`
-      : `<div class="ph ${me ? "me" : ""}" style="width:640px;display:flex">${m.imgs.map((f) => `<img src="${d(f)}" style="width:50%">`).join("")}</div>`;
-    h += `<div class="row ${me ? "r" : ""}">${me ? "" : `<div class="av" style="${who !== prev ? `background:${FR[who]}` : "visibility:hidden"}">${who[0] === "x" ? "v" : who[0]}</div>`}<div>${name}${body}</div></div>`;
-    prev = who;
-  }
-  return h;
-}
+const bubble = ([who, text, col], i) => {
+  const me = who === "me";
+  const prev = MSGS[i - 1];
+  const showName = !me && (!prev || prev[0] !== who);
+  if (text === "IMG")
+    return `<div class="row me"><div class="img"><img src="${d(NT + "/slime-zombie-black.png")}"><img src="${d(NT + "/slime-zombie-purple.png")}"></div></div>`;
+  return `<div class="row${me ? " me" : ""}">${!me ? `<div class="av" style="background:${showName ? col : "transparent"}">${showName ? who[0].toUpperCase() : ""}</div>` : ""}
+    <div>${showName ? `<div class="nm" style="color:${col}">${who}</div>` : ""}<div class="bub">${text}</div></div></div>`;
+};
 
 const html = `<!doctype html><html><head>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Oswald:wght@500;700&display=swap">
-<style>
-html,body{margin:0;background:#000}
-#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0810;font-family:Arimo}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500&display=swap">
+<style>html,body{margin:0;background:#000}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter;color:#fff}
 .a{position:absolute}
-#bg{inset:0;opacity:.1;background:url(${d("promo/source/private/gen/bg-checker-1080x1920.png")})}
-.top{left:0;top:0;width:1080px;height:190px;background:rgba(20,14,28,.96);border-bottom:2px solid #2a2035;display:flex;align-items:center;gap:22px;padding:40px 40px 0;box-sizing:border-box}
-.back{font:400 64px Arimo;color:${PURP}}
-.gav{width:96px;height:96px;border-radius:50%;background:conic-gradient(${PINK},${CYAN},${LIME},${PURP},${PINK});display:flex;align-items:center;justify-content:center;font-size:48px}
-.gt b{display:block;font:700 40px Arimo;color:#fff}
-.gt span{font:28px Arimo;color:#9a8fa8}
-.list{left:0;top:200px;width:1080px;padding:0 34px;box-sizing:border-box}
-.row{display:flex;align-items:flex-end;gap:16px;margin:10px 0}
-.row.r{justify-content:flex-end}
-.av{flex:none;width:62px;height:62px;border-radius:50%;font:700 32px/62px Arimo;color:#000;text-align:center}
-.nm{font:700 26px Arimo;margin:10px 0 6px 6px}
-.b{max-width:720px;font:38px/1.25 Arimo;padding:20px 30px;border-radius:40px;color:#fff}
-.b.them{background:#2a2333;border-bottom-left-radius:12px}
-.b.me{background:linear-gradient(135deg,#9a2cff,#e0309a);border-bottom-right-radius:12px;box-shadow:0 0 22px rgba(176,77,255,.4)}
-.ph{border-radius:30px;overflow:hidden;background:#1a1520;border:3px solid #3a2f48}
-.ph img{display:block;width:100%}
-.ph.me{border-color:${PURP};box-shadow:0 0 22px rgba(176,77,255,.45)}
-.bar{left:0;bottom:0;width:1080px;height:200px;background:rgba(20,14,28,.97);border-top:2px solid #2a2035}
-.inp{left:40px;top:30px;width:860px;height:84px;border-radius:42px;border:2px solid #3a2f48;font:34px/84px Arimo;color:#7d7190;padding-left:36px;box-sizing:border-box}
-.send{left:924px;top:30px;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#9a2cff,#e0309a);font:700 44px/84px Arimo;color:#fff;text-align:center}
-.brand{left:0;top:132px;width:1080px;text-align:center;font:500 30px Oswald;letter-spacing:4px;color:#c9bfd6}
-.brand b{color:${LIME}}
+.sb{left:60px;right:60px;top:30px;display:flex;justify-content:space-between;font:600 34px Inter}
+.hd{left:0;right:0;top:100px;height:230px;background:#111;border-bottom:1px solid #2c2c2e;text-align:center}
+.hd .back{position:absolute;left:40px;top:60px;font:500 44px Inter;color:${LIME}}
+.hd .gav{width:110px;height:110px;border-radius:50%;margin:24px auto 10px;background:linear-gradient(135deg,${PURP},${PINK});display:flex;align-items:center;justify-content:center;font-size:58px}
+.hd .t{font:600 34px Inter}.hd .t small{color:#8e8e93;font-weight:400}
+.thread{left:36px;right:36px;top:360px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:flex-end;gap:16px}
+.row.me{justify-content:flex-end}
+.av{width:68px;height:68px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 32px Inter;color:#000}
+.nm{font:600 26px Inter;margin:0 0 6px 18px}
+.bub{max-width:700px;padding:20px 30px;border-radius:40px;background:#262629;font:400 40px/1.3 Inter}
+.me .bub{background:${LIME};color:#000;font-weight:500}
+.img{display:flex;gap:10px;padding:10px;background:#1c1c1e;border-radius:36px;border:3px solid ${LIME}}
+.img img{width:270px;height:270px;object-fit:cover;border-radius:26px;background:#141414}
+.react{font-size:30px}
+.typing{left:120px;top:0}
+.foot{left:0;width:1080px;text-align:center;font:500 32px Oswald;letter-spacing:4px;color:#fff}
+.input{left:36px;right:36px;height:96px;border-radius:48px;border:2px solid #2c2c2e;display:flex;align-items:center;padding:0 36px;font:400 36px Inter;color:#636366;box-sizing:border-box}
 </style></head><body><div id="c">
-<div id="bg" class="a"></div>
-<div class="a top"><span class="back">‹</span><div class="gav">🖤</div><div class="gt"><b>scene kids 4 life 🦇</b><span>4 members</span></div></div>
-<div class="a list">${chat()}</div>
-<div class="a bar">
-  <div class="a inp">i need it in every color</div><div class="a send">↑</div>
-  <div class="a brand"><b>BROOTAL KIDS</b> · NEW TEE · LINK IN BIO · @XX_BROOTALKIDZ_XX</div>
+<div class="a sb"><span>11:11</span><span>5G · 🔋</span></div>
+<div class="a hd"><span class="back">‹</span><div class="gav">🦇</div><div class="t">scene kids 🦇 <small>· 4 people</small></div></div>
+<div class="a thread" id="th">${MSGS.map(bubble).join("")}</div>
+<div class="a input" id="in" style="top:0">message…</div>
+<img class="a" id="logo" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:330px;width:420px;filter:drop-shadow(0 0 14px rgba(255,47,160,.6))">
+<div class="a foot" id="ft">$22.99 · @XX_BROOTALKIDZ_XX</div>
 </div>
-</div></body></html>`;
+<script>
+const th=document.getElementById("th").getBoundingClientRect();
+const inp=document.getElementById("in");inp.style.top=(th.bottom+30)+"px";
+const lb=th.bottom+30+96+40;document.getElementById("logo").style.top=lb+"px";
+document.getElementById("ft").style.top=(lb+150)+"px";
+window.BOTTOM=lb+150+50;
+</script></body></html>`;
 
 (async () => {
   const b = await chromium.launch();
@@ -84,8 +80,7 @@ html,body{margin:0;background:#000}
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
-  const h = await p.evaluate(() => document.querySelector(".list").getBoundingClientRect().bottom);
-  console.log("chat ends at", Math.round(h));
+  console.log("content bottom", await p.evaluate(() => window.BOTTOM));
   await p.locator("#c").screenshot({ path: path.join(ROOT, OUT) });
   await b.close();
   console.log("rendered", OUT);
