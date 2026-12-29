@@ -10,35 +10,35 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 const [OUT = "promo/source/private/drop-post-ad.png"] = process.argv.slice(2);
-const PINK = "#FF2FD0", CYAN = "#2BF0FF";
+const PINK = "#FF2FD0", CYAN = "#2BF0FF", SLIME = "#39FF14", PURP = "#B04DFF", RED = "#FF1A3C";
 
 // faded background graffiti words [text, x, y, size, rot]
-const BG = [["BROOTAL", -60, 380, 300, -8], ["KIDS", 420, 900, 360, 6], ["STAY", -40, 1250, 260, 4], ["SCENE", 300, 1560, 280, -6], ["XX", 760, 120, 260, 10]];
+const BG = [["BROOTAL", -40, 420, 290, -8], ["KIDS", 480, 880, 330, 6], ["STAY", -30, 1220, 270, 4], ["BROOTAL", 250, 1560, 280, -6], ["XX", 800, 120, 240, 10]];
 // splatter blobs
 const SPL = Array.from({ length: 26 }, (_, i) => [(i * 211) % 1080, (i * 337) % 1920, 20 + ((i * 53) % 90)]);
 
 const html = `<!doctype html><html><head>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik+Mono+One&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik+Mono+One&family=Lilita+One&family=Creepster&family=Nosifer&display=swap">
 <style>html,body{margin:0;background:#000}
-#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1a1a1c;font-family:Bungee;color:#fff}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#17141b;font-family:Bungee;color:#fff}
 .a{position:absolute}
-.bg{font:400 var(--s) 'Rubik Mono One';color:#38383d;-webkit-text-stroke:6px #121214;white-space:nowrap;letter-spacing:-6px}
+.bg{font:400 var(--s) Creepster;color:#3a3043;-webkit-text-stroke:4px #121014;white-space:nowrap;letter-spacing:2px}
 .spl{border-radius:50%;background:#0c0c0d}
 .t{left:0;width:1080px;text-align:center;white-space:nowrap}
 .rh{font:400 150px 'Rubik Mono One';letter-spacing:-4px}
-.rh.back{color:#000;-webkit-text-stroke:22px #000;text-shadow:8px 10px 0 #000,0 0 40px ${PINK},0 0 80px ${PINK}}
+.rh.back{color:#000;-webkit-text-stroke:22px #000;text-shadow:8px 10px 0 #000,0 0 40px ${PURP},0 0 80px ${PURP}}
 .rh.front{-webkit-text-stroke:5px #000;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background:radial-gradient(circle at 35% 35%,#fff 0 2px,#d8d8e0 3px,#6b6b75 6px,#2a2a30 7.5px,transparent 8px) 0 0/16px 16px,
-             radial-gradient(circle at 35% 35%,#fff 0 2px,#cfcfd8 3px,#5d5d66 6px,#222 7.5px,transparent 8px) 8px 8px/16px 16px,#3a3a42;
+  background:radial-gradient(circle at 35% 35%,#f2ffe8 0 2px,#8dff5c 3px,#2fbf12 6px,#0b4a05 7.5px,transparent 8px) 0 0/16px 16px,
+             radial-gradient(circle at 35% 35%,#f2ffe8 0 2px,#7dff4a 3px,#25a00e 6px,#083a04 7.5px,transparent 8px) 8px 8px/16px 16px,#0d3a08;
   -webkit-background-clip:text;background-clip:text}
 .st{font:400 170px Bungee}
-.st.back{color:#000;-webkit-text-stroke:20px #000;text-shadow:8px 10px 0 #000,0 0 40px ${PINK}}
-.st.front{color:transparent;-webkit-text-stroke:4px #000;background:repeating-linear-gradient(#fff 0 12px,${CYAN} 12px 26px);-webkit-background-clip:text;background-clip:text}
-.tee{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 16px ${PINK}) drop-shadow(0 0 34px ${PINK}) drop-shadow(0 0 60px ${PINK})}
-.slant{font:400 92px/0.95 'Lilita One';color:#ffd6f6;-webkit-text-stroke:3px ${PINK};text-shadow:0 0 18px ${PINK},5px 5px 0 #000;transform:rotate(14deg);text-align:center}
-.url{left:0;width:1080px;text-align:center;font:400 88px 'Lilita One';color:#ffd6f6;-webkit-text-stroke:3px ${PINK};
-  text-shadow:0 0 18px ${PINK},0 0 40px ${PINK},5px 6px 0 #000;letter-spacing:1px}
-.name{left:0;width:1080px;text-align:center;font:400 46px Bungee;color:#fff;letter-spacing:4px;text-shadow:0 0 14px ${CYAN},4px 4px 0 #000}
+.st.back{color:#000;-webkit-text-stroke:20px #000;text-shadow:8px 10px 0 #000,0 0 40px ${SLIME}}
+.st.front{color:transparent;-webkit-text-stroke:4px #000;background:repeating-linear-gradient(#efe0ff 0 12px,${PURP} 12px 26px);-webkit-background-clip:text;background-clip:text}
+.tee{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 16px ${SLIME}) drop-shadow(0 0 34px ${SLIME}) drop-shadow(0 0 60px rgba(57,255,20,.7))}
+.slant{font:400 92px/0.95 'Lilita One';color:#eedcff;-webkit-text-stroke:3px ${PURP};text-shadow:0 0 18px ${PURP},5px 5px 0 #000;transform:rotate(14deg);text-align:center}
+.url{left:0;width:1080px;text-align:center;font:400 88px 'Lilita One';color:#e4ffd8;-webkit-text-stroke:3px ${SLIME};
+  text-shadow:0 0 18px ${SLIME},0 0 40px rgba(57,255,20,.7),5px 6px 0 #000;letter-spacing:1px}
+.name{left:0;width:1080px;text-align:center;font:400 46px Bungee;color:#fff;letter-spacing:4px;text-shadow:0 0 14px ${RED},4px 4px 0 #000}
 </style></head><body><div id="c">
 ${SPL.map(([x, y, r]) => `<div class="a spl" style="left:${x}px;top:${y}px;width:${r}px;height:${r * 0.8}px"></div>`).join("")}
 ${BG.map(([t, x, y, s, r]) => `<div class="a bg" style="--s:${s}px;left:${x}px;top:${y}px;transform:rotate(${r}deg)">${t}</div>`).join("")}
@@ -51,7 +51,7 @@ ${BG.map(([t, x, y, s, r]) => `<div class="a bg" style="--s:${s}px;left:${x}px;t
 <div class="a slant" style="left:690px;top:1270px;width:380px">black<br>+ purple<br>$22.99</div>
 <div class="a name" style="top:1560px">SKELETON ZOMBIE TEE</div>
 <div class="a url" style="top:1650px">brootalkids.net</div>
-<div class="a name" style="top:1790px;font-size:34px;text-shadow:0 0 12px ${PINK},3px 3px 0 #000">@XX_BROOTALKIDZ_XX</div>
+<div class="a name" style="top:1790px;font-size:34px;text-shadow:0 0 12px ${PURP},3px 3px 0 #000">@XX_BROOTALKIDZ_XX</div>
 </div></body></html>`;
 
 (async () => {
