@@ -28,16 +28,17 @@ const html = `<!doctype html><html><head>
 .bg{font:400 var(--s) Creepster;color:#3a3043;-webkit-text-stroke:4px #121014;white-space:nowrap;letter-spacing:2px}
 .bgl{filter:brightness(.75) saturate(1.2)}
 .spl{border-radius:50%;background:#0c0c0d}
-.t{left:0;width:1080px;text-align:center;white-space:nowrap}
-.rh{font:400 150px 'Rubik Mono One';letter-spacing:-4px}
-.rh.back{color:#000;-webkit-text-stroke:22px #000;text-shadow:8px 10px 0 #000,0 0 40px ${RED},0 0 80px ${RED}}
+.t{white-space:nowrap}
+.ttl{left:34px;top:120px;width:760px;height:300px;transform:rotate(-7deg);transform-origin:left top;z-index:5}
+.rh{font:400 108px 'Rubik Mono One';letter-spacing:-4px;word-spacing:-50px}
+.rh.back{color:#000;-webkit-text-stroke:18px #000;text-shadow:8px 10px 0 #000,0 0 40px ${RED},0 0 80px ${RED}}
 .rh.front{-webkit-text-stroke:5px #000;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background:radial-gradient(circle at 35% 35%,#f2ffe8 0 2px,#8dff5c 3px,#2fbf12 6px,#0b4a05 7.5px,transparent 8px) 0 0/16px 16px,
-             radial-gradient(circle at 35% 35%,#f2ffe8 0 2px,#7dff4a 3px,#25a00e 6px,#083a04 7.5px,transparent 8px) 8px 8px/16px 16px,#0d3a08;
+  background:radial-gradient(circle at 35% 35%,#fff 0 2px,#e4e4ec 3px,#8a8a96 6px,#2a2a30 7.5px,transparent 8px) 0 0/16px 16px,
+             radial-gradient(circle at 35% 35%,#fff 0 2px,#d6d6e0 3px,#6e6e7a 6px,#222 7.5px,transparent 8px) 8px 8px/16px 16px,#4a4a54;
   -webkit-background-clip:text;background-clip:text}
-.st{font:400 170px Bungee}
-.st.back{color:#000;-webkit-text-stroke:20px #000;text-shadow:8px 10px 0 #000,0 0 40px ${RED},0 0 80px ${RED}}
-.st.front{color:transparent;-webkit-text-stroke:4px #000;background:repeating-linear-gradient(#efe0ff 0 12px,${PURP} 12px 26px);-webkit-background-clip:text;background-clip:text}
+.st{font:400 96px Bungee}
+.st.back{color:#000;-webkit-text-stroke:16px #000;text-shadow:8px 10px 0 #000,0 0 40px ${RED},0 0 80px ${RED}}
+.st.front{color:transparent;-webkit-text-stroke:4px #000;background:repeating-linear-gradient(#fff 0 10px,${RED} 10px 22px);-webkit-background-clip:text;background-clip:text}
 .tee{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 16px ${RED}) drop-shadow(0 0 34px ${RED}) drop-shadow(0 0 60px rgba(255,26,60,.75))}
 .slant{font:400 92px/0.95 'Lilita One';color:#ffdfe3;-webkit-text-stroke:3px ${RED};text-shadow:0 0 18px ${RED},5px 5px 0 #000;transform:rotate(14deg);text-align:center}
 .url{left:0;width:1080px;text-align:center;font:400 88px 'Lilita One';color:#ffdfe3;-webkit-text-stroke:3px ${RED};
@@ -46,14 +47,17 @@ const html = `<!doctype html><html><head>
 </style></head><body><div id="c">
 ${SPL.map(([x, y, r]) => `<div class="a spl" style="left:${x}px;top:${y}px;width:${r}px;height:${r * 0.8}px"></div>`).join("")}
 ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);opacity:${o}">`).join("")}
-<div class="a t rh back" style="top:70px">NEW DROP</div>
-<div class="a t rh front" style="top:70px">NEW DROP</div>
-<div class="a t st back" style="top:235px">OUT NOW!!</div>
-<div class="a t st front" style="top:235px">OUT NOW!!</div>
-<img class="a tee" src="${d("promo/source/private/zombie/zombie-purple-cut.png")}" style="left:170px;top:510px;width:760px">
+<div class="a ttl">
+  <div class="a t rh back" style="left:0;top:0">NEW DROP</div>
+  <div class="a t rh front" style="left:0;top:0">NEW DROP</div>
+  <div class="a t st back" style="left:200px;top:122px">OUT NOW!!</div>
+  <div class="a t st front" style="left:200px;top:122px">OUT NOW!!</div>
+</div>
+<div class="a slant" style="left:800px;top:60px;width:270px;font-size:74px;z-index:5">black<br>+<br>purple</div>
+<img class="a tee" src="${d("promo/source/private/zombie/zombie-purple-cut.png")}" style="left:120px;top:350px;width:860px">
 <img class="a tee" src="${d("promo/source/private/zombie/zombie-black-cut.png")}" style="left:-30px;top:1100px;width:360px;transform:rotate(-10deg)">
-<div class="a slant" style="left:690px;top:1270px;width:380px">black<br>+ purple<br>$22.99</div>
-<div class="a name" style="top:1560px">SKELETON ZOMBIE TEE</div>
+<div class="a slant" style="left:700px;top:1300px;width:360px;font-size:120px">$22.99</div>
+<div class="a name" style="top:1560px">BROOTAL SKELETON ZOMBIE TEE</div>
 <div class="a url" style="top:1650px">brootalkids.net</div>
 <div class="a name" style="top:1790px;font-size:34px;text-shadow:0 0 12px ${RED},3px 3px 0 #000">@XX_BROOTALKIDZ_XX</div>
 </div></body></html>`;
