@@ -30,7 +30,7 @@ const html = `<!doctype html><html><head>
   background:radial-gradient(circle at 40% 38%,#f4ffe6,#cfe9b8 55%,#9fc48a);box-shadow:0 0 80px rgba(200,255,170,.55),0 0 200px rgba(155,255,46,.25)}
 .crater{position:absolute;border-radius:50%;background:rgba(110,140,95,.35)}
 .star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.7}
-.logo{left:60px;top:70px;width:960px;filter:drop-shadow(5px 6px 0 #6a00c9) drop-shadow(0 0 24px rgba(0,255,56,.65))}
+.logo{left:90px;top:40px;width:900px;filter:drop-shadow(4px 5px 0 #000) drop-shadow(0 0 26px rgba(255,0,40,.7))}
 .title{left:0;width:1080px;top:290px;text-align:center;font:700 60px Oswald;letter-spacing:10px;text-shadow:0 0 20px ${PURP},3px 3px 0 #000}
 .tee{filter:drop-shadow(0 0 22px var(--g)) drop-shadow(0 0 60px var(--g))}
 .fog{border-radius:50%;filter:blur(50px)}
@@ -49,7 +49,7 @@ const html = `<!doctype html><html><head>
 </style></head><body><div id="c">
 ${Array.from({ length: 45 }, (_, i) => `<div class="star" style="left:${(i * 197) % 1060}px;top:${40 + ((i * 131) % 720)}px;opacity:${0.3 + ((i * 7) % 7) / 10}"></div>`).join("")}
 <div class="a moon"><div class="crater" style="left:70px;top:80px;width:50px;height:50px"></div><div class="crater" style="left:170px;top:150px;width:70px;height:70px"></div><div class="crater" style="left:110px;top:200px;width:35px;height:35px"></div></div>
-<img class="a logo" src="${d("promo/source/private/lettering/brootal-kids-green.png")}">
+<img class="a logo" src="${d("promo/source/private/lettering/brootal-kids-blood.png")}">
 <div class="a title">SKELETON ZOMBIE</div>
 <div class="a fog" style="left:-100px;top:1100px;width:700px;height:300px;background:rgba(0,255,90,.18)"></div>
 <div class="a fog" style="left:500px;top:1150px;width:700px;height:300px;background:rgba(176,77,255,.2)"></div>
