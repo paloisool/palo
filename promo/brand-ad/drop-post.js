@@ -1,6 +1,6 @@
 // Scene "drop post" ad (1080 x 1920) for the Skeleton Zombie tee: rhinestone-filled chunky title + striped
-// "OUT NOW!!", the purple tee with a thick pink neon glow, black tee inset, big faded gray graffiti letters in the
-// background, slanted pink "black + purple" note and the store URL. Inspired by the general scene pre-order post
+// "OUT NOW!!", the purple tee with a thick pink neon glow, black tee inset, faded copies of the user's bloody red
+// lettering in the background, slanted pink "black + purple" note and the store URL. Inspired by the general scene pre-order post
 // look; all wording/art here is Brootal Kids' own. Uses the user's zombie mockups (private) -> private output.
 // run from repo root:
 //   node promo/brand-ad/drop-post.js [out.png]
@@ -9,11 +9,14 @@ const path = require("path");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
+const BLOOD = d("promo/source/private/lettering/brootal-kids-blood.png");
 const [OUT = "promo/source/private/drop-post-ad.png"] = process.argv.slice(2);
 const PINK = "#FF2FD0", CYAN = "#2BF0FF", SLIME = "#39FF14", PURP = "#B04DFF", RED = "#FF1A3C";
 
 // faded background graffiti words [text, x, y, size, rot]
 const BG = [["BROOTAL", -40, 420, 290, -8], ["KIDS", 480, 880, 330, 6], ["STAY", -30, 1220, 270, 4], ["BROOTAL", 250, 1560, 280, -6], ["XX", 800, 120, 240, 10]];
+// faded copies of the user's bloody red lettering [x, y, width, rot, opacity]
+const BGL = [[-260, 470, 1500, -9, .28], [-120, 930, 1400, 7, .24], [-300, 1330, 1600, -5, .26], [-80, 1640, 1300, 8, .22], [60, -10, 1100, 4, .14]];
 // splatter blobs
 const SPL = Array.from({ length: 26 }, (_, i) => [(i * 211) % 1080, (i * 337) % 1920, 20 + ((i * 53) % 90)]);
 
@@ -23,6 +26,7 @@ const html = `<!doctype html><html><head>
 #c{position:relative;width:1080px;height:1920px;overflow:hidden;background:#17141b;font-family:Bungee;color:#fff}
 .a{position:absolute}
 .bg{font:400 var(--s) Creepster;color:#3a3043;-webkit-text-stroke:4px #121014;white-space:nowrap;letter-spacing:2px}
+.bgl{filter:brightness(.75) saturate(1.2)}
 .spl{border-radius:50%;background:#0c0c0d}
 .t{left:0;width:1080px;text-align:center;white-space:nowrap}
 .rh{font:400 150px 'Rubik Mono One';letter-spacing:-4px}
@@ -41,7 +45,7 @@ const html = `<!doctype html><html><head>
 .name{left:0;width:1080px;text-align:center;font:400 46px Bungee;color:#fff;letter-spacing:4px;text-shadow:0 0 14px ${RED},4px 4px 0 #000}
 </style></head><body><div id="c">
 ${SPL.map(([x, y, r]) => `<div class="a spl" style="left:${x}px;top:${y}px;width:${r}px;height:${r * 0.8}px"></div>`).join("")}
-${BG.map(([t, x, y, s, r]) => `<div class="a bg" style="--s:${s}px;left:${x}px;top:${y}px;transform:rotate(${r}deg)">${t}</div>`).join("")}
+${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);opacity:${o}">`).join("")}
 <div class="a t rh back" style="top:70px">NEW DROP</div>
 <div class="a t rh front" style="top:70px">NEW DROP</div>
 <div class="a t st back" style="top:235px">OUT NOW!!</div>
