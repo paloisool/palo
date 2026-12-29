@@ -1,6 +1,6 @@
 // "Software update" phone-screen ad (1080 x 1920): a generic dark-mode update screen for "BrootalOS 6.6.6" whose
 // release notes are the Goblin + Wolf tees. Generic UI, no real phone branding. Uses only committed brand art
-// (tee mockups + wordmark), so the output is committed too.
+// (tee mockups) plus the user's green drippy lettering (private), so the output stays in the private folder.
 // run from repo root:
 //   node promo/brand-ad/update.js [out.png]
 const fs = require("fs");
@@ -8,7 +8,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
-const [OUT = "promo/brand-ad/out/update-ad.png"] = process.argv.slice(2);
+const [OUT = "promo/source/private/update-ad.png"] = process.argv.slice(2);
 const LIME = "#9BFF2E", PURP = "#B04DFF", PINK = "#FF2FA0", CYAN = "#28F5FF";
 
 const NOTES = [
@@ -54,7 +54,7 @@ const html = `<!doctype html><html><head>
 </div>
 <div class="a btn" style="top:1440px">Download and Install</div>
 <div class="a small" style="top:1585px">Automatic Updates: ON · Delete Khakis: ON</div>
-<img class="a" src="${d("logo/brootal-kids-wordmark.png")}" style="left:215px;top:1610px;width:650px">
+<img class="a" src="${d("promo/source/private/lettering/brootal-kids-green.png")}" style="left:120px;top:1650px;width:840px;filter:drop-shadow(0 0 0 #000) drop-shadow(4px 5px 0 #6a00c9) drop-shadow(0 0 18px rgba(0,255,56,.6))">
 <div class="a foot" style="top:1850px">@XX_BROOTALKIDZ_XX</div>
 </div></body></html>`;
 
