@@ -53,7 +53,7 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${
   <div class="a t st back" style="left:200px;top:122px">OUT NOW!!</div>
   <div class="a t st front" style="left:200px;top:122px">OUT NOW!!</div>
 </div>
-<div class="a slant" style="left:800px;top:60px;width:270px;font-size:74px;z-index:5">black<br>+<br>purple</div>
+<div class="a slant" style="left:800px;top:60px;width:270px;font-size:74px;z-index:5">more<br>colors<br>online!!</div>
 <img class="a tee" src="${d("promo/source/private/zombie/zombie-purple-cut.png")}" style="left:120px;top:350px;width:860px">
 <img class="a tee" src="${d("promo/source/private/zombie/zombie-black-cut.png")}" style="left:-30px;top:1100px;width:360px;transform:rotate(-10deg)">
 <div class="a slant" style="left:700px;top:1300px;width:360px;font-size:120px">$22.99</div>
