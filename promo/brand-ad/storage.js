@@ -1,6 +1,6 @@
 // "Closet storage" phone-screen ad (1080 x 1920): a generic dark-mode storage settings screen for ur closet, with a
 // colored usage bar, the Goblin + Wolf tees as "recommended", and a "Closet Almost Full" alert. Generic UI, no real
-// phone branding. Uses only committed brand art (tee mockups + wordmark), so the output can live in promo/brand-ad/out.
+// phone branding. Uses the committed tee mockups plus the user's green drippy lettering (private), so the output stays private.
 // run from repo root:
 //   node promo/brand-ad/storage.js [out.png]
 const fs = require("fs");
@@ -8,7 +8,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
-const [OUT = "promo/brand-ad/out/storage-ad.png"] = process.argv.slice(2);
+const [OUT = "promo/source/private/storage-ad.png"] = process.argv.slice(2);
 const LIME = "#9BFF2E", PURP = "#B04DFF", PINK = "#FF2FA0", CYAN = "#28F5FF", RED = "#FF3B30";
 
 // [label, share, color, size note, action]
@@ -71,7 +71,7 @@ const html = `<!doctype html><html><head>
   <div class="m">u can't fit 2 brootal tees until u delete ur khakis 🦇</div>
   <div class="b"><div>Not Now</div><div>Delete Khakis</div></div>
 </div>
-<img class="a" src="${d("logo/brootal-kids-wordmark.png")}" style="left:140px;top:1500px;width:800px">
+<img class="a" src="${d("promo/source/private/lettering/brootal-kids-green.png")}" style="left:120px;top:1580px;width:840px;filter:drop-shadow(4px 5px 0 #6a00c9) drop-shadow(0 0 18px rgba(0,255,56,.6))">
 <div class="a foot" style="top:1790px">$22.99 · LINK IN BIO</div>
 <div class="a foot" style="top:1845px;color:#8e8e93;font-size:28px">@XX_BROOTALKIDZ_XX</div>
 </div></body></html>`;
