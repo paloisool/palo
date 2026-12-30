@@ -54,7 +54,7 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${
   <div class="a t st back" style="left:230px;top:100px">ZIP UP!!</div>
   <div class="a t st front" style="left:230px;top:100px">ZIP UP!!</div>
 </div>
-<div class="a slant" style="left:800px;top:60px;width:270px;font-size:76px;z-index:5;top:130px">sizes<br>S-5XL</div>
+<div class="a slant" style="left:800px;top:60px;width:270px;font-size:76px;z-index:5;top:130px">sizes<br>S-L</div>
 <img class="a tee" src="${H("pink")}" style="--g:${PINK};left:60px;top:380px;width:400px;transform:rotate(-6deg)">
 <img class="a tee" src="${H("blue")}" style="--g:${CYAN};left:610px;top:400px;width:400px;transform:rotate(5deg)">
 <img class="a tee" src="${H("green")}" style="--g:${SLIME};left:70px;top:940px;width:400px;transform:rotate(4deg)">
