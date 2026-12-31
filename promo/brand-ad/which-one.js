@@ -57,7 +57,7 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${
   <div class="a t st back" style="left:330px;top:112px">R U??</div>
   <div class="a t st front" style="left:330px;top:112px">R U??</div>
 </div>
-<div class="a slant" style="left:800px;top:60px;width:270px;font-size:58px;z-index:5;top:100px;left:790px">comment<br>your<br>color!!</div>
+<div class="a slant" style="left:800px;top:60px;width:270px;font-size:58px;z-index:5;top:100px;left:790px">comment<br>ur<br>color!!</div>
 ${[["pink","PINK",80,360,-6,"1","brootal pink"],["blue","CYAN",630,375,5,"2","brootal blue"],["green","SLIME",90,960,4,"3","brootal green"],["red","RED",630,970,-5,"4","brootal red"]].map(([c,g,x,y,r,n,l])=>`
 <img class="a tee" src="${H(c)}" style="--g:${({PINK,CYAN,SLIME,RED})[g]};left:${x}px;top:${y}px;width:370px;transform:rotate(${r}deg)">
 <div class="a num" style="--g:${({PINK,CYAN,SLIME,RED})[g]};left:${x-10}px;top:${y-20}px">${n}</div>
