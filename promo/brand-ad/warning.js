@@ -48,8 +48,8 @@ ${tape(40, -4, "CAUTION · HIGHLY BROOTAL")}
   <div class="high">highly brootal</div>
 </div>
 
-<img class="a tee" src="${d("promo/brootal-goblin-unisex.png")}" style="left:-10px;top:660px;width:560px;transform:rotate(-6deg)">
-<img class="a tee" src="${d("promo/wolf/brootal-wolf-unisex-blue.png")}" style="left:530px;top:670px;width:560px;transform:rotate(6deg)">
+<img class="a tee" alt="goblin tee" src="${d("promo/brootal-goblin-unisex.png")}" style="left:-10px;top:660px;width:560px;transform:rotate(-6deg)">
+<img class="a tee" alt="wolf tee" src="${d("promo/wolf/brootal-wolf-unisex-blue.png")}" style="left:530px;top:670px;width:560px;transform:rotate(6deg)">
 
 ${tape(1300, 3, "DO NOT WEAR NEAR POSERS")}
 

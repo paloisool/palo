@@ -23,10 +23,20 @@ def add(im, name, L=None):
     if L and L.get("blend") in BM: lay.blend_mode = BM[L["blend"]]
     if L and L.get("opacity", 1) < 1: lay.opacity = round(255 * L["opacity"])
     psd.append(lay)
+import os
+def load(fn):
+    """RGBA from a black/white shot pair (exact alpha), or the file as-is."""
+    w = fn.replace(".png", "-w.png")
+    if not os.path.exists(f"{d}/{w}"): return Image.open(f"{d}/{fn}").convert("RGBA")
+    B = np.asarray(Image.open(f"{d}/{fn}").convert("RGB")).astype(float)
+    Wt = np.asarray(Image.open(f"{d}/{w}").convert("RGB")).astype(float)
+    a = np.clip(1 - (Wt - B).mean(2) / 255, 0, 1)
+    rgb = np.where(a[..., None] > 0.004, B / np.maximum(a[..., None], 1e-3), 0).clip(0, 255)
+    return Image.fromarray(np.dstack([rgb, a * 255]).round().astype(np.uint8), "RGBA")
 for L in meta["layers"]:
-    im = Image.open(f"{d}/{L['file']}").convert("RGBA")
+    im = load(L["file"])
     if "plain" in L:   # split into a glow layer (picture knocked out) under the plain picture
-        pl = Image.open(f"{d}/{L['plain']}").convert("RGBA")
+        pl = load(L["plain"])
         g = np.asarray(im).astype(float); pa = np.asarray(pl)[..., 3:4] / 255.0
         g[..., 3:4] *= (1 - pa)
         add(Image.fromarray(g.clip(0, 255).astype(np.uint8), "RGBA"), L["name"] + " glow")

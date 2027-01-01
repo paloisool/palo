@@ -36,9 +36,15 @@ module.exports = async function exportLayers(page, dir) {
   const out = [];
   const hideAll = () => page.evaluate(() => {
     document.querySelectorAll("#c > *").forEach((e) => (e.style.visibility = "hidden"));
-    document.querySelectorAll("#c .ttl > *").forEach((e) => (e.style.visibility = "hidden"));
+    document.querySelectorAll("#c .ttl > *, #c [data-split] > *").forEach((e) => (e.style.visibility = "hidden"));
   });
-  const shoot = async (file) => page.locator("#c").screenshot({ path: path.join(dir, file), omitBackground: true });
+  // each layer is shot on black and on white; tools/psd-from-layers.py recovers exact alpha from the pair
+  // (the browser's own transparent screenshots get soft glows wrong)
+  const setBg = (c) => page.evaluate((c) => { for (const e of [document.documentElement, document.body, document.querySelector("#c")]) e.style.background = c; }, c);
+  const shoot = async (file) => {
+    await setBg("#000"); await page.locator("#c").screenshot({ path: path.join(dir, file) });
+    await setBg("#fff"); await page.locator("#c").screenshot({ path: path.join(dir, file.replace(".png", "-w.png")) });
+  };
   const bg = await page.evaluate(() => getComputedStyle(document.querySelector("#c")).backgroundColor);
   await hideAll();
   await page.locator("#c").screenshot({ path: path.join(dir, "00-bg.png") });
@@ -47,7 +53,6 @@ module.exports = async function exportLayers(page, dir) {
     const cs = getComputedStyle(e); const r = { blend: cs.mixBlendMode, opacity: +cs.opacity };
     if (r.blend !== "normal" || r.opacity < 1) { e.style.mixBlendMode = "normal"; e.style.opacity = "1"; }
     return r; }));
-  await page.evaluate(() => { for (const e of [document.documentElement, document.body, document.querySelector("#c")]) e.style.background = "transparent"; });
   let n = 0;
   const seen = {};
   for (let i = 0; i < names.length; i++) {
