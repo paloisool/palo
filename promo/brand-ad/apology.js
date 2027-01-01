@@ -1,4 +1,4 @@
-// Notice post (1080 x 1920): apology for orders printed DTG instead of DTF, issue solved, quality promise.
+// Notice post (1080 x 1920): apology for orders printed DTF instead of DTG, issue solved, quality promise.
 // Uses private lettering -> private output.
 // run from repo root:
 //   node promo/brand-ad/apology.js [out.png]
@@ -46,8 +46,8 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${LET}" style="left:${x}
   <div class="a t st back" style="left:180px;top:120px">SORRY!!</div><div class="a t st front" style="left:180px;top:120px">SORRY!!</div>
 </div>
 <div class="a card">
-  <p>some recent orders were printed <span class="hl">DTG</span> instead of <span class="hl">DTF</span></p>
-  <p class="sm">(DTF = the bold, bright print we use)</p>
+  <p>some recent orders were printed <span class="hl">DTF</span> instead of <span class="hl">DTG</span></p>
+  <p class="sm">(DTG = the soft print that soaks into the tee)</p>
   <p>we're so sorry to everyone who placed an order &amp; for the inconvenience 🖤</p>
   <div class="ok">✔ ISSUE SOLVED</div>
   <p class="last">we promise quality tees</p>
