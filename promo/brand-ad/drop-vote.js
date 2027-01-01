@@ -64,6 +64,7 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(600);
   await p.locator("#c").screenshot({ path: path.join(ROOT, OUT) });
+  if (process.env.LAYERS) await require("./layers")(p, path.join(ROOT, process.env.LAYERS));
   await b.close();
   console.log("rendered", OUT);
 })();
