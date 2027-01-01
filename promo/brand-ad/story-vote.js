@@ -1,5 +1,6 @@
 // Story poll (1080 x 1920): the stacked brass-knuckles tee in green, red, pink on black tees, "SHOULD I RELEASE
-// THIS??", with an empty band left for the app's poll sticker. Uses private tee mockups -> private output.
+// THIS??", with an empty band left for the app's poll sticker,
+// all inside the story safe zone (top 250 / bottom 270 px clear). Uses private tee mockups -> private output.
 // run from repo root:
 //   node promo/brand-ad/story-vote.js [out.png]
 const fs = require("fs");
@@ -20,14 +21,14 @@ const html = `<!doctype html><html><head>
 .a{position:absolute}
 .bgl{filter:grayscale(1) brightness(.45)}
 .t{white-space:nowrap}
-.ttl{left:40px;top:110px;width:1000px;transform:rotate(-6deg);transform-origin:left top;z-index:5}
-.rh{font:400 112px 'Rubik Mono One';letter-spacing:-4px;word-spacing:-40px}
+.ttl{left:60px;top:295px;width:1000px;transform:rotate(-6deg);transform-origin:left top;z-index:5}
+.rh{font:400 100px 'Rubik Mono One';letter-spacing:-4px;word-spacing:-40px}
 .rh.back{color:#000;-webkit-text-stroke:18px #000;text-shadow:8px 10px 0 #000,0 0 40px ${CYAN},0 0 80px ${CYAN}}
 .rh.front{-webkit-text-stroke:5px #000;color:transparent;
   background:radial-gradient(circle at 35% 35%,#fff 0 2px,#e4e4ec 3px,#8a8a96 6px,#2a2a30 7.5px,transparent 8px) 0 0/16px 16px,
              radial-gradient(circle at 35% 35%,#fff 0 2px,#d6d6e0 3px,#6e6e7a 6px,#222 7.5px,transparent 8px) 8px 8px/16px 16px,#4a4a54;
   -webkit-background-clip:text;background-clip:text}
-.st{font:400 104px Bungee}
+.st{font:400 92px Bungee}
 .st.back{color:#000;-webkit-text-stroke:16px #000;text-shadow:8px 10px 0 #000,0 0 40px ${PINK},0 0 80px ${PINK}}
 .st.front{color:transparent;-webkit-text-stroke:4px #000;background:repeating-linear-gradient(#fff 0 10px,${PINK} 10px 22px);-webkit-background-clip:text;background-clip:text}
 .tee{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px var(--g)) drop-shadow(0 0 34px var(--g)) drop-shadow(0 20px 20px #000)}
@@ -39,18 +40,18 @@ const html = `<!doctype html><html><head>
 ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${BLOOD}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);opacity:${o}">`).join("")}
 <div class="a ttl">
   <div class="a t rh back" style="left:0;top:0">SHOULD I</div><div class="a t rh front" style="left:0;top:0">SHOULD I</div>
-  <div class="a t st back" style="left:60px;top:130px">RELEASE THIS??</div><div class="a t st front" style="left:60px;top:130px">RELEASE THIS??</div>
+  <div class="a t st back" style="left:50px;top:115px">RELEASE THIS??</div><div class="a t st front" style="left:50px;top:115px">RELEASE THIS??</div>
 </div>
-<img class="a tee" src="${T("red")}" style="--g:${RED};left:-70px;top:560px;width:520px;transform:rotate(-9deg)">
-<img class="a tee" src="${T("pink")}" style="--g:${PINK};left:630px;top:560px;width:520px;transform:rotate(9deg)">
-<img class="a tee" src="${T("green")}" style="--g:${SLIME};left:215px;top:470px;width:650px;z-index:3">
-<div class="a lbl" style="--g:${RED};left:0;top:1120px;width:360px">red</div>
-<div class="a lbl" style="--g:${SLIME};left:360px;top:1150px;width:360px;z-index:4">green</div>
-<div class="a lbl" style="--g:${PINK};left:720px;top:1120px;width:360px">pink</div>
-<div class="a sub" style="top:1260px">BROOTAL KNUCKLES TEE</div>
-<div class="a vote" style="top:1350px">vote below 👇</div>
-<!-- 1450-1760 left empty for the poll sticker -->
-<div class="a h" style="top:1820px">@XX_BROOTALKIDZ_XX</div>
+<img class="a tee" src="${T("red")}" style="--g:${RED};left:-30px;top:640px;width:440px;transform:rotate(-9deg)">
+<img class="a tee" src="${T("pink")}" style="--g:${PINK};left:670px;top:640px;width:440px;transform:rotate(9deg)">
+<img class="a tee" src="${T("green")}" style="--g:${SLIME};left:250px;top:570px;width:580px;z-index:3">
+<div class="a lbl" style="--g:${RED};left:0;top:1110px;width:360px">red</div>
+<div class="a lbl" style="--g:${SLIME};left:360px;top:1140px;width:360px;z-index:4">green</div>
+<div class="a lbl" style="--g:${PINK};left:720px;top:1110px;width:360px">pink</div>
+<div class="a sub" style="top:1230px">BROOTAL KNUCKLES TEE</div>
+<div class="a vote" style="top:1300px">vote below 👇</div>
+<!-- story safe zone: top 250 / bottom 270 stay clear of app UI; 1390-1580 left empty for the poll sticker -->
+<div class="a h" style="top:1605px">@XX_BROOTALKIDZ_XX</div>
 </div></body></html>`;
 
 (async () => {
