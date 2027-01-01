@@ -42,7 +42,7 @@ html,body{margin:0;background:#000}
 </style></head><body><div id="c">
 ${tape(40, -4, "CAUTION · HIGHLY BROOTAL")}
 
-<div class="a sign" style="top:160px">
+<div class="a sign" data-split="warning sign" style="top:160px">
   <div class="tri"><b>!</b></div>
   <div class="warn" style="margin-top:14px">WARNING</div>
   <div class="high">highly brootal</div>
@@ -53,13 +53,13 @@ ${tape(40, -4, "CAUTION · HIGHLY BROOTAL")}
 
 ${tape(1300, 3, "DO NOT WEAR NEAR POSERS")}
 
-<div class="a label" style="top:1415px">
+<div class="a label" data-split="warning label" style="top:1415px">
   <h3>⚠ SIDE EFFECTS MAY INCLUDE</h3>
   <p>uncontrollable rawr-ing, thicker eyeliner, moshing in your bedroom, hating posers, saying <b>"stay brootal"</b> unironically, and getting asked <b>"where'd u get that shirt??"</b></p>
   <div class="row"><span>GOBLIN + WOLF TEES</span><span>$22.99</span></div>
 </div>
 
-<img class="a" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:320px;top:1745px;width:440px;filter:drop-shadow(0 0 14px rgba(124,255,43,.7))">
+<img class="a" alt="brootal kids logo" src="${d("promo/source/private/gen/brootal-kids-clean.png")}" style="left:320px;top:1745px;width:440px;filter:drop-shadow(0 0 14px rgba(124,255,43,.7))">
 <div class="a foot" style="top:1874px">LINK IN BIO · @XX_BROOTALKIDZ_XX</div>
 <div id="grain" class="a"></div>
 </div></body></html>`;
@@ -71,6 +71,7 @@ ${tape(1300, 3, "DO NOT WEAR NEAR POSERS")}
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
   await p.locator("#c").screenshot({ path: path.join(ROOT, OUT) });
+  if (process.env.LAYERS) await require("./layers")(p, path.join(ROOT, process.env.LAYERS));
   await b.close();
   console.log("rendered", OUT);
 })();

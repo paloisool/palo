@@ -12,6 +12,9 @@ module.exports = async function exportLayers(page, dir) {
     const label = (el) => {
       const cls = el.className || "";
       const txt = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 28);
+      if (el.alt) return el.alt;
+      if (el.id) return el.id;
+      if (cls.includes("tape")) return `caution tape: ${txt.slice(0, 20)}`;
       if (el.tagName === "IMG") {
         const base = cls.includes("bgl") ? "bg lettering" : cls.includes("tee") ? "tee" : "image";
         const g = el.style.getPropertyValue("--g");
@@ -19,6 +22,7 @@ module.exports = async function exportLayers(page, dir) {
         return base + (g && base === "tee" ? ` ${cn}` : "");
       }
       if (cls.includes("ttl")) return "title group";
+      if (el.dataset.split !== undefined) return "split:" + (el.dataset.split || cls.split(" ").pop());
       return txt ? `text: ${txt}` : cls || el.tagName.toLowerCase();
     };
     return kids.map((el, i) => {
@@ -36,13 +40,29 @@ module.exports = async function exportLayers(page, dir) {
   });
   const shoot = async (file) => page.locator("#c").screenshot({ path: path.join(dir, file), omitBackground: true });
   const bg = await page.evaluate(() => getComputedStyle(document.querySelector("#c")).backgroundColor);
+  await hideAll();
+  await page.locator("#c").screenshot({ path: path.join(dir, "00-bg.png") });
+  // blend mode / opacity of each element go to the PSD as layer settings; shots are taken at full opacity, normal blend
+  const fx = await page.evaluate(() => [...document.querySelectorAll("#c > *")].map((e) => {
+    const cs = getComputedStyle(e); const r = { blend: cs.mixBlendMode, opacity: +cs.opacity };
+    if (r.blend !== "normal" || r.opacity < 1) { e.style.mixBlendMode = "normal"; e.style.opacity = "1"; }
+    return r; }));
   await page.evaluate(() => { for (const e of [document.documentElement, document.body, document.querySelector("#c")]) e.style.background = "transparent"; });
   let n = 0;
   const seen = {};
   for (let i = 0; i < names.length; i++) {
-    if (names[i] === "title group") {
-      const parts = await page.evaluate((i) => [...document.querySelector(`#c > [data-layer="${i}"]`).children].map((c) =>
-        `title: ${c.textContent.trim()} (${c.className.includes("back") ? "shadow + glow" : c.className.includes("rh") ? "rhinestones" : "stripes"})`), i);
+    if (names[i] === "title group" || names[i].startsWith("split:")) {
+      const grp = names[i].startsWith("split:") ? names[i].slice(6) : null;
+      const parts = await page.evaluate(([i, grp]) => [...document.querySelector(`#c > [data-layer="${i}"]`).children].map((c) => grp
+        ? `${grp}: ${(c.textContent.trim() || c.className).replace(/\s+/g, " ").slice(0, 30)}`
+        : `title: ${c.textContent.trim()} (${c.className.includes("back") ? "shadow + glow" : c.className.includes("rh") ? "rhinestones" : "stripes"})`), [i, grp]);
+      if (grp) {
+        await hideAll();
+        await page.evaluate((i) => { const g = document.querySelector(`#c > [data-layer="${i}"]`); g.style.visibility = "visible"; [...g.children].forEach((c) => (c.style.visibility = "hidden")); }, i);
+        const bf = `${String(++n).padStart(2, "0")}.png`; await shoot(bf);
+        out.push({ file: bf, name: `${grp}: box` });
+        await page.evaluate((i) => { const g = document.querySelector(`#c > [data-layer="${i}"]`); g.style.background = "transparent"; g.style.borderColor = "transparent"; g.style.boxShadow = "none"; }, i);
+      }
       for (let j = 0; j < parts.length; j++) {
         await hideAll();
         await page.evaluate(([i, j]) => {
@@ -66,7 +86,8 @@ module.exports = async function exportLayers(page, dir) {
       await page.evaluate((i) => (document.querySelector(`#c > [data-layer="${i}"]`).style.filter = ""), i);
       out.push({ file: f, name: nm, plain: pf });
     } else out.push({ file: f, name: nm });
+    if (fx[i].blend !== "normal" || fx[i].opacity < 1) Object.assign(out[out.length - 1], fx[i]);
   }
-  fs.writeFileSync(path.join(dir, "layers.json"), JSON.stringify({ background: bg, layers: out }, null, 1));
+  fs.writeFileSync(path.join(dir, "layers.json"), JSON.stringify({ background: bg, bgFile: "00-bg.png", layers: out }, null, 1));
   console.log("exported", out.length, "layers to", dir);
 };

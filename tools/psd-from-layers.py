@@ -11,11 +11,18 @@ first = Image.open(f"{d}/{meta['layers'][0]['file']}")
 W, H = first.size
 psd = PSDImage.new("RGBA", (W, H))
 rgb = tuple(int(v) for v in re.findall(r"\d+", meta["background"])[:3])
-psd.append(PixelLayer.frompil(Image.new("RGBA", (W, H), rgb + (255,)), psd, "background color", 0, 0))
+bgim = Image.open(f"{d}/{meta['bgFile']}").convert("RGBA") if meta.get("bgFile") else Image.new("RGBA", (W, H), rgb + (255,))
+psd.append(PixelLayer.frompil(bgim, psd, "background", 0, 0))
 import numpy as np
-def add(im, name):
+from psd_tools.constants import BlendMode
+BM = {"overlay": BlendMode.OVERLAY, "multiply": BlendMode.MULTIPLY, "screen": BlendMode.SCREEN, "soft-light": BlendMode.SOFT_LIGHT}
+def add(im, name, L=None):
     box = im.getbbox()
-    if box: psd.append(PixelLayer.frompil(im.crop(box), psd, name[:60], box[1], box[0]))
+    if not box: return
+    lay = PixelLayer.frompil(im.crop(box), psd, name[:60], box[1], box[0])
+    if L and L.get("blend") in BM: lay.blend_mode = BM[L["blend"]]
+    if L and L.get("opacity", 1) < 1: lay.opacity = round(255 * L["opacity"])
+    psd.append(lay)
 for L in meta["layers"]:
     im = Image.open(f"{d}/{L['file']}").convert("RGBA")
     if "plain" in L:   # split into a glow layer (picture knocked out) under the plain picture
@@ -25,6 +32,6 @@ for L in meta["layers"]:
         add(Image.fromarray(g.clip(0, 255).astype(np.uint8), "RGBA"), L["name"] + " glow")
         add(pl, L["name"])
     else:
-        add(im, L["name"])
+        add(im, L["name"], L)
 psd.save(out)
 print("wrote", out, len(psd), "layers")
