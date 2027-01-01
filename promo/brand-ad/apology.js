@@ -48,8 +48,8 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${LET}" style="left:${x}
   <div class="a t st back" style="left:180px;top:120px">SORRY!!</div><div class="a t st front" style="left:180px;top:120px">SORRY!!</div>
 </div>
 <div class="a card">
-  <p>some recent orders came out with the <span class="hl">wrong kind of print</span></p>
-  <p class="sm">a stiff print that sits on top of the shirt, instead of our soft print that soaks right into the tee</p>
+  <p>some recent orders came out with the <span class="hl">wrong print</span></p>
+  <p class="sm">it made our designs feel like plastic</p>
   <p>we're so sorry to everyone who placed an order &amp; for the inconvenience 🖤</p>
   <div class="ok">✔ ISSUE SOLVED</div>
   <p class="last">we promise quality tees</p>
