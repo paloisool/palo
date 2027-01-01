@@ -9,7 +9,7 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "../..");
 const d = (f) => "data:image/png;base64," + fs.readFileSync(path.join(ROOT, f)).toString("base64");
 const [OUT = "promo/source/private/apology-post.png", MODE = "post"] = process.argv.slice(2);
-const Y = MODE === "story" ? { ttl: 300, card: 650, sig: 1490, h: 1575 } : { ttl: 170, card: 560, sig: 1520, h: 1615 };
+const Y = MODE === "story" ? { ttl: 305, card: 625, sig: 1515, h: 1595 } : { ttl: 170, card: 560, sig: 1520, h: 1615 };
 const PINK = "#FF2FD0", SLIME = "#39FF14", CYAN = "#2BF0FF";
 const LET = d("promo/source/private/lettering/brootal-kids-green.png");
 const BGL = [[-260, 520, 1500, -9, .2], [-120, 980, 1400, 7, .16], [-300, 1400, 1600, -5, .18], [60, -10, 1100, 4, .1]];
@@ -48,8 +48,8 @@ ${BGL.map(([x, y, w, r, o]) => `<img class="a bgl" src="${LET}" style="left:${x}
   <div class="a t st back" style="left:180px;top:120px">SORRY!!</div><div class="a t st front" style="left:180px;top:120px">SORRY!!</div>
 </div>
 <div class="a card">
-  <p>some recent orders were printed <span class="hl">DTF</span> instead of <span class="hl">DTG</span></p>
-  <p class="sm">(DTG = the soft print that soaks into the tee)</p>
+  <p>some recent orders came out with the <span class="hl">wrong kind of print</span></p>
+  <p class="sm">a stiff print that sits on top of the shirt, instead of our soft print that soaks right into the tee</p>
   <p>we're so sorry to everyone who placed an order &amp; for the inconvenience 🖤</p>
   <div class="ok">✔ ISSUE SOLVED</div>
   <p class="last">we promise quality tees</p>
