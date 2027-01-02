@@ -95,7 +95,7 @@ if FONT:
             h2 = wa.shape[1] // 2; wa = wa.copy(); wa[:, wa.shape[1] - h2:] = wa[:, :h2][:, ::-1]
         wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((int(os.environ.get("WALLW", 4400)), int(os.environ.get("WALLH", 3950))), Image.LANCZOS), float) / 255
         back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2, int(os.environ.get("WALLY", 40))))
-        if not os.environ.get("HUG"): art.alpha_composite(*WALLIMG)
+        if not os.environ.get("HUG") and not os.environ.get("EVEN") and not os.environ.get("CENTERWALL"): art.alpha_composite(*WALLIMG)
     else:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
         art.alpha_composite(back, ((W - back.width) // 2, 60))
@@ -140,6 +140,33 @@ if FONT:
         top = int(os.environ.get("ZTOP", 20)); SK = .93               # skull bottom sits ~93% down the zombie art
         zh = (fy + int(front.height * .12) - top) / SK     # let only the slime puddle tuck under the logo's spikes
         zw = round(z.width * zh / z.height); zz = z.resize((zw, round(zh)), Image.LANCZOS)
+        if os.environ.get("CENTERWALL") and os.environ.get("WALL") and not os.environ.get("HUG"):
+            # slide the whole wall so it's centered on the zombie's body (equal white showing each side)
+            zal = np.asarray(zz)[..., 3] > 128; zx = (W - zw) // 2
+            L = []; R = []
+            for y in range(0, zal.shape[0], 20):
+                xs = np.nonzero(zal[y])[0]
+                if len(xs): L.append(xs.min()); R.append(xs.max())
+            cx = zx + (np.median(L) + np.median(R)) / 2 + int(os.environ.get("WALLDX", 0))
+            wimg, wpos = WALLIMG; art.alpha_composite(wimg, (int(cx - wimg.width / 2), wpos[1]))
+            print("zombie body center", cx, "canvas center", W / 2)
+        if os.environ.get("EVEN") and os.environ.get("WALL") and not os.environ.get("HUG"):
+            # same amount of white showing past the zombie on the left and the right, row by row
+            M = int(os.environ["EVEN"]); zx = (W - zw) // 2
+            za = np.zeros((H, W)); za[top:top + zz.height, zx:zx + zw] = np.asarray(zz)[..., 3] > 128
+            rows = np.nonzero(za.any(1))[0]
+            zl = np.full(H, np.nan); zr = np.full(H, np.nan)
+            for y in rows:
+                xs = np.nonzero(za[y])[0]; zl[y] = xs.min(); zr[y] = xs.max()
+            idx = np.arange(H); ok = ~np.isnan(zl)
+            zl = np.interp(idx, idx[ok], zl[ok]); zr = np.interp(idx, idx[ok], zr[ok])
+            zl = ndi.minimum_filter1d(zl, 500); zr = ndi.maximum_filter1d(zr, 500)          # ignore gaps between drips
+            zl = ndi.uniform_filter1d(zl, 300); zr = ndi.uniform_filter1d(zr, 300)          # smooth the edge
+            X = np.arange(W)[None, :]
+            keep = np.clip(np.minimum(X - (zl[:, None] - M), (zr[:, None] + M) - X) / 25 + .5, 0, 1)
+            wimg, wpos = WALLIMG; wl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); wl.alpha_composite(wimg, wpos)
+            wa2 = np.asarray(wl).astype(float); wa2[..., 3] *= keep
+            art.alpha_composite(Image.fromarray(wa2.astype(np.uint8), "RGBA"))
         if os.environ.get("HUG") and os.environ.get("WALL"):   # white lettering only in a band hugging the zombie
             R = int(os.environ.get("HUG"))
             zm = np.zeros((H, W)); zx = (W - zw) // 2
@@ -151,7 +178,7 @@ if FONT:
             wimg, wpos = WALLIMG; wl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); wl.alpha_composite(wimg, wpos)
             wa2 = np.asarray(wl).astype(float); wa2[..., 3] *= band
             art.alpha_composite(Image.fromarray(wa2.astype(np.uint8), "RGBA"))
-        art.alpha_composite(zz, ((W - zw) // 2, top))
+        art.alpha_composite(zz, ((W - zw) // 2 + int(os.environ.get("ZDX", 0)), top))
     if front is not None: art.alpha_composite(front, ((W - front.width) // 2, fy))
     tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "") + ("-hug" if os.environ.get("HUG") else "") + ("-short" if os.environ.get("WALLW") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
