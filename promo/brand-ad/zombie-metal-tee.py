@@ -94,7 +94,7 @@ if FONT:
         if os.environ.get("MIRRORLEFT"):                                      # right half = mirror of the left half
             h2 = wa.shape[1] // 2; wa = wa.copy(); wa[:, wa.shape[1] - h2:] = wa[:, :h2][:, ::-1]
         wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((int(os.environ.get("WALLW", 4400)), int(os.environ.get("WALLH", 3950))), Image.LANCZOS), float) / 255
-        back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2, int(os.environ.get("WALLY", 40))))
+        back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2 + int(os.environ.get("WALLOX", 0)), int(os.environ.get("WALLY", 40))))
         if not os.environ.get("HUG") and not os.environ.get("EVEN") and not os.environ.get("CENTERWALL"): art.alpha_composite(*WALLIMG)
     else:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
