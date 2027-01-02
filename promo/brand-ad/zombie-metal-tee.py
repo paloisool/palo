@@ -116,8 +116,10 @@ if FONT:
         ov = int(r1.shape[0] * float(os.environ.get("OVERLAP", .2)))
         fa = np.zeros((r1.shape[0] + r2.shape[0] - ov, r1.shape[1])); fa[:r1.shape[0]] = r1
         fa[r1.shape[0] - ov:] = np.maximum(fa[r1.shape[0] - ov:], r2)
+        p1 = np.zeros_like(fa); p1[:r1.shape[0]] = r1; p2 = np.zeros_like(fa); p2[r1.shape[0] - ov:] = r2
         h = round(fa.shape[0] * (4300 / ST) / fa.shape[1])
-        fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((4300, h), Image.LANCZOS), float) / 255
+        rs = lambda q, wh: np.asarray(Image.fromarray((q * 255).astype(np.uint8)).resize(wh, Image.LANCZOS), float) / 255
+        fa = rs(fa, (4300, h)); PARTS = [("BROOTAL", rs(p1, (4300, h))), ("KIDS", rs(p2, (4300, h)))]
     elif LOGO == "line":                  # one long line across the bottom
         if os.environ.get("LOGOIMG"):     # the brand's own lettering image (alpha or dark-on-light)
             li = Image.open(os.environ["LOGOIMG"]).convert("RGBA"); la = np.asarray(li, float)
@@ -143,7 +145,10 @@ if FONT:
         fa = text_alpha(["BROOTAL", "KIDS"], 2700, -.22)
     FONT = _FS
     MH2 = int(os.environ.get("LOGOH", 0))
-    if MH2 and fa.shape[0] > MH2: fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((round(fa.shape[1] * MH2 / fa.shape[0]), MH2), Image.LANCZOS), float) / 255
+    if MH2 and fa.shape[0] > MH2:
+        _rs = lambda q: np.asarray(Image.fromarray((q * 255).astype(np.uint8)).resize((round(fa.shape[1] * MH2 / fa.shape[0]), MH2), Image.LANCZOS), float) / 255
+        if "PARTS" in globals(): PARTS = [(n, _rs(q)) for n, q in PARTS]
+        fa = _rs(fa)
     front = ring_outline(fa, 14)
     fy = H - front.height - 40
     if os.environ.get("LOGOMAXH"):      # keep the logo centered in the same box as the approved version
@@ -199,6 +204,16 @@ if FONT:
             art.alpha_composite(Image.fromarray(wa2.astype(np.uint8), "RGBA"))
         art.alpha_composite(zz, ((W - zw) // 2 + int(os.environ.get("ZDX", 0)), top))
     if front is not None: art.alpha_composite(front, ((W - front.width) // 2, fy))
+    LD = os.environ.get("LAYERDIR")
+    if LD:                                   # full-canvas layer PNGs for a PSD
+        os.makedirs(LD, exist_ok=True)
+        def lay(name, img, pos):
+            L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); L.alpha_composite(img, pos); L.save(f"{LD}/{name}.png")
+        wimg, wpos = WALLIMG; lay("1 white lettering", wimg, wpos)
+        lay("2 zombie", zz, ((W - zw) // 2 + int(os.environ.get("ZDX", 0)), top))
+        for i, (n, q) in enumerate(globals().get("PARTS", [("BROOTAL KIDS", fa)])):
+            lay(f"{3 + i} {n}", ring_outline(q, 14), ((W - front.width) // 2, fy))
+        lay("9 BROOTAL KIDS merged", front, ((W - front.width) // 2, fy))
     tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "") + ("-hug" if os.environ.get("HUG") else "") + ("-short" if os.environ.get("WALLW") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
 else:
