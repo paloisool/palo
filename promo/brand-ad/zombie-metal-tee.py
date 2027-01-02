@@ -89,8 +89,8 @@ if FONT:
             if k % 2: r = r[:, ::-1]                                          # mirror alternate rows: more tangle
             wa[k * step:k * step + rh] = np.maximum(wa[k * step:k * step + rh], r)
         wa = ndi.grey_dilation(wa, size=(9, 9))                               # heavier strokes -> one white mass
-        wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((4400, 3950), Image.LANCZOS), float) / 255
-        back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2, 40))
+        wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((int(os.environ.get("WALLW", 4400)), int(os.environ.get("WALLH", 3950))), Image.LANCZOS), float) / 255
+        back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2, int(os.environ.get("WALLY", 40))))
         if not os.environ.get("HUG"): art.alpha_composite(*WALLIMG)
     else:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
@@ -149,7 +149,7 @@ if FONT:
             art.alpha_composite(Image.fromarray(wa2.astype(np.uint8), "RGBA"))
         art.alpha_composite(zz, ((W - zw) // 2, top))
     if front is not None: art.alpha_composite(front, ((W - front.width) // 2, fy))
-    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "") + ("-hug" if os.environ.get("HUG") else "")
+    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "") + ("-hug" if os.environ.get("HUG") else "") + ("-short" if os.environ.get("WALLW") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
 else:
     OUTP, PREV = f"{P}/zombie-metal-print.png", f"{P}/zombie-metal-preview.png"
