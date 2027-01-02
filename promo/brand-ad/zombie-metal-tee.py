@@ -2,6 +2,7 @@
 # big white black-metal BROOTAL KIDS logo, with the white-outlined black-metal logo across the bottom.
 # Uses private art -> private output (transparent 4500 x 5400 print file + black-tee preview).
 # run from repo root: python3 promo/brand-ad/zombie-metal-tee.py
+#   FONT=path/to/font.ttf python3 promo/brand-ad/zombie-metal-tee.py   (stacked BROOTAL/KIDS in that font instead)
 import numpy as np
 from PIL import Image, ImageFilter
 from psd_tools import PSDImage
@@ -36,21 +37,59 @@ def outlined(w, px):
     rgb = np.ones(a.shape + (3,)) * 255 * (1 - a[..., None])
     return Image.fromarray(np.dstack([rgb, np.maximum(ol, a) * 255]).astype(np.uint8), "RGBA")
 
+import os, sys
+from PIL import ImageDraw, ImageFont
+FONT = os.environ.get("FONT")        # optional font file (e.g. a licensed deathcore font) instead of the brand's lettering
+
+def text_alpha(lines, w, gap=.0):
+    """render stacked, centered lines in FONT at one size, block scaled to width w; returns float alpha"""
+    f = ImageFont.truetype(FONT, 600); rows = []
+    for ln in lines:
+        bb = f.getbbox(ln)
+        im = Image.new("L", (bb[2] - bb[0] + 40, bb[3] - bb[1] + 40), 0)
+        ImageDraw.Draw(im).text((20 - bb[0], 20 - bb[1]), ln, font=f, fill=255); rows.append(np.asarray(im, float) / 255)
+    bw = max(r.shape[1] for r in rows); gp = int(rows[0].shape[0] * gap)
+    a = np.zeros((sum(r.shape[0] for r in rows) + gp * (len(rows) - 1), bw)); y = 0
+    for r in rows:
+        x = (bw - r.shape[1]) // 2; a[y:y + r.shape[0], x:x + r.shape[1]] = np.maximum(a[y:y + r.shape[0], x:x + r.shape[1]], r); y += r.shape[0] + gp
+    im = Image.fromarray((a * 255).astype(np.uint8)).resize((w, round(a.shape[0] * w / bw)), Image.LANCZOS)
+    return np.asarray(im, float) / 255
+
+def ring_outline(a, px, fill_black=True):
+    pad = px + 4; a = np.pad(a, pad)
+    yy, xx = np.mgrid[-px:px + 1, -px:px + 1]
+    ol = ndi.binary_dilation(a > .5, structure=(xx ** 2 + yy ** 2) <= px * px)
+    ol = np.asarray(Image.fromarray((ol * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)), float) / 255
+    rgb = np.ones(a.shape + (3,)) * 255 * (1 - a[..., None])
+    return Image.fromarray(np.dstack([rgb, np.maximum(ol, a) * 255]).astype(np.uint8), "RGBA")
+
 W, H = 4500, 5400
 art = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-back = solid(crisp(metal, 4400), (255, 255, 255))              # big white logo behind
-art.alpha_composite(back, ((W - back.width) // 2, 180))
-zs = 3500 / z.width; zz = z.resize((3500, round(z.height * zs)), Image.LANCZOS)
-art.alpha_composite(zz, ((W - zz.width) // 2, 650))
-front = outlined(4100, 26)                                      # white-outlined logo across the bottom
-art.alpha_composite(front, ((W - front.width) // 2, H - front.height - 60))
+if FONT:
+    back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
+    art.alpha_composite(back, ((W - back.width) // 2, 60))
+    zs = 3400 / z.width; zz = z.resize((3400, round(z.height * zs)), Image.LANCZOS)
+    art.alpha_composite(zz, ((W - zz.width) // 2, 420))
+    front = ring_outline(text_alpha(["BROOTAL", "KIDS"], 2700, -.22), 14)
+    art.alpha_composite(front, ((W - front.width) // 2, H - front.height - 40))
+    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower()
+    OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
+else:
+    OUTP, PREV = f"{P}/zombie-metal-print.png", f"{P}/zombie-metal-preview.png"
+if not FONT:
+    back = solid(crisp(metal, 4400), (255, 255, 255))              # big white logo behind
+    art.alpha_composite(back, ((W - back.width) // 2, 180))
+    zs = 3500 / z.width; zz = z.resize((3500, round(z.height * zs)), Image.LANCZOS)
+    art.alpha_composite(zz, ((W - zz.width) // 2, 650))
+    front = outlined(4100, 26)                                      # white-outlined logo across the bottom
+    art.alpha_composite(front, ((W - front.width) // 2, H - front.height - 60))
 art = art.crop(art.getbbox())
 out = Image.new("RGBA", (W, H), (0, 0, 0, 0)); out.alpha_composite(art, ((W - art.width) // 2, (H - art.height) // 2))
-out.save(f"{P}/zombie-metal-print.png", dpi=(300, 300))
+out.save(OUTP, dpi=(300, 300))
 
 tee = Image.open(f"{P}/zombie/black-blank.png").convert("RGBA"); tw, th = tee.size
 dw = int(tw * .5); d = out.resize((dw, int(dw * 1.2)), Image.LANCZOS)
 tee.alpha_composite(d, (int(tw * .5 - dw / 2) + 8, int(th * .19)))
 bg = Image.new("RGBA", (1200, 1300), (235, 235, 238, 255)); t = tee.copy(); t.thumbnail((1100, 1200))
-bg.alpha_composite(t, ((1200 - t.width) // 2, (1300 - t.height) // 2)); bg.convert("RGB").save(f"{P}/zombie-metal-preview.png")
-print("wrote", f"{P}/zombie-metal-print.png", out.size)
+bg.alpha_composite(t, ((1200 - t.width) // 2, (1300 - t.height) // 2)); bg.convert("RGB").save(PREV)
+print("wrote", OUTP, out.size)
