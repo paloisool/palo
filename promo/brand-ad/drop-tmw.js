@@ -11,7 +11,7 @@ const [OUT = "promo/source/private/drop-tmw.png"] = process.argv.slice(2);
 const PURP = "#9628E6", NEON = "#B040FF", SLIME = "#39FF14";
 const TEE = d("promo/source/private/zombie/purple-zombie-tee.png");
 const WALL = d("promo/source/private/zombie/white-lettering.png");
-const DROP = d(`promo/source/private/lettering/dropping-user-${process.env.DROPSTYLE || "slime"}.png`);   // the brand's own drippy lettering
+const DROP = d(`promo/source/private/lettering/dropping-user-${process.env.DROPSTYLE || "4x"}.png`);   // the brand's own drippy lettering
 const K = (c) => d(`promo/source/private/zombie/knuckles-tee-${c}.png`);
 const RED = "#FF1A3C", PINK = "#FF2FD0";
 
@@ -23,7 +23,7 @@ const html = `<!doctype html><html><head>
 .a{position:absolute}
 .wall{filter:brightness(.55);opacity:.16}
 .t{left:0;width:1080px;text-align:center;white-space:nowrap}
-.d1{left:90px;top:130px;width:900px;filter:drop-shadow(5px 6px 0 #000) drop-shadow(0 0 10px ${NEON}) drop-shadow(0 0 28px ${NEON}) drop-shadow(0 0 60px ${PURP})}
+.d1{left:90px;top:130px;width:900px;filter:drop-shadow(7px 7px 0 #000) drop-shadow(0 0 9px ${NEON}) drop-shadow(0 0 22px ${NEON})}
 .d2{top:320px;font:400 96px/1 Bungee;color:${SLIME};-webkit-text-stroke:3px #000;text-shadow:0 0 18px ${SLIME},0 0 40px ${SLIME},6px 6px 0 #000}
 .tee{left:200px;top:430px;width:680px;z-index:3;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 22px ${NEON}) drop-shadow(0 0 60px ${PURP}) drop-shadow(0 24px 24px #000)}
 .kt{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px var(--g)) drop-shadow(0 0 30px var(--g)) drop-shadow(0 16px 16px #000)}
