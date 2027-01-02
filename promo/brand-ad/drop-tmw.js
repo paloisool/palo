@@ -1,4 +1,4 @@
-// Feed post (1080 x 1920): "DROPPING TMW MORNING" teaser: purple Brootal Skeleton Zombie tee + the brass-knuckles tees (green/red/pink).
+// Feed post (1080 x 1920): "DROPPING TOMORROW" teaser: purple Brootal Skeleton Zombie tee + the brass-knuckles tees (green/red/pink).
 // Uses the private tee mockup + the tee's white lettering as a faded background -> private output.
 // run from repo root:
 //   node promo/brand-ad/drop-tmw.js [out.png]
@@ -36,7 +36,7 @@ const html = `<!doctype html><html><head>
 <img class="a wall" src="${WALL}" style="left:-120px;top:-60px;width:1320px">
 <img class="a wall" src="${WALL}" style="left:-120px;top:1180px;width:1320px;transform:scaleY(-1)">
 <div class="a t d1">DROPPING</div>
-<div class="a t d2">TMW MORNING</div>
+<div class="a t d2">TOMORROW</div>
 <img class="a tee" src="${TEE}">
 <img class="a kt" src="${K("red")}" style="--g:${RED};left:-40px;top:1000px;width:400px;transform:rotate(-8deg)">
 <img class="a kt" src="${K("green")}" style="--g:${SLIME};left:340px;top:1040px;width:400px;z-index:4">
