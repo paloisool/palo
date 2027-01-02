@@ -84,7 +84,14 @@ if FONT:
     zs = 3400 / z.width; zz = z.resize((3400, round(z.height * zs)), Image.LANCZOS)
     art.alpha_composite(zz, ((W - zz.width) // 2, 420))
     LOGO = os.environ.get("LOGO", "stack")
-    if LOGO == "line":                    # one long line across the bottom
+    if LOGO == "ref":                     # two lines, each stretched to the full design width, same height, tight stack
+        w = 4400
+        r1 = text_alpha(["BROOTAL"], w)
+        r2 = text_alpha(["KIDS"], w); r2 = np.asarray(Image.fromarray((r2 * 255).astype(np.uint8)).resize((w, r1.shape[0]), Image.LANCZOS), float) / 255
+        ov = int(r1.shape[0] * .14)
+        fa = np.zeros((r1.shape[0] * 2 - ov, w)); fa[:r1.shape[0]] = r1; fa[r1.shape[0] - ov:] = np.maximum(fa[r1.shape[0] - ov:], r2)
+        fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((w, 1750), Image.LANCZOS), float) / 255
+    elif LOGO == "line":                  # one long line across the bottom
         fa = text_alpha(["BROOTAL KIDS"], 4300)
     elif LOGO in ("full", "lock"):        # two lines, both the same width (lock: KIDS taller, tucked up into BROOTAL)
         w = 3100 if LOGO == "full" else 2800
