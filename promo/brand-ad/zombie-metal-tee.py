@@ -95,9 +95,9 @@ if FONT:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
         art.alpha_composite(back, ((W - back.width) // 2, 60))
     ZW = 3400
-    if os.environ.get("LOGO") != "ref":
+    if os.environ.get("LOGO") not in ("ref", "line"):
         zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
-        art.alpha_composite(zz, ((W - zz.width) // 2, 380))
+        art.alpha_composite(zz, ((W - zz.width) // 2, int(os.environ.get("ZTOP", 20 if FONT else 380))))
     LOGO = os.environ.get("LOGO", "stack")
     if LOGO == "ref":                     # like the ref: two lines across the whole bottom. BROOTAL set tight; KIDS a bit
         ST = float(os.environ.get("STRETCH", 1.25))     # bigger with letter spacing; both widened only slightly (ST)
@@ -131,8 +131,8 @@ if FONT:
         art.alpha_composite(front, ((W - front.width) // 2, fy))
         art.alpha_composite(zz, ((W - zz.width) // 2, max(300, fy + int(front.height * .55) - zz.height)))
         front = None
-    elif os.environ.get("LOGO") == "ref":   # fit the zombie between the top and the logo: skull + bones stay uncovered
-        top = 300; SK = .93               # skull bottom sits ~93% down the zombie art
+    elif os.environ.get("LOGO") in ("ref", "line"):   # fit the zombie between the top and the logo: skull + bones stay uncovered
+        top = int(os.environ.get("ZTOP", 20)); SK = .93               # skull bottom sits ~93% down the zombie art
         zh = (fy + int(front.height * .12) - top) / SK     # let only the slime puddle tuck under the logo's spikes
         zw = round(z.width * zh / z.height); zz = z.resize((zw, round(zh)), Image.LANCZOS)
         art.alpha_composite(zz, ((W - zw) // 2, top))
