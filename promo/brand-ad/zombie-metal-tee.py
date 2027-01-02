@@ -90,7 +90,8 @@ if FONT:
             wa[k * step:k * step + rh] = np.maximum(wa[k * step:k * step + rh], r)
         wa = ndi.grey_dilation(wa, size=(9, 9))                               # heavier strokes -> one white mass
         wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((4400, 3950), Image.LANCZOS), float) / 255
-        back = solid(wa, (255, 255, 255)); art.alpha_composite(back, ((W - back.width) // 2, 40))
+        back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2, 40))
+        if not os.environ.get("HUG"): art.alpha_composite(*WALLIMG)
     else:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
         art.alpha_composite(back, ((W - back.width) // 2, 60))
@@ -135,9 +136,20 @@ if FONT:
         top = int(os.environ.get("ZTOP", 20)); SK = .93               # skull bottom sits ~93% down the zombie art
         zh = (fy + int(front.height * .12) - top) / SK     # let only the slime puddle tuck under the logo's spikes
         zw = round(z.width * zh / z.height); zz = z.resize((zw, round(zh)), Image.LANCZOS)
+        if os.environ.get("HUG") and os.environ.get("WALL"):   # white lettering only in a band hugging the zombie
+            R = int(os.environ.get("HUG"))
+            zm = np.zeros((H, W)); zx = (W - zw) // 2
+            zm[top:top + zz.height, zx:zx + zw] = np.asarray(zz)[..., 3] / 255 > .5
+            small = zm[::8, ::8]; yy, xx = np.mgrid[-R // 8:R // 8 + 1, -R // 8:R // 8 + 1]
+            band = ndi.binary_dilation(small > 0, structure=(xx ** 2 + yy ** 2) <= (R // 8) ** 2)
+            band = np.asarray(Image.fromarray((band * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)), float) / 255
+            band = np.clip((band - .4) / .2, 0, 1)
+            wimg, wpos = WALLIMG; wl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); wl.alpha_composite(wimg, wpos)
+            wa2 = np.asarray(wl).astype(float); wa2[..., 3] *= band
+            art.alpha_composite(Image.fromarray(wa2.astype(np.uint8), "RGBA"))
         art.alpha_composite(zz, ((W - zw) // 2, top))
     if front is not None: art.alpha_composite(front, ((W - front.width) // 2, fy))
-    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "")
+    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "") + ("-hug" if os.environ.get("HUG") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
 else:
     OUTP, PREV = f"{P}/zombie-metal-print.png", f"{P}/zombie-metal-preview.png"
