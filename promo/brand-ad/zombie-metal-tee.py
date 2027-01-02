@@ -83,9 +83,22 @@ if FONT:
         art.alpha_composite(back, ((W - back.width) // 2, 60))
     zs = 3400 / z.width; zz = z.resize((3400, round(z.height * zs)), Image.LANCZOS)
     art.alpha_composite(zz, ((W - zz.width) // 2, 420))
-    front = ring_outline(text_alpha(["BROOTAL", "KIDS"], 2700, -.22), 14)
+    LOGO = os.environ.get("LOGO", "stack")
+    if LOGO == "line":                    # one long line across the bottom
+        fa = text_alpha(["BROOTAL KIDS"], 4300)
+    elif LOGO in ("full", "lock"):        # two lines, both the same width (lock: KIDS taller, tucked up into BROOTAL)
+        w = 3100 if LOGO == "full" else 2800
+        r1 = text_alpha(["BROOTAL"], w); r2 = text_alpha(["KIDS"], w)
+        if LOGO == "lock": r2 = np.asarray(Image.fromarray((r2 * 255).astype(np.uint8)).resize((w, int(r2.shape[0] * .8)), Image.LANCZOS), float) / 255
+        else: r2 = np.asarray(Image.fromarray((r2 * 255).astype(np.uint8)).resize((w, r1.shape[0])), float) / 255
+        ov = int(r1.shape[0] * (.22 if LOGO == "full" else .38))
+        fa = np.zeros((r1.shape[0] + r2.shape[0] - ov, w)); fa[:r1.shape[0]] = r1
+        fa[r1.shape[0] - ov:] = np.maximum(fa[r1.shape[0] - ov:], r2)
+    else:
+        fa = text_alpha(["BROOTAL", "KIDS"], 2700, -.22)
+    front = ring_outline(fa, 14)
     art.alpha_composite(front, ((W - front.width) // 2, H - front.height - 40))
-    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "")
+    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
 else:
     OUTP, PREV = f"{P}/zombie-metal-print.png", f"{P}/zombie-metal-preview.png"
