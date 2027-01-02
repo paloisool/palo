@@ -82,13 +82,15 @@ W, H = 4500, 5400
 art = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 if FONT:
     if os.environ.get("WALL"):            # a solid wall of stacked lettering behind the zombie, stretched to fill
-        rows = [text_alpha([t], 4400) for t in ["BROOTAL", "KIDS", "BROOTAL", "KIDS"]]   # every row full width
+        rows = [text_alpha([t], 4400) for t in (["BROOTAL", "KIDS"] * 3)[:int(os.environ.get("WALLROWS", 4))]]   # every row full width
         rh = 1250; step = 900; wa = np.zeros((step * (len(rows) - 1) + rh, 4400))
         for k, r in enumerate(rows):
             r = np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((4400, rh), Image.LANCZOS), float) / 255
-            if k % 2: r = r[:, ::-1]                                          # mirror alternate rows: more tangle
+            if k % 2 and not os.environ.get("NOMIRROR"): r = r[:, ::-1]                                          # mirror alternate rows: more tangle
             wa[k * step:k * step + rh] = np.maximum(wa[k * step:k * step + rh], r)
         wa = ndi.grey_dilation(wa, size=(9, 9))                               # heavier strokes -> one white mass
+        if os.environ.get("SYM"): wa = np.maximum(wa, wa[:, ::-1])           # mirror-merge: both sides even
+        ys, xs = np.nonzero(wa > .05); wa = wa[ys.min():ys.max() + 1, xs.min():xs.max() + 1]   # trim to the ink so it centers
         wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((int(os.environ.get("WALLW", 4400)), int(os.environ.get("WALLH", 3950))), Image.LANCZOS), float) / 255
         back = solid(wa, (255, 255, 255)); WALLIMG = (back, ((W - back.width) // 2, int(os.environ.get("WALLY", 40))))
         if not os.environ.get("HUG"): art.alpha_composite(*WALLIMG)
