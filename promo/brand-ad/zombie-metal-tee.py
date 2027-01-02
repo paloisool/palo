@@ -104,6 +104,7 @@ if FONT:
         zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
         art.alpha_composite(zz, ((W - zz.width) // 2, int(os.environ.get("ZTOP", 20 if FONT else 380))))
     LOGO = os.environ.get("LOGO", "stack")
+    _FS = FONT; FONT = os.environ.get("LOGOFONT", FONT)   # bottom logo can use its own font
     if LOGO == "ref":                     # like the ref: two lines across the whole bottom. BROOTAL set tight; KIDS a bit
         ST = float(os.environ.get("STRETCH", 1.25))     # bigger with letter spacing; both widened only slightly (ST)
         KS = float(os.environ.get("KSCALE", 1.0))
@@ -140,6 +141,9 @@ if FONT:
         fa[r1.shape[0] - ov:] = np.maximum(fa[r1.shape[0] - ov:], r2)
     else:
         fa = text_alpha(["BROOTAL", "KIDS"], 2700, -.22)
+    FONT = _FS
+    MH2 = int(os.environ.get("LOGOH", 0))
+    if MH2 and fa.shape[0] > MH2: fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((round(fa.shape[1] * MH2 / fa.shape[0]), MH2), Image.LANCZOS), float) / 255
     front = ring_outline(fa, 14)
     fy = H - front.height - 40
     if os.environ.get("LOGOMAXH"):      # keep the logo centered in the same box as the approved version
