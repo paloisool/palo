@@ -57,6 +57,19 @@ def text_alpha(lines, w, gap=.0):
     im = Image.fromarray((a * 255).astype(np.uint8)).resize((w, round(a.shape[0] * w / bw)), Image.LANCZOS)
     return np.asarray(im, float) / 255
 
+def tracked_alpha(text, target, size=600):
+    """render text at one font size with extra letter spacing so the line is `target` px wide (glyphs unchanged)"""
+    f = ImageFont.truetype(FONT, size); gl = []
+    for ch in text:
+        bb = f.getbbox(ch); im = Image.new("L", (bb[2] - bb[0] + 40, bb[3] - bb[1] + 40), 0)
+        ImageDraw.Draw(im).text((20 - bb[0], 20 - bb[1]), ch, font=f, fill=255); gl.append((np.asarray(im, float) / 255, bb[1]))
+    top = min(b for _, b in gl); hgt = max(g.shape[0] + b - top for g, b in gl)
+    tot = sum(g.shape[1] for g, _ in gl); gap = max(0, (target - tot) / max(1, len(gl) - 1))
+    a = np.zeros((hgt, int(max(target, tot)) + 2)); x = 0.0
+    for g, b in gl:
+        y = b - top; xi = int(round(x)); a[y:y + g.shape[0], xi:xi + g.shape[1]] = np.maximum(a[y:y + g.shape[0], xi:xi + g.shape[1]], g); x += g.shape[1] + gap
+    return a
+
 def ring_outline(a, px, fill_black=True):
     pad = px + 4; a = np.pad(a, pad)
     yy, xx = np.mgrid[-px:px + 1, -px:px + 1]
@@ -81,16 +94,23 @@ if FONT:
     else:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
         art.alpha_composite(back, ((W - back.width) // 2, 60))
-    zs = 3400 / z.width; zz = z.resize((3400, round(z.height * zs)), Image.LANCZOS)
-    art.alpha_composite(zz, ((W - zz.width) // 2, 420))
+    ZW = int(os.environ.get("ZW", 2850)) if os.environ.get("LOGO") == "ref" else 3400
+    zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
+    art.alpha_composite(zz, ((W - zz.width) // 2, 380))
     LOGO = os.environ.get("LOGO", "stack")
-    if LOGO == "ref":                     # BROOTAL full width, KIDS scaled up (same proportions, no stretch) and centered
-        r1 = text_alpha(["BROOTAL"], 4300); r2 = text_alpha(["KIDS"], int(os.environ.get("KIDSW", 2600)))
-        ov = int(min(r1.shape[0], r2.shape[0]) * .34)                 # spikes interlock, so the lines can overlap a lot
-        fa = np.zeros((r1.shape[0] + r2.shape[0] - ov, 4300)); fa[:r1.shape[0]] = r1
-        x = (4300 - r2.shape[1]) // 2; fa[r1.shape[0] - ov:, x:x + r2.shape[1]] = np.maximum(fa[r1.shape[0] - ov:, x:x + r2.shape[1]], r2)
-        k = min(1, 2350 / fa.shape[0])                                 # fit the bottom: uniform scale only, never squash
-        if k < 1: fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((round(4300 * k), round(fa.shape[0] * k)), Image.LANCZOS), float) / 255
+    if LOGO == "ref":                     # like the ref: two lines across the whole bottom. BROOTAL set tight; KIDS a bit
+        ST = float(os.environ.get("STRETCH", 1.25))     # bigger with letter spacing; both widened only slightly (ST)
+        KS = float(os.environ.get("KSCALE", 1.0))
+        f600 = ImageFont.truetype(FONT, 600); b1 = f600.getbbox("BROOTAL")
+        im = Image.new("L", (b1[2] - b1[0] + 40, b1[3] - b1[1] + 40), 0)
+        ImageDraw.Draw(im).text((20 - b1[0], 20 - b1[1]), "BROOTAL", font=f600, fill=255); r1 = np.asarray(im, float) / 255
+        r2 = tracked_alpha("KIDS", r1.shape[1] / KS, 600)
+        r2 = np.asarray(Image.fromarray((r2 * 255).astype(np.uint8)).resize((r1.shape[1], round(r2.shape[0] * KS)), Image.LANCZOS), float) / 255
+        ov = int(r1.shape[0] * float(os.environ.get("OVERLAP", .2)))
+        fa = np.zeros((r1.shape[0] + r2.shape[0] - ov, r1.shape[1])); fa[:r1.shape[0]] = r1
+        fa[r1.shape[0] - ov:] = np.maximum(fa[r1.shape[0] - ov:], r2)
+        h = round(fa.shape[0] * (4300 / ST) / fa.shape[1])
+        fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((4300, h), Image.LANCZOS), float) / 255
     elif LOGO == "line":                  # one long line across the bottom
         fa = text_alpha(["BROOTAL KIDS"], 4300)
     elif LOGO in ("full", "lock"):        # two lines, both the same width (lock: KIDS taller, tucked up into BROOTAL)
