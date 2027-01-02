@@ -118,7 +118,14 @@ if FONT:
         h = round(fa.shape[0] * (4300 / ST) / fa.shape[1])
         fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((4300, h), Image.LANCZOS), float) / 255
     elif LOGO == "line":                  # one long line across the bottom
-        fa = text_alpha(["BROOTAL KIDS"], 4300)
+        if os.environ.get("LOGOIMG"):     # the brand's own lettering image (alpha or dark-on-light)
+            li = Image.open(os.environ["LOGOIMG"]).convert("RGBA"); la = np.asarray(li, float)
+            al = la[..., 3] / 255 if la[..., 3].min() < 250 else 1 - la[..., :3].mean(2) / 255
+            ys, xs = np.nonzero(al > .1); al = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            fa = np.asarray(Image.fromarray((al * 255).astype(np.uint8)).resize((4300, round(al.shape[0] * 4300 / al.shape[1])), Image.LANCZOS), float) / 255
+        else:
+            _F = FONT; FONT = os.environ.get("LOGOFONT", FONT)
+            fa = text_alpha(["BROOTAL KIDS"], 4300); FONT = _F
     elif LOGO in ("full", "lock"):        # two lines, both the same width (lock: KIDS taller, tucked up into BROOTAL)
         w = 3100 if LOGO == "full" else 2800
         r1 = text_alpha(["BROOTAL"], w); r2 = text_alpha(["KIDS"], w)
