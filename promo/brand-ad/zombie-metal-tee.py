@@ -94,9 +94,10 @@ if FONT:
     else:
         back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
         art.alpha_composite(back, ((W - back.width) // 2, 60))
-    ZW = int(os.environ.get("ZW", 2850)) if os.environ.get("LOGO") == "ref" else 3400
-    zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
-    art.alpha_composite(zz, ((W - zz.width) // 2, 380))
+    ZW = 3400
+    if os.environ.get("LOGO") != "ref":
+        zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
+        art.alpha_composite(zz, ((W - zz.width) // 2, 380))
     LOGO = os.environ.get("LOGO", "stack")
     if LOGO == "ref":                     # like the ref: two lines across the whole bottom. BROOTAL set tight; KIDS a bit
         ST = float(os.environ.get("STRETCH", 1.25))     # bigger with letter spacing; both widened only slightly (ST)
@@ -124,8 +125,19 @@ if FONT:
     else:
         fa = text_alpha(["BROOTAL", "KIDS"], 2700, -.22)
     front = ring_outline(fa, 14)
-    art.alpha_composite(front, ((W - front.width) // 2, H - front.height - 40))
-    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "")
+    fy = H - front.height - 40
+    if os.environ.get("ZFRONT"):          # zombie stays full size and goes IN FRONT of the logo
+        zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
+        art.alpha_composite(front, ((W - front.width) // 2, fy))
+        art.alpha_composite(zz, ((W - zz.width) // 2, max(300, fy + int(front.height * .55) - zz.height)))
+        front = None
+    elif os.environ.get("LOGO") == "ref":   # fit the zombie between the top and the logo: skull + bones stay uncovered
+        top = 300; SK = .93               # skull bottom sits ~93% down the zombie art
+        zh = (fy + int(front.height * .12) - top) / SK     # let only the slime puddle tuck under the logo's spikes
+        zw = round(z.width * zh / z.height); zz = z.resize((zw, round(zh)), Image.LANCZOS)
+        art.alpha_composite(zz, ((W - zw) // 2, top))
+    if front is not None: art.alpha_composite(front, ((W - front.width) // 2, fy))
+    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "") + ("-" + os.environ["LOGO"] if os.environ.get("LOGO") else "") + ("-zfront" if os.environ.get("ZFRONT") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
 else:
     OUTP, PREV = f"{P}/zombie-metal-print.png", f"{P}/zombie-metal-preview.png"
