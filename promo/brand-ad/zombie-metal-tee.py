@@ -126,6 +126,10 @@ if FONT:
         else:
             _F = FONT; FONT = os.environ.get("LOGOFONT", FONT)
             fa = text_alpha(["BROOTAL KIDS"], 4300); FONT = _F
+        MH = int(os.environ.get("LOGOMAXH", 0))
+        if MH and fa.shape[0] > MH:        # taller fonts: shrink evenly so the logo fits the same box (no squish)
+            fa = np.asarray(Image.fromarray((fa * 255).astype(np.uint8)).resize((round(fa.shape[1] * MH / fa.shape[0]), MH), Image.LANCZOS), float) / 255
+        print("logo", fa.shape)
     elif LOGO in ("full", "lock"):        # two lines, both the same width (lock: KIDS taller, tucked up into BROOTAL)
         w = 3100 if LOGO == "full" else 2800
         r1 = text_alpha(["BROOTAL"], w); r2 = text_alpha(["KIDS"], w)
@@ -138,6 +142,8 @@ if FONT:
         fa = text_alpha(["BROOTAL", "KIDS"], 2700, -.22)
     front = ring_outline(fa, 14)
     fy = H - front.height - 40
+    if os.environ.get("LOGOMAXH"):      # keep the logo centered in the same box as the approved version
+        bh = int(os.environ["LOGOMAXH"]) + (front.height - fa.shape[0]); fy = H - 40 - bh + (bh - front.height) // 2
     if os.environ.get("ZFRONT"):          # zombie stays full size and goes IN FRONT of the logo
         zs = ZW / z.width; zz = z.resize((ZW, round(z.height * zs)), Image.LANCZOS)
         art.alpha_composite(front, ((W - front.width) // 2, fy))
@@ -146,6 +152,8 @@ if FONT:
     elif os.environ.get("LOGO") in ("ref", "line"):   # fit the zombie between the top and the logo: skull + bones stay uncovered
         top = int(os.environ.get("ZTOP", 20)); SK = .93               # skull bottom sits ~93% down the zombie art
         zh = (fy + int(front.height * .12) - top) / SK     # let only the slime puddle tuck under the logo's spikes
+        if os.environ.get("ZH"): zh = float(os.environ["ZH"])   # lock the zombie size (so only the logo changes)
+        print("zombie height", round(zh))
         zw = round(z.width * zh / z.height); zz = z.resize((zw, round(zh)), Image.LANCZOS)
         if os.environ.get("CENTERWALL") and os.environ.get("WALL") and not os.environ.get("HUG"):
             # slide the whole wall so it's centered on the zombie's body (equal white showing each side)
