@@ -7,11 +7,13 @@ import numpy as np
 from PIL import Image, ImageFilter
 from psd_tools import PSDImage
 from scipy import ndimage as ndi
+import os
 
 P = "promo/source/private"
 psd = PSDImage.open(f"{P}/zombie-psd/Brootal kids zombie.psd")
 L = list(psd)
-ZOMBIE = [3, 4, 8, 9, 10, 11, 12, 13, 14, 15]          # splatter + zombie layers, bottom to top (skip bg, sketches, red logo)
+SPLAT = [3, 4]                                           # purple/pink splatter behind the zombie
+ZOMBIE = ([] if os.environ.get("NOSPLAT") else SPLAT) + [8, 9, 10, 11, 12, 13, 14, 15]  # bottom to top (skip bg, sketches, red logo)
 z = Image.new("RGBA", psd.size, (0, 0, 0, 0))
 for i in ZOMBIE:
     im = L[i].topil().convert("RGBA")
@@ -66,13 +68,24 @@ def ring_outline(a, px, fill_black=True):
 W, H = 4500, 5400
 art = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 if FONT:
-    back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
-    art.alpha_composite(back, ((W - back.width) // 2, 60))
+    if os.environ.get("WALL"):            # a solid wall of stacked lettering behind the zombie, stretched to fill
+        rows = [text_alpha([t], 4400) for t in ["BROOTAL", "KIDS", "BROOTAL", "KIDS"]]   # every row full width
+        rh = 1250; step = 900; wa = np.zeros((step * (len(rows) - 1) + rh, 4400))
+        for k, r in enumerate(rows):
+            r = np.asarray(Image.fromarray((r * 255).astype(np.uint8)).resize((4400, rh), Image.LANCZOS), float) / 255
+            if k % 2: r = r[:, ::-1]                                          # mirror alternate rows: more tangle
+            wa[k * step:k * step + rh] = np.maximum(wa[k * step:k * step + rh], r)
+        wa = ndi.grey_dilation(wa, size=(9, 9))                               # heavier strokes -> one white mass
+        wa = np.asarray(Image.fromarray((wa * 255).astype(np.uint8)).resize((4400, 3950), Image.LANCZOS), float) / 255
+        back = solid(wa, (255, 255, 255)); art.alpha_composite(back, ((W - back.width) // 2, 40))
+    else:
+        back = solid(text_alpha(["BROOTAL KIDS"], 4450), (255, 255, 255))
+        art.alpha_composite(back, ((W - back.width) // 2, 60))
     zs = 3400 / z.width; zz = z.resize((3400, round(z.height * zs)), Image.LANCZOS)
     art.alpha_composite(zz, ((W - zz.width) // 2, 420))
     front = ring_outline(text_alpha(["BROOTAL", "KIDS"], 2700, -.22), 14)
     art.alpha_composite(front, ((W - front.width) // 2, H - front.height - 40))
-    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower()
+    tag = os.path.splitext(os.path.basename(FONT))[0].split("-")[0].lower() + ("-wall" if os.environ.get("WALL") else "")
     OUTP, PREV = f"{P}/zombie-metal-{tag}-print.png", f"{P}/zombie-metal-{tag}-preview.png"
 else:
     OUTP, PREV = f"{P}/zombie-metal-print.png", f"{P}/zombie-metal-preview.png"
